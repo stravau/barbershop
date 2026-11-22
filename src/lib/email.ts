@@ -9,8 +9,14 @@ const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : null
 
+// tarzansbarbershop.com is verified in Resend. Resend's test sender
+// (onboarding@resend.dev) only delivers to the Resend account's own inbox, so
+// an EMAIL_FROM left on it would silently stop every client email: ignore it.
+const DEFAULT_FROM = "Tarzan's Barbershop <marcacoes@tarzansbarbershop.com>"
 const EMAIL_FROM =
-  process.env.EMAIL_FROM ?? "Tarzan's Barbershop <onboarding@resend.dev>"
+  process.env.EMAIL_FROM && !/@resend\.dev>?\s*$/i.test(process.env.EMAIL_FROM)
+    ? process.env.EMAIL_FROM
+    : DEFAULT_FROM
 
 export const ADMIN_EMAIL =
   process.env.ADMIN_EMAIL ?? "tarzans.barbershop@gmail.com"
@@ -32,6 +38,8 @@ export async function sendEmail(
     const result = await resend.emails.send({
       from: EMAIL_FROM,
       to: Array.isArray(opts.to) ? opts.to : [opts.to],
+      // The domain has no inbox: a client's "reply" goes to the barber
+      replyTo: ADMIN_EMAIL,
       subject: opts.subject,
       html: opts.html,
     })
