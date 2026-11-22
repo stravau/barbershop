@@ -1,3 +1,4 @@
+import nodemailer from "nodemailer"
 import { Resend } from "resend"
 import { mapsUrl } from "./addresses"
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, getSiteUrl, whatsappUrl } from "./site"
@@ -5,21 +6,37 @@ import { formatLisbon } from "./tz"
 
 export { getSiteUrl }
 
+export const ADMIN_EMAIL =
+  process.env.ADMIN_EMAIL ?? "tarzans.barbershop@gmail.com"
+
+// Two ways out, Gmail first when it's configured:
+// - Gmail SMTP (GMAIL_USER + GMAIL_APP_PASSWORD, an app password of that
+//   Google account): needs no domain, ~500 emails/day.
+// - Resend (RESEND_API_KEY), sending from tarzansbarbershop.com, which must be
+//   verified in the same Resend account as the key.
+const GMAIL_USER = process.env.GMAIL_USER
+const GMAIL_APP_PASSWORD = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, "")
+
+const gmail =
+  GMAIL_USER && GMAIL_APP_PASSWORD
+    ? nodemailer.createTransport({
+        service: "gmail",
+        auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD },
+      })
+    : null
+
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : null
 
-// tarzansbarbershop.com is verified in Resend. Resend's test sender
-// (onboarding@resend.dev) only delivers to the Resend account's own inbox, so
-// an EMAIL_FROM left on it would silently stop every client email: ignore it.
+// Resend's test sender (onboarding@resend.dev) only delivers to the Resend
+// account's own inbox, so an EMAIL_FROM left on it would silently stop every
+// client email: ignore it.
 const DEFAULT_FROM = "Tarzan's Barbershop <marcacoes@tarzansbarbershop.com>"
 const EMAIL_FROM =
   process.env.EMAIL_FROM && !/@resend\.dev>?\s*$/i.test(process.env.EMAIL_FROM)
     ? process.env.EMAIL_FROM
     : DEFAULT_FROM
-
-export const ADMIN_EMAIL =
-  process.env.ADMIN_EMAIL ?? "tarzans.barbershop@gmail.com"
 
 interface SendOptions {
   to: string | string[]
@@ -30,24 +47,36 @@ interface SendOptions {
 export async function sendEmail(
   opts: SendOptions,
 ): Promise<{ ok: boolean; id?: string; error?: string }> {
-  if (!resend) {
-    console.warn("[email] No RESEND_API_KEY — skipping send to", opts.to)
-    return { ok: false, error: "Email not configured" }
-  }
+  const to = Array.isArray(opts.to) ? opts.to : [opts.to]
   try {
-    const result = await resend.emails.send({
-      from: EMAIL_FROM,
-      to: Array.isArray(opts.to) ? opts.to : [opts.to],
-      // The domain has no inbox: a client's "reply" goes to the barber
-      replyTo: ADMIN_EMAIL,
-      subject: opts.subject,
-      html: opts.html,
-    })
-    if (result.error) {
-      console.error("[email] Resend error:", result.error)
-      return { ok: false, error: result.error.message }
+    if (gmail) {
+      // Gmail only sends as the account itself, so the From is always it
+      const info = await gmail.sendMail({
+        from: { name: "Tarzan's Barbershop", address: GMAIL_USER! },
+        to,
+        replyTo: ADMIN_EMAIL,
+        subject: opts.subject,
+        html: opts.html,
+      })
+      return { ok: true, id: info.messageId }
     }
-    return { ok: true, id: result.data?.id }
+    if (resend) {
+      const result = await resend.emails.send({
+        from: EMAIL_FROM,
+        to,
+        // The domain has no inbox: a client's "reply" goes to the barber
+        replyTo: ADMIN_EMAIL,
+        subject: opts.subject,
+        html: opts.html,
+      })
+      if (result.error) {
+        console.error("[email] Resend error:", result.error)
+        return { ok: false, error: result.error.message }
+      }
+      return { ok: true, id: result.data?.id }
+    }
+    console.warn("[email] Neither GMAIL_APP_PASSWORD nor RESEND_API_KEY — skipping send to", opts.to)
+    return { ok: false, error: "Email not configured" }
   } catch (e) {
     console.error("[email] Send failed:", e)
     return { ok: false, error: e instanceof Error ? e.message : "Unknown" }
