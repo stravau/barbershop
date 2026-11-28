@@ -66,7 +66,7 @@ export function HeaderAccount({
         <UserRound className="h-5 w-5" aria-hidden="true" />
         <span className="hidden lg:inline">Conta</span>
       </TransitionLink>
-      <LogoutButton onLoggedOut={onLogout} name={session.name} className="btn btn-sm whitespace-nowrap">
+      <LogoutButton onLoggedOut={onLogout} name={session.name} className="btn-ghost whitespace-nowrap px-3.5 py-1.5 text-sm">
         Terminar sessão
       </LogoutButton>
     </>

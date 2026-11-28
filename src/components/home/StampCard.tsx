@@ -39,7 +39,7 @@ function Card({ stamped, own }: { stamped: number; own: boolean }) {
         {/* The stamps land one by one when the card comes on screen */}
         <InView
           as="ol"
-          className="mt-6 grid grid-cols-7 gap-1.5 sm:gap-2"
+          className="mt-6 grid grid-cols-[repeat(6,minmax(0,1fr))_minmax(0,1.7fr)] gap-1.5 sm:gap-2"
           aria-label={
             own
               ? `${Math.min(stamped, STAMPS_TO_FREE)} de ${STAMPS_TO_FREE} carimbos; o sétimo corte é grátis`
@@ -56,7 +56,7 @@ function Card({ stamped, own }: { stamped: number; own: boolean }) {
                 style={{ "--i": i } as React.CSSProperties}
                 className={
                   isFree
-                    ? "grid aspect-square place-items-center rounded-full border-2 border-ink bg-yellow"
+                    ? "grid place-items-center rounded-full border-2 border-ink bg-yellow"
                     : isStamped
                       ? `stamp-in grid aspect-square place-items-center rounded-full border-2 border-jungle bg-jungle/90 text-paper ${TILT[i] ?? ""}`
                       : "grid aspect-square place-items-center rounded-full border-2 border-dashed border-ink/30"
@@ -65,7 +65,7 @@ function Card({ stamped, own }: { stamped: number; own: boolean }) {
                 {isStamped ? (
                   <span className="text-lg leading-none sm:text-xl">★</span>
                 ) : isFree ? (
-                  <span className="caps text-[0.5rem] leading-none sm:text-[0.55rem]">Grátis</span>
+                  <span className="caps text-xs leading-none">Grátis</span>
                 ) : null}
               </li>
             )

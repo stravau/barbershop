@@ -137,9 +137,11 @@ export default async function ClientesPage({ searchParams }: PageProps) {
         <form action="/admin/clientes" className="flex w-full max-w-sm items-center gap-2">
           {order !== "recentes" && <input type="hidden" name="ordem" value={order} />}
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
             <input
               name="q"
+              type="search"
+              aria-label="Procurar cliente por nome ou telemóvel"
               defaultValue={q}
               placeholder="Nome ou telemóvel"
               className="input pl-9"
@@ -192,11 +194,11 @@ export default async function ClientesPage({ searchParams }: PageProps) {
               </div>
               <div className="text-sm">
                 <span className="text-muted sm:hidden">Última: </span>
-                {c.lastVisit ? formatLisbon(c.lastVisit, "dd/MM/yyyy") : "—"}
+                {c.lastVisit ? formatLisbon(c.lastVisit, "dd/MM/yyyy") : <span className="text-muted">Nenhuma</span>}
               </div>
               <div className={cn("text-sm", c.next && "font-semibold")}>
                 <span className="font-normal text-muted sm:hidden">Próxima: </span>
-                {c.next ? formatLisbon(c.next, "dd/MM 'às' HH:mm") : "—"}
+                {c.next ? formatLisbon(c.next, "dd/MM 'às' HH:mm") : <span className="font-normal text-muted">Nenhuma</span>}
               </div>
               <div className="flex items-center gap-1 sm:justify-end">
                 <ContactLinks phone={c.phone} showNumber />

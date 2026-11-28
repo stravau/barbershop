@@ -7,10 +7,30 @@ import { browserSupportsWebAuthn, startAuthentication, startRegistration } from 
 import { passkeySetupFinish, passkeySetupOptions, passkeySignIn, passkeySignInOptions } from "@/app/conta/passkey-actions"
 import { cn } from "@/lib/utils"
 
-/** What the device calls it: Face ID on iPhone/iPad, Touch ID on a Mac, else the fingerprint. */
+/** Long sides (CSS px) of the iPad Pro screens, the only iPads with Face ID. */
+const FACE_ID_IPADS = [1194, 1210, 1366, 1376]
+
+/**
+ * What the device calls it: Face ID or Touch ID on Apple devices, else the
+ * fingerprint. Browsers don't say which one an iPhone has, so it goes by the
+ * screen: Face ID iPhones are tall (about 19.5:9), the ones with a home
+ * button (Touch ID: SE, 8 and older) are 16:9. Display Zoom keeps the ratio.
+ */
 function deviceKind(): { label: string; device: string; face: boolean } {
   const ua = navigator.userAgent
-  if (/iPhone|iPad/.test(ua)) return { label: "Face ID", device: /iPad/.test(ua) ? "iPad" : "iPhone", face: true }
+  const long = Math.max(screen.width, screen.height)
+  const short = Math.min(screen.width, screen.height) || 1
+  if (/iPhone/.test(ua)) {
+    return long / short > 1.9
+      ? { label: "Face ID", device: "iPhone", face: true }
+      : { label: "Touch ID", device: "iPhone", face: false }
+  }
+  // iPads ask for the desktop site by default and then say "Macintosh"
+  if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) {
+    return FACE_ID_IPADS.includes(long)
+      ? { label: "Face ID", device: "iPad", face: true }
+      : { label: "Touch ID", device: "iPad", face: false }
+  }
   if (/Macintosh/.test(ua)) return { label: "Touch ID", device: "Mac", face: false }
   if (/Android/.test(ua)) return { label: "impressão digital", device: "Android", face: false }
   if (/Windows/.test(ua)) return { label: "Windows Hello", device: "Windows", face: true }

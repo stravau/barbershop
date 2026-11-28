@@ -165,7 +165,7 @@ function CutPrice({ price, className, small = false }: { price: number; classNam
       className={`absolute z-10 grid ${small ? "h-[4.5rem] w-[4.5rem]" : "h-28 w-28"} rotate-[10deg] place-items-center rounded-full border-2 border-ink bg-yellow text-center shadow-[3px_3px_0_var(--ink)] ${className}`}
     >
       <div>
-        <div className={`caps ${small ? "text-[0.6rem]" : "text-xs"}`}>Corte</div>
+        <div className="caps text-xs">Corte</div>
         <div className={`font-display ${small ? "text-xl" : "text-[1.9rem]"} leading-none`}>{formatPriceShort(price)}</div>
       </div>
     </div>
@@ -235,7 +235,7 @@ function InstagramReels() {
           <div>
             <h2 id="cortes" className="text-3xl">
               <span className="md:hidden">Vê o antes e o depois</span>
-              <span className="hidden md:inline">Segue-nos no Instagram!</span>
+              <span className="hidden md:inline">Segue no Instagram!</span>
             </h2>
             <p className="mt-1">
               Os últimos cortes e novidades em{" "}

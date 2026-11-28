@@ -271,7 +271,6 @@ export default async function MarcacaoPage({ params, searchParams }: PageProps) 
         </div>
       )}
 
-      <p className="mt-9 text-center text-xs text-muted">Referência: {booking.id}</p>
     </main>
   )
 }

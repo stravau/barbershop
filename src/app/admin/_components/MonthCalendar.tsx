@@ -55,14 +55,14 @@ export function MonthCalendar({
             href={hrefFor({ month: shiftMonth(month, -1) })}
             scroll={false}
             aria-label="Mês anterior"
-            className="grid h-9 w-9 place-items-center rounded-md border-2 border-ink/20 hover:border-ink"
+            className="grid h-9 w-9 place-items-center rounded-md border-2 border-ink/50 hover:border-ink"
           >
             <ChevronLeft className="h-4 w-4" />
           </Link>
           <Link
             href={hrefFor({ month: today.slice(0, 7), day: today })}
             scroll={false}
-            className="caps rounded-md border-2 border-ink/20 px-3 py-1.5 text-sm hover:border-ink"
+            className="caps rounded-md border-2 border-ink/50 px-3 py-1.5 text-sm hover:border-ink"
           >
             Hoje
           </Link>
@@ -70,7 +70,7 @@ export function MonthCalendar({
             href={hrefFor({ month: shiftMonth(month, 1) })}
             scroll={false}
             aria-label="Mês seguinte"
-            className="grid h-9 w-9 place-items-center rounded-md border-2 border-ink/20 hover:border-ink"
+            className="grid h-9 w-9 place-items-center rounded-md border-2 border-ink/50 hover:border-ink"
           >
             <ChevronRight className="h-4 w-4" />
           </Link>
@@ -114,7 +114,7 @@ export function MonthCalendar({
                   {Number(ymd.slice(8))}
                 </span>
                 {items.length > 0 && (
-                  <span className="text-[0.7rem] font-semibold text-muted sm:hidden">
+                  <span className="text-xs font-semibold text-muted sm:hidden">
                     {items.length}
                   </span>
                 )}
@@ -133,7 +133,7 @@ export function MonthCalendar({
                   <span
                     key={b.id}
                     className={cn(
-                      "block truncate rounded px-1 text-[0.7rem] leading-snug",
+                      "block truncate rounded px-1 text-xs leading-snug",
                       tone(b, "chip"),
                     )}
                   >
@@ -141,7 +141,7 @@ export function MonthCalendar({
                   </span>
                 ))}
                 {items.length > 3 && (
-                  <span className="block px-1 text-[0.7rem] font-semibold text-muted">
+                  <span className="block px-1 text-xs font-semibold text-muted">
                     +{items.length - 3}
                   </span>
                 )}

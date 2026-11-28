@@ -119,7 +119,7 @@ function NextBookingCard({
             </p>
             <span
               className={cn(
-                "caps rounded-full border-2 px-2 py-px text-[0.65rem]",
+                "caps rounded-full border-2 px-2 py-px text-xs",
                 confirmed ? "border-paper bg-success" : "border-ink bg-yellow text-ink",
               )}
             >
@@ -296,7 +296,7 @@ function LoyaltyCard({ visits }: { visits: number }) {
       {/* Six stamps, then the free 7th cut; they land one by one */}
       <InView
         as="ol"
-        className="mt-5 grid max-w-sm grid-cols-7 gap-2"
+        className="mt-5 grid max-w-sm grid-cols-[repeat(6,minmax(0,1fr))_minmax(0,1.7fr)] gap-2"
         aria-label={`${stamped} de ${STAMPS_TO_FREE} carimbos; o sétimo corte é grátis`}
       >
         {Array.from({ length: STAMPS_TO_FREE + 1 }, (_, i) => {
@@ -308,7 +308,7 @@ function LoyaltyCard({ visits }: { visits: number }) {
               style={{ "--i": i } as React.CSSProperties}
               className={
                 isFree
-                  ? cn("grid aspect-square place-items-center rounded-full border-2 border-ink bg-yellow", freeUsed && "stamp-in")
+                  ? cn("grid place-items-center rounded-full border-2 border-ink bg-yellow", freeUsed && "stamp-in")
                   : isStamped
                     ? "stamp-in grid aspect-square place-items-center rounded-full border-2 border-jungle bg-jungle/90 text-paper"
                     : "grid aspect-square place-items-center rounded-full border-2 border-dashed border-ink/30"
@@ -317,7 +317,7 @@ function LoyaltyCard({ visits }: { visits: number }) {
               {isStamped ? (
                 <span className="text-lg leading-none">★</span>
               ) : isFree ? (
-                <span className="caps text-[0.5rem] leading-none">Grátis</span>
+                <span className="caps text-xs leading-none">Grátis</span>
               ) : null}
             </li>
           )

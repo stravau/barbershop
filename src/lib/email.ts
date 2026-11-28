@@ -1,6 +1,7 @@
 import nodemailer from "nodemailer"
 import { Resend } from "resend"
 import { mapsUrl } from "./addresses"
+import { gcalAddUrl } from "./booking-links"
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, getSiteUrl, whatsappUrl } from "./site"
 import { formatLisbon } from "./tz"
 
@@ -84,29 +85,6 @@ export async function sendEmail(
 }
 
 // ---------- helpers ----------
-
-/** Format Date for Google Calendar URL (YYYYMMDDTHHmmssZ) */
-function gcalDateString(d: Date): string {
-  return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")
-}
-
-function gcalAddUrl(opts: {
-  title: string
-  start: Date
-  end: Date
-  details: string
-  location: string
-}): string {
-  const dates = `${gcalDateString(opts.start)}/${gcalDateString(opts.end)}`
-  const params = new URLSearchParams({
-    action: "TEMPLATE",
-    text: opts.title,
-    dates,
-    details: opts.details,
-    location: opts.location,
-  })
-  return `https://www.google.com/calendar/render?${params.toString()}`
-}
 
 function priceFormat(p: number): string {
   return p.toFixed(2).replace(".", ",") + " €"

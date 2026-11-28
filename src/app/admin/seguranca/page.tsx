@@ -76,7 +76,7 @@ export default async function SegurancaPage({ searchParams }: PageProps) {
                 <span className="font-semibold">
                   {deviceLabel(s.userAgent)}
                   {s.id === me?.id && (
-                    <span className="caps ml-2 rounded bg-yellow px-1.5 py-0.5 text-[0.7rem] ring-1 ring-ink">
+                    <span className="caps ml-2 rounded bg-yellow px-1.5 py-0.5 text-xs ring-1 ring-ink">
                       esta
                     </span>
                   )}
@@ -137,7 +137,7 @@ export default async function SegurancaPage({ searchParams }: PageProps) {
                   <span className="flex items-center gap-2">
                     <span
                       className={cn(
-                        "caps rounded px-1.5 py-0.5 text-[0.7rem]",
+                        "caps rounded px-1.5 py-0.5 text-xs",
                         a.success ? "bg-success/10 text-success" : "bg-danger/10 text-danger",
                       )}
                     >

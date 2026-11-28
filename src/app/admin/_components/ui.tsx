@@ -17,7 +17,7 @@ export function StatusPill({ status, done }: { status: string; done?: boolean })
   return (
     <span
       className={cn(
-        "caps inline-block whitespace-nowrap rounded-full border px-2 py-0.5 text-[0.7rem]",
+        "caps inline-block whitespace-nowrap rounded-full border px-2 py-0.5 text-xs",
         cfg.className,
       )}
     >
@@ -55,7 +55,7 @@ export function CityTag({ location }: { location: string }) {
   return (
     <span
       className={cn(
-        "caps inline-block rounded px-1.5 py-0.5 text-[0.7rem]",
+        "caps inline-block rounded px-1.5 py-0.5 text-xs",
         location === "lisboa" ? "bg-jungle text-paper" : "bg-ink/10 text-ink",
       )}
     >
@@ -94,7 +94,7 @@ export function FilterChips({
             "rounded-full border px-3 py-1 text-sm transition",
             o.active
               ? "border-ink bg-yellow font-semibold"
-              : "border-ink/20 bg-card hover:border-ink",
+              : "border-ink/50 bg-card hover:border-ink",
           )}
         >
           {o.label}
@@ -151,7 +151,7 @@ export function LoyaltyBadge({ stamped }: { stamped: number }) {
   return (
     <span
       className={cn(
-        "caps ml-1.5 inline-block rounded px-1.5 py-0.5 text-[0.7rem]",
+        "caps ml-1.5 inline-block rounded px-1.5 py-0.5 text-xs",
         nextFree ? "bg-yellow ring-1 ring-ink" : "bg-ink/10",
       )}
     >

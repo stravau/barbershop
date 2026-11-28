@@ -77,7 +77,7 @@ function NextBookingBarInner() {
           </span>
           <span
             className={cn(
-              "caps rounded-full border-2 px-2 py-px text-[0.65rem]",
+              "caps rounded-full border-2 px-2 py-px text-xs",
               next.status === "CONFIRMED" ? "border-paper bg-success" : "border-ink bg-yellow text-ink",
             )}
           >
@@ -150,7 +150,7 @@ function NextFreeSlot({ slot }: { slot: FreeSlot }) {
       className="relative mt-3 flex w-full items-stretch rounded-md border-2 border-ink bg-jungle text-left text-paper shadow-[3px_3px_0_var(--ink)] transition [contain:inline-size] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_var(--ink)] md:hidden"
     >
       <span className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-3 py-2.5">
-        <span className="caps flex items-center gap-2 text-[0.7rem] text-yellow">
+        <span className="caps flex items-center gap-2 text-xs text-yellow">
           <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7ee08a] opacity-75 motion-reduce:animate-none" />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#7ee08a]" />

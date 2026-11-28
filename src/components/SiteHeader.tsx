@@ -54,9 +54,10 @@ export function SiteHeader() {
         {signedIn && session?.signedIn && (
           <>
             {/* Phones: menu button left, greeting in the middle, logo right.
-                The button's box is as wide as the logo so the greeting is centred. */}
+                The button's box is as wide as the logo so the greeting is centred.
+                Not in the account area, whose title already says it. */}
             <p className="font-display min-w-0 flex-1 truncate text-center text-lg md:hidden">
-              Olá, {session.name.split(" ")[0]}!
+              {!pathname.startsWith("/conta") && `Olá, ${session.name.split(" ")[0]}!`}
             </p>
             <div className="order-first flex w-[51px] shrink-0 justify-start md:hidden">
               <button
@@ -94,7 +95,7 @@ export function SiteHeader() {
             target="_blank"
             rel="noopener"
             aria-label={`Instagram @${INSTAGRAM_HANDLE}`}
-            title={`Segue-nos no Instagram @${INSTAGRAM_HANDLE}`}
+            title={`Segue no Instagram @${INSTAGRAM_HANDLE}`}
             className="hidden h-9 w-9 place-items-center rounded-md transition hover:bg-paper-dark min-[380px]:grid"
           >
             <InstagramIcon className="h-6 w-6" />

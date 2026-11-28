@@ -96,7 +96,7 @@ function GroupCard({ group }: { group: DuplicateGroup }) {
     <li className="rounded-lg border-2 border-ink/20 bg-card p-4">
       <div className="flex flex-wrap gap-1.5">
         {group.reasons.map((r) => (
-          <span key={r} className="caps rounded bg-yellow/40 px-1.5 py-0.5 text-[0.7rem]">
+          <span key={r} className="caps rounded bg-yellow/40 px-1.5 py-0.5 text-xs">
             {r}
           </span>
         ))}

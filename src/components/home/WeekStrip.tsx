@@ -53,7 +53,7 @@ export function WeekStrip({ days }: { days: WeekStripDay[] }) {
             <div className="flex items-center justify-between gap-2">
               <span className={cn("caps text-sm", isToday ? "text-ink" : "text-paper/70")}>{d.name}</span>
               {isToday && (
-                <span className="caps rounded-full bg-ink px-1.5 py-px text-[0.6rem] leading-none text-yellow">Hoje</span>
+                <span className="caps rounded-full bg-ink px-1.5 py-px text-xs leading-none text-yellow">Hoje</span>
               )}
             </div>
             <p className={cn("font-display mt-1 text-xl", isToday ? "text-ink" : "text-yellow")}>{d.city}</p>

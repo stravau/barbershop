@@ -20,7 +20,7 @@ export function SlotStub({
       aria-label={`${label} vaga: ${when} às ${slot.time}. Marcar`}
       className="flex h-14 shrink-0 flex-col items-center justify-center rounded-md border-2 border-ink bg-jungle px-3 leading-none text-paper shadow-[3px_3px_0_var(--ink)] transition active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_var(--ink)]"
     >
-      <span className="caps text-[0.6rem] text-yellow">
+      <span className="caps text-xs text-yellow">
         {label} · {when}
       </span>
       <span className="font-display mt-1 text-2xl tabular-nums">{slot.time}</span>

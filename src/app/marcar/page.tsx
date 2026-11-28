@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { ArrowLeft, ChevronRight, Check, AlertCircle } from "lucide-react"
+import { ArrowLeft, ChevronRight, Check, AlertCircle, CalendarPlus } from "lucide-react"
 import {
   BOOKING_WINDOW_DAYS,
   DAY_SHORT,
@@ -26,6 +26,7 @@ import {
 } from "@/lib/services"
 import { formatLisbon } from "@/lib/tz"
 import { whatsappUrl } from "@/lib/site"
+import { gcalAddUrl } from "@/lib/booking-links"
 import { BACK_PILL, BackLink, isSignInPath } from "@/components/BackLink"
 import { hasNavigatedInApp, previousInAppPath } from "@/components/TopLoader"
 import { cn } from "@/lib/utils"
@@ -49,6 +50,31 @@ interface SuccessPayload {
   serviceName: string
   priceEur: number
   location: LocationId
+  startUtcIso: string
+  durationMin: number
+  email: string
+}
+
+type Account =
+  | { signedIn: false }
+  | { signedIn: true; name: string; phone: string; email: string }
+
+/** Signed in? null while asking. Asked once for the whole flow. */
+function useAccount(): Account | null {
+  const [account, setAccount] = useState<Account | null>(null)
+  useEffect(() => {
+    fetch("/api/conta/sessao", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((s: Account) => setAccount(s))
+      .catch(() => setAccount({ signedIn: false }))
+  }, [])
+  return account
+}
+
+/** Sign in (or register) and come back to this same step, with the choice in the URL. */
+function goToSignIn(): void {
+  const here = `${window.location.pathname}${window.location.search}`
+  window.location.href = `/conta/entrar?next=${encodeURIComponent(here)}`
 }
 
 /** Days shown before "Ver mais dias". */
@@ -127,6 +153,7 @@ function MarcarFlow() {
   const params = useSearchParams()
   const router = useRouter()
   const [success, setSuccess] = useState<SuccessPayload | null>(null)
+  const account = useAccount()
 
   // Everything chosen so far comes from the URL
   const services = parseServicesParam(params.get("services")) as ServiceId[]
@@ -194,6 +221,10 @@ function MarcarFlow() {
           {!success && <StepProgress step={step} />}
         </div>
 
+        {/* Said from the start, so it's never a surprise at the last step
+            (which has its own reminder) */}
+        {!success && step !== "confirmar" && account?.signedIn === false && <SignInNotice />}
+
         <div className="overflow-hidden rounded-lg border-2 border-ink bg-card p-5 shadow-[6px_6px_0_var(--ink)] sm:p-8">
           {/* Keyed by step: each one slides in as it opens */}
           <div key={success ? "enviado" : step} className="step-in">
@@ -222,6 +253,7 @@ function MarcarFlow() {
             />
           ) : (
             <ConfirmStep
+              account={account}
               choice={choice as Required<Choice>}
               onBack={() => back({ ...choice, slotIso: undefined }, "quando")}
               onPickAnother={() => back({ ...choice, slotIso: undefined }, "quando")}
@@ -237,6 +269,23 @@ function MarcarFlow() {
         </div>
       </div>
     </main>
+  )
+}
+
+/** Signed out on steps 1 and 2: an account is needed, and they can sign in right away. */
+function SignInNotice() {
+  return (
+    <div className="mb-6 flex flex-col gap-3 rounded-md border-2 border-ink bg-yellow/25 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+      <div>
+        <p className="font-semibold">Para marcar, precisas de entrar na tua conta.</p>
+        <p className="mt-0.5 text-sm text-ink/80">
+          Basta o teu email. Podes entrar já ou só no fim, sem perderes o que escolheste.
+        </p>
+      </div>
+      <button type="button" onClick={goToSignIn} className="btn btn-sm shrink-0 self-start sm:self-auto">
+        Entrar agora
+      </button>
+    </div>
   )
 }
 
@@ -483,7 +532,7 @@ function WhenStep({
                 "rounded-md border-2 p-4 text-left transition",
                 selected
                   ? "border-ink bg-yellow/30 shadow-[3px_3px_0_var(--ink)]"
-                  : "border-ink/20 bg-paper hover:border-ink",
+                  : "border-ink/50 bg-paper hover:border-ink",
               )}
             >
               <span className="font-display block text-2xl sm:text-3xl">{loc.name}</span>
@@ -623,7 +672,7 @@ function DayChip({
           ? "cursor-not-allowed border-ink/10 bg-paper-dark/40 text-muted"
           : selected
             ? "border-ink bg-yellow shadow-[3px_3px_0_var(--ink)]"
-            : "border-ink/20 bg-paper hover:border-ink",
+            : "border-ink/50 bg-paper hover:border-ink",
       )}
     >
       <span className="caps block text-xs">{label}</span>
@@ -723,7 +772,7 @@ function DaySlots({
           key={iso}
           type="button"
           onClick={() => onPick(iso)}
-          className="rounded-md border-2 border-ink/20 bg-paper px-3 py-2.5 text-lg font-semibold tabular-nums transition hover:border-ink hover:bg-yellow"
+          className="rounded-md border-2 border-ink/50 bg-paper px-3 py-2.5 text-lg font-semibold tabular-nums transition hover:border-ink hover:bg-yellow"
         >
           {formatLisbon(new Date(iso), "HH:mm")}
         </button>
@@ -733,45 +782,33 @@ function DaySlots({
 }
 
 // ---------- STEP 3: confirm (account details, notes, send) ----------
-type Account =
-  | { signedIn: false }
-  | { signedIn: true; name: string; phone: string; email: string }
-
 function ConfirmStep({
+  account,
   choice,
   onBack,
   onPickAnother,
   onSuccess,
 }: {
+  account: Account | null
   choice: Required<Choice>
   onBack: () => void
   onPickAnother: () => void
   onSuccess: (p: SuccessPayload) => void
 }) {
-  const [account, setAccount] = useState<Account | null>(null)
   // (Rendered in the browser only: the flow reads the URL inside <Suspense>)
   const [notes, setNotes] = useState(readNotes)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<{ text: string; taken?: boolean } | null>(null)
   const combo: Combo = useMemo(() => buildCombo(choice.services), [choice.services])
 
-  useEffect(() => {
-    fetch("/api/conta/sessao", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((s: Account) => setAccount(s))
-      .catch(() => setAccount({ signedIn: false }))
-  }, [])
-
   const whenLocal = useMemo(
     () => formatLisbon(new Date(choice.slotIso), "EEEE, dd/MM/yyyy 'às' HH:mm"),
     [choice.slotIso],
   )
 
-  /** Sign in (or register) and come back to this step, with the choice in the URL. */
   function signIn() {
     writeNotes(notes.trim())
-    const here = `${window.location.pathname}${window.location.search}`
-    window.location.href = `/conta/entrar?next=${encodeURIComponent(here)}`
+    goToSignIn()
   }
 
   async function send() {
@@ -809,6 +846,9 @@ function ConfirmStep({
         serviceName: json.booking.service,
         priceEur: json.booking.priceEur,
         location: choice.location,
+        startUtcIso: choice.slotIso,
+        durationMin: combo.durationMin,
+        email: account.email,
       })
     } catch {
       setError({ text: "Sem ligação. Verifica a internet e tenta outra vez." })
@@ -924,8 +964,20 @@ function SuccessStep({
 }) {
   const whatsapp = whatsappUrl()
   const viewUrl = `/marcacao/${payload.bookingId}?token=${payload.clientToken}`
+  const start = new Date(payload.startUtcIso)
+  const city = cityName(payload.location)
+  // Saved as provisional (the .ics says TENTATIVE): the location only comes with the confirmation
+  const googleCalendar = gcalAddUrl({
+    title: `Tarzan's Barbershop: ${payload.serviceName}`,
+    start,
+    end: new Date(start.getTime() + payload.durationMin * 60_000),
+    details: `${payload.serviceName} (${payload.durationMin} min, ${formatPrice(payload.priceEur)}). Por confirmar.\n${window.location.origin}${viewUrl}`,
+    location: city,
+  })
+  const icsHref = `/api/bookings/${payload.bookingId}/ics?token=${payload.clientToken}`
   return (
-    <div className="text-center">
+    <div>
+      <div className="text-center">
       <p className="font-script -rotate-3 text-5xl text-jungle">Obrigado!</p>
       <h2 id="marcar-passo" tabIndex={-1} className="mt-4 text-3xl outline-none sm:text-4xl">
         Pedido enviado
@@ -935,7 +987,7 @@ function SuccessStep({
         <div className="min-w-0 flex-1 px-4 py-3.5">
           <p className="text-lg font-semibold first-letter:uppercase">{payload.whenLocal}</p>
           <p className="mt-0.5 text-sm text-paper/80">
-            {payload.serviceName} · {formatPrice(payload.priceEur)} · {cityName(payload.location)}
+            {payload.serviceName} · {formatPrice(payload.priceEur)} · {city}
           </p>
         </div>
         <div
@@ -945,17 +997,40 @@ function SuccessStep({
           ★
         </div>
       </div>
-      <p className="mx-auto mt-6 max-w-md text-ink/80">
-        A marcação fica <strong>pendente</strong> até ser confirmada, o que
-        costuma demorar poucas horas. Vais receber a confirmação por email, com
-        a localização.
-      </p>
-      <p className="mx-auto mt-3 max-w-md text-sm text-muted">
-        Não chegou nada em alguns minutos? Espreita a pasta de{" "}
-        <strong className="text-ink">spam / lixo eletrónico</strong> e marca
-        como &ldquo;Não é spam&rdquo; para receberes os próximos.
+      </div>
+
+      {/* What happens next, the certain part first */}
+      <ol aria-label="O que acontece a seguir" className="mx-auto mt-8 max-w-md">
+        <NextStep done title="A hora fica guardada para ti">
+          Mais ninguém a pode marcar enquanto esperas pela confirmação.
+        </NextStep>
+        <NextStep title="Recebes a confirmação por email">
+          Costuma demorar poucas horas. Vai para <strong className="break-all text-ink">{payload.email}</strong>.
+        </NextStep>
+        <NextStep last title="Com ela, a localização">
+          Vem no mesmo email, e fica também em &ldquo;Ver estado da marcação&rdquo;.
+        </NextStep>
+      </ol>
+
+      <div className="mx-auto mt-6 max-w-md rounded-md border-2 border-dashed border-ink/50 p-4">
+        <p className="caps flex items-center gap-1.5 text-xs text-muted">
+          <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" /> Guardar no calendário
+        </p>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          <a href={googleCalendar} target="_blank" rel="noopener" className="btn-ghost px-3 py-1.5 text-sm">
+            Google Calendar
+          </a>
+          <a href={icsHref} className="btn-ghost px-3 py-1.5 text-sm">
+            iPhone / Outlook
+          </a>
+        </div>
+      </div>
+
+      <p className="mx-auto mt-4 max-w-md text-xs text-muted">
+        O email não chegou? Espreita o spam e marca-o como &ldquo;não é spam&rdquo;.
       </p>
 
+      <div className="text-center">
       <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
         <a href={viewUrl} className="btn-ghost">
           Ver estado da marcação
@@ -970,7 +1045,44 @@ function SuccessStep({
       <button onClick={onReset} className="link mt-7 text-sm font-semibold">
         Fazer outra marcação
       </button>
+      </div>
     </div>
+  )
+}
+
+/** One line of "what happens next": a stamped tick once done, a dashed circle until then. */
+function NextStep({
+  title,
+  children,
+  done = false,
+  last = false,
+}: {
+  title: string
+  children: React.ReactNode
+  done?: boolean
+  last?: boolean
+}) {
+  return (
+    <li className="flex gap-3">
+      <div className="flex flex-col items-center" aria-hidden="true">
+        <span
+          className={cn(
+            "grid h-7 w-7 shrink-0 place-items-center rounded-full border-2",
+            done ? "-rotate-6 border-ink bg-ink text-yellow" : "border-dashed border-ink/50 bg-paper",
+          )}
+        >
+          {done && <Check className="h-3.5 w-3.5" strokeWidth={3.5} />}
+        </span>
+        {!last && <span className="my-1 w-0 flex-1 border-l-2 border-dashed border-ink/30" />}
+      </div>
+      <div className={cn("min-w-0 pt-0.5", !last && "pb-4")}>
+        <p className="font-semibold">
+          {title}
+          <span className="sr-only">{done ? " (feito)" : " (a seguir)"}</span>
+        </p>
+        <p className="mt-0.5 text-sm text-ink/80">{children}</p>
+      </div>
+    </li>
   )
 }
 

@@ -16,13 +16,11 @@
   --yellow: #f5c518;
   --jungle: #1f3a2b;
   --danger: #b42318;
-  --success: #2f7a3e;
+  --success: #276836;
 }
 
 @theme inline {
   --color-background: var(--paper);
-  --color-background-elevated: var(--card);
-  --color-foreground: var(--ink);
   --color-muted: var(--muted);
   --color-border: var(--rule);
   --color-paper: var(--paper);
@@ -175,7 +173,8 @@
   /* ---- Form fields ---- */
   .input {
     width: 100%;
-    border: 2px solid color-mix(in srgb, var(--ink) 25%, transparent);
+    /* 50%: the field's edge stays visible (3:1 against the card) */
+    border: 2px solid color-mix(in srgb, var(--ink) 50%, transparent);
     border-radius: 6px;
     background: var(--card);
     padding: 0.6rem 0.9rem;
@@ -346,7 +345,7 @@ html[data-hero-seen] .sticker-anim {
   }
 }
 
-/* Skeleton pieces: a soft shine sweeping across (still with reduced motion) */
+/* Skeleton pieces: a soft shine sweeping across (none with reduced motion) */
 @keyframes bone-shine {
   from {
     background-position: 100% 0;

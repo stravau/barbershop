@@ -211,7 +211,7 @@ export function ManualBookingForm({ today, clients }: { today: string; clients: 
           {SERVICES.map((s) => (
             <label
               key={s.id}
-              className="flex cursor-pointer items-center gap-2 rounded-md border-2 border-ink/20 bg-card px-3 py-2.5 transition hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-yellow/30"
+              className="flex cursor-pointer items-center gap-2 rounded-md border-2 border-ink/50 bg-card px-3 py-2.5 transition hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-yellow/30"
             >
               <input
                 type="checkbox"

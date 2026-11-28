@@ -208,7 +208,7 @@ export default async function NumerosPage() {
                 <li key={t.clientId} className="flex items-center justify-between py-2">
                   <span>
                     <span className="mr-2 text-muted tabular-nums">{i + 1}.</span>
-                    {nameById.get(t.clientId) ?? "—"}
+                    {nameById.get(t.clientId) ?? "Sem nome"}
                   </span>
                   <span className="tabular-nums">
                     {t._count} {t._count === 1 ? "visita" : "visitas"}
