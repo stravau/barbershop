@@ -51,10 +51,14 @@ function LoyaltyCardSkeleton() {
   )
 }
 
-/** Express tab. */
+/** Início tab: the "Nova marcação" button, express and the card. */
 export function ExpressTabSkeleton() {
   return (
     <>
+      <div className="mb-8">
+        <span className="block h-14 rounded-md border-2 border-ink/20 bg-yellow/40" />
+        <span className="bone mx-auto mt-3 block h-3 w-40" />
+      </div>
       <ExpressCardSkeleton />
       <LoyaltyCardSkeleton />
     </>
