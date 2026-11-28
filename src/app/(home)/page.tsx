@@ -74,7 +74,7 @@ function Hero({ nextSlot }: { nextSlot: FreeSlot | null }) {
         aria-hidden="true"
         className="sunburst hero-zoom pointer-events-none absolute top-1/2 left-1/2 -z-10 aspect-square w-[max(150vw,150vh)] -translate-x-1/2 -translate-y-1/2"
       />
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-10 sm:px-6 md:grid-cols-[1.15fr_1fr] md:py-6 md:group-has-[[data-express]]/hero:pt-[clamp(1rem,4vh,5rem)] md:group-has-[[data-express]]/hero:pb-[clamp(1.25rem,4vh,6rem)]">
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-10 sm:px-6 md:grid-cols-[1.15fr_1fr] md:self-stretch md:py-16 md:group-has-[[data-express]]/hero:pt-[clamp(1rem,4vh,5rem)] md:group-has-[[data-express]]/hero:pb-[clamp(1.25rem,4vh,6rem)]">
         {/* (On phones under ~400px the name and tagline shrink to fit the width.)
             Everything is centred under the name. From md up the grid column
             is exactly as wide as "TARZAN'S" (its min-content). */}
@@ -115,16 +115,18 @@ function Hero({ nextSlot }: { nextSlot: FreeSlot | null }) {
           </div>
         </div>
 
-        {/* From md up: a phone playing the Instagram videos */}
-        <div className="hero-anim relative mx-auto hidden w-fit [--d:.2s] md:block">
-          <ReelsPhone
-            reels={REELS}
-            // Nearly the whole height of the first screen (header, a little margin,
-            // the tilt and the shadow off), the width following from the 9:16
-            // screen; never wider than its column leaves room for (with the sticker)
-            className="w-[min(calc((100svh-174px)*0.5625+24px),calc((min(100vw,72rem)-6.5rem)*0.44))] min-w-[240px] md:group-has-[[data-express]]/hero:w-[min(calc((100svh-254px)*0.5625+24px),calc((min(100vw,72rem)-6.5rem)*0.44))]"
-          />
-          {cut && <CutPrice price={cut.priceEur} className="sticker-anim -top-4 -right-10 [--d:.6s]" />}
+        {/* From md up: a phone playing the Instagram videos. It takes no room
+            in the layout: this box is the column, stretched to the hero's
+            height (a size container), and the phone is drawn over it about
+            1.2 times as tall as the hero, centred, so its top and bottom run
+            past the cream and are cut off by the section. Its width follows
+            from the 9:16 screen; it may reach into the gap on the left and
+            the page margin on the right, keeping room for the sticker. */}
+        <div className="hero-anim relative hidden self-stretch [container-type:size] [--d:.2s] md:block">
+          <div className="absolute top-1/2 left-[max(-28px,calc((100cqw-var(--w))/2))] w-(--w) -translate-y-1/2 [--w:min(calc(((100cqh+8rem)*1.2-24px)*0.5625+24px),calc(100cqw+28px+(100vw-min(100vw,72rem))/2+1.5rem-48px))]">
+            <ReelsPhone reels={REELS} />
+            {cut && <CutPrice price={cut.priceEur} className="sticker-anim top-[12%] -right-10 [--d:.6s]" />}
+          </div>
         </div>
 
       </div>
