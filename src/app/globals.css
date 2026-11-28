@@ -633,3 +633,60 @@ html[data-vt="back"]::view-transition-old(root) {
 html[data-vt="back"]::view-transition-new(root) {
   animation-name: vt-return;
 }
+
+/* ---- Booking (app/marcar) ---- */
+/* Each step slides in when it opens */
+@keyframes step-in {
+  from {
+    opacity: 0;
+    translate: 18px 0;
+  }
+}
+/* A picked service: its tick lands like a stamp */
+@keyframes pick-stamp {
+  0% {
+    opacity: 0;
+    scale: 1.8;
+  }
+  60% {
+    opacity: 1;
+    scale: 0.88;
+  }
+  100% {
+    scale: 1;
+  }
+}
+/* A line printed onto the receipt; the total jumps when it changes */
+@keyframes receipt-line {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+@keyframes total-bump {
+  40% {
+    scale: 1.18;
+    color: var(--jungle);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .step-in {
+    animation: step-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .pick-stamp {
+    animation: pick-stamp 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .receipt-line {
+    animation: receipt-line 0.3s ease-out both;
+  }
+  .total-bump {
+    display: inline-block;
+    transform-origin: right bottom;
+    animation: total-bump 0.35s ease-out;
+  }
+}
+/* The receipt's torn bottom edge (zigzag) */
+.receipt {
+  --tooth: 22px;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+}

@@ -19,6 +19,7 @@ import {
   validateSelection,
   formatPrice,
   priceInSelection,
+  listPrice,
   parseServicesParam,
   type ServiceId,
   type Combo,
@@ -193,7 +194,9 @@ function MarcarFlow() {
           {!success && <StepProgress step={step} />}
         </div>
 
-        <div className="rounded-lg border-2 border-ink bg-card p-5 shadow-[6px_6px_0_var(--ink)] sm:p-8">
+        <div className="overflow-hidden rounded-lg border-2 border-ink bg-card p-5 shadow-[6px_6px_0_var(--ink)] sm:p-8">
+          {/* Keyed by step: each one slides in as it opens */}
+          <div key={success ? "enviado" : step} className="step-in">
           {success ? (
             <SuccessStep
               payload={success}
@@ -230,6 +233,7 @@ function MarcarFlow() {
               }}
             />
           )}
+          </div>
         </div>
       </div>
     </main>
@@ -242,13 +246,15 @@ function StepProgress({ step }: { step: Step }) {
     <div className="mt-5">
       <div className="flex gap-1.5" aria-hidden="true">
         {STEPS.map((s, i) => (
-          <span
-            key={s}
-            className={cn(
-              "h-2.5 flex-1 rounded-full border-2 border-ink",
-              i < n ? "bg-yellow" : "bg-transparent",
-            )}
-          />
+          <span key={s} className="h-2.5 flex-1 overflow-hidden rounded-full border-2 border-ink">
+            {/* Fills from the left when the step is reached */}
+            <span
+              className={cn(
+                "block h-full origin-left bg-yellow transition-transform duration-500 ease-out motion-reduce:transition-none",
+                i < n ? "scale-x-100" : "scale-x-0",
+              )}
+            />
+          </span>
         ))}
       </div>
       <p className="caps mt-2 text-sm text-muted">
@@ -259,6 +265,9 @@ function StepProgress({ step }: { step: Step }) {
 }
 
 // ---------- STEP 1: services (multi-select) ----------
+// Read like the shop's price board: a name, dotted leader and price per line.
+// Picking one stamps a tick beside it and runs a marker under the name; the
+// receipt below adds the lines up (combo discount included).
 function ServicesStep({
   initial,
   onPick,
@@ -273,6 +282,9 @@ function ServicesStep({
     () => (validation.ok && selected.size > 0 ? buildCombo([...selected]) : null),
     [validation, selected],
   )
+  // In the menu's order, not the order they were tapped
+  const picked = SERVICES.filter((s) => selected.has(s.id as ServiceId))
+  const saving = combo ? listPrice(combo.itemIds) - combo.priceEur : 0
 
   function toggle(id: ServiceId) {
     setSelected((prev) => {
@@ -287,64 +299,71 @@ function ServicesStep({
     <div>
       <StepTitle>Que serviços queres?</StepTitle>
       <p className="mb-5 text-muted">
-        Podes escolher mais do que um. Os combos saem mais baratos.
+        Toca para escolher, podes juntar vários. Juntos saem mais baratos.
       </p>
 
-      <div className="grid gap-3 sm:grid-cols-2">
-        {SERVICES.map((s) => {
-          const isSelected = selected.has(s.id as ServiceId)
-          const conflict =
-            s.id === "alinhamento" && selected.has("corte")
-          const price = priceInSelection([...selected], s.id as ServiceId)
-          const hasDiscount =
-            !conflict && price < s.priceEur - 0.01
+      <ul className="border-y-2 border-ink">
+        {SERVICES.map((s, i) => {
+          const id = s.id as ServiceId
+          const isSelected = selected.has(id)
+          const conflict = id === "alinhamento" && selected.has("corte")
+          const price = priceInSelection([...selected], id)
+          const hasDiscount = !conflict && price < s.priceEur - 0.01
 
           return (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => toggle(s.id as ServiceId)}
-              aria-pressed={isSelected}
-              className={cn(
-                "relative rounded-md border-2 p-4 text-left transition",
-                isSelected
-                  ? "border-ink bg-yellow/30 shadow-[3px_3px_0_var(--ink)]"
-                  : "border-ink/20 bg-paper hover:border-ink",
-                conflict && !isSelected && "opacity-50",
-              )}
-            >
-              <span
+            <li key={s.id} className={cn(i > 0 && "border-t-2 border-dashed border-ink/15")}>
+              <button
+                type="button"
+                onClick={() => toggle(id)}
+                aria-pressed={isSelected}
                 className={cn(
-                  "absolute top-3 right-3 grid h-5 w-5 place-items-center rounded border-2 border-ink",
-                  isSelected && "bg-ink text-yellow",
+                  "group -mx-2 flex w-[calc(100%+1rem)] items-start gap-3 rounded-md px-2 py-4 text-left transition-colors hover:bg-ink/[0.04] sm:gap-4",
+                  conflict && !isSelected && "opacity-45",
                 )}
               >
-                {isSelected && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
-              </span>
-
-              <span className="caps block pr-7 text-lg">{s.name}</span>
-              <span className="mt-1 block pr-7 text-sm leading-relaxed text-muted">
-                {s.description}
-              </span>
-              <span className="mt-3 flex items-baseline justify-between text-sm">
-                <span className="text-muted">
-                  {s.durationMin} min{hasDiscount ? " · com combo" : ""}
+                {/* The tick, stamped in when picked */}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 transition-colors",
+                    isSelected
+                      ? "pick-stamp -rotate-6 border-ink bg-ink text-yellow"
+                      : "border-dashed border-ink/35 group-hover:border-ink",
+                  )}
+                >
+                  {isSelected && <Check className="h-4 w-4" strokeWidth={3.5} />}
                 </span>
-                {hasDiscount ? (
-                  <span className="inline-flex items-baseline gap-2">
-                    <span className="text-xs text-muted line-through">
-                      {formatPrice(s.priceEur)}
+
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline gap-2">
+                    <span className="caps relative isolate text-xl sm:text-2xl">
+                      {/* Marker stroke under the name */}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "absolute -inset-x-1 bottom-[0.08em] -z-10 h-[0.45em] origin-left -skew-x-6 rounded-sm bg-yellow transition-transform duration-300 ease-out motion-reduce:transition-none",
+                          isSelected ? "scale-x-100" : "scale-x-0",
+                        )}
+                      />
+                      {s.name}
                     </span>
-                    <span className="font-display text-lg">{formatPrice(price)}</span>
+                    <span aria-hidden="true" className="min-w-4 flex-1 translate-y-[-0.3em] border-b-2 border-dotted border-ink/30" />
+                    <span className="shrink-0 whitespace-nowrap text-right">
+                      {hasDiscount && (
+                        <span className="mr-1.5 text-sm text-muted line-through">{formatPrice(s.priceEur)}</span>
+                      )}
+                      <span className="font-display text-xl sm:text-2xl">{formatPrice(hasDiscount ? price : s.priceEur)}</span>
+                    </span>
                   </span>
-                ) : (
-                  <span className="font-display text-lg">{formatPrice(s.priceEur)}</span>
-                )}
-              </span>
-            </button>
+                  <span className="mt-1 block text-sm text-muted">
+                    {conflict ? "Já vem incluído no corte." : `${s.description} ${s.durationMin} min.`}
+                  </span>
+                </span>
+              </button>
+            </li>
           )
         })}
-      </div>
+      </ul>
 
       {!validation.ok && selected.size > 0 && (
         <div className="mt-5 flex gap-3 rounded-md border-2 border-danger/50 bg-danger/5 p-3 text-sm text-danger">
@@ -353,21 +372,46 @@ function ServicesStep({
         </div>
       )}
 
-      {combo && (
-        <div className="mt-5 flex flex-wrap items-baseline justify-between gap-3 rounded-md border-2 border-ink bg-paper p-4">
-          <div>
-            <div className="caps text-lg">{combo.name}</div>
-            <div className="text-sm text-muted">{combo.durationMin} minutos</div>
+      {/* The receipt: one line per service, the combo discount, the total */}
+      <div className="mt-7 drop-shadow-[3px_3px_0_var(--ink)]">
+        <div className="receipt border-2 border-b-0 border-ink bg-[#fffdf6] px-5 pt-4 pb-7">
+          <p className="caps flex items-center justify-between text-xs text-muted">
+            <span>O teu pedido</span>
+            <span>Tarzan&apos;s ★</span>
+          </p>
+          {picked.length === 0 ? (
+            <p className="mt-3 text-sm text-muted">Ainda nada. Escolhe um serviço acima.</p>
+          ) : (
+            <ul className="mt-3 space-y-1 text-sm tabular-nums">
+              {picked.map((s) => (
+                <li key={s.id} className="receipt-line flex justify-between gap-4">
+                  <span className="caps">{s.name}</span>
+                  <span>{formatPrice(s.priceEur)}</span>
+                </li>
+              ))}
+              {saving > 0.005 && (
+                <li key={`desconto-${saving}`} className="receipt-line flex justify-between gap-4 font-semibold text-jungle">
+                  <span>Desconto por juntar</span>
+                  <span>−{formatPrice(saving)}</span>
+                </li>
+              )}
+            </ul>
+          )}
+          <div className="mt-3 flex items-baseline justify-between border-t-2 border-dashed border-ink/30 pt-3">
+            <span className="caps text-sm">Total{combo ? ` · ${combo.durationMin} min` : ""}</span>
+            <span key={combo?.priceEur ?? 0} className="total-bump font-display text-3xl tabular-nums">
+              {formatPrice(combo?.priceEur ?? 0)}
+            </span>
           </div>
-          <div className="font-display text-3xl">{formatPrice(combo.priceEur)}</div>
+          <p className="mt-1 text-right text-xs text-muted">Pagas no fim, em MB WAY ou dinheiro.</p>
         </div>
-      )}
+      </div>
 
       <div className="mt-7 flex justify-end">
         <button
           disabled={!combo}
           onClick={() => combo && onPick([...selected])}
-          className="btn"
+          className={cn("btn", combo && "btn-live")}
         >
           Continuar <ChevronRight className="h-4 w-4" />
         </button>
