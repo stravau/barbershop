@@ -17,7 +17,7 @@ const ERRORS: Record<string, string> = {
 }
 
 interface PageProps {
-  searchParams: Promise<{ erro?: string; next?: string }>
+  searchParams: Promise<{ erro?: string; next?: string; nome?: string }>
 }
 
 /** First sign-in with a new email: name and phone to finish the account. */
@@ -43,7 +43,15 @@ export default async function RegistoPage({ searchParams }: PageProps) {
         <input type="hidden" name="next" value={next} />
         <label className="block">
           <span className="mb-1.5 block text-sm font-semibold">Nome</span>
-          <input name="name" required autoComplete="name" placeholder="João Silva" className="input" />
+          <input
+            name="name"
+            required
+            autoComplete="name"
+            // Signed in with Google: the name it gave us
+            defaultValue={sp.nome?.slice(0, 80) ?? ""}
+            placeholder="João Silva"
+            className="input"
+          />
         </label>
         <label className="block">
           <span className="mb-1.5 block text-sm font-semibold">Telemóvel</span>

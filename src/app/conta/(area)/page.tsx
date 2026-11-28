@@ -19,6 +19,7 @@ import { ExpressCardSkeleton } from "@/app/conta/_components/Skeletons"
 import { ExpressSlot } from "@/components/ExpressSlot"
 import { InView } from "@/components/InView"
 import { InstagramIcon } from "@/components/InstagramIcon"
+import { PasskeySetupCard } from "@/components/PasskeyButtons"
 import { TransitionLink } from "@/components/PageTransition"
 
 export const metadata: Metadata = { title: "A minha conta", robots: "noindex" }
@@ -49,10 +50,10 @@ export default async function ContaPage({ searchParams }: PageProps) {
   const sp = await searchParams
   const now = new Date()
 
-  const bookings = await prisma.booking.findMany({
-    where: { clientId: client.id },
-    orderBy: { startUtc: "asc" },
-  })
+  const [bookings, passkeyCount] = await Promise.all([
+    prisma.booking.findMany({ where: { clientId: client.id }, orderBy: { startUtc: "asc" } }),
+    prisma.clientPasskey.count({ where: { clientId: client.id } }),
+  ])
   const upcoming = bookings.filter(
     (b) => b.startUtc >= now && (b.status === "PENDING" || b.status === "CONFIRMED"),
   )
@@ -71,6 +72,9 @@ export default async function ContaPage({ searchParams }: PageProps) {
         )}
 
         <NewBooking quiet={upcoming.length > 0} />
+
+        {/* "Entra mais depressa com Face ID" until they have one (more devices: Os meus dados) */}
+        <PasskeySetupCard skip={passkeyCount > 0} />
 
         {/* The suggestions check the agenda: they stream in, the rest shows at once */}
         <Suspense fallback={<ExpressCardSkeleton />}>

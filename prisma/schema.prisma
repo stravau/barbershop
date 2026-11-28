@@ -29,6 +29,7 @@ model Client {
   standingNote      String? // shown on every booking of theirs in the admin
   createdAt     DateTime  @default(now())
   bookings      Booking[]
+  passkeys      ClientPasskey[]
 
   @@index([phone])
 }
@@ -135,6 +136,22 @@ model ClientLoginCode {
   usedAt    DateTime?
 
   @@index([email, createdAt])
+}
+
+// A passkey a client signs in with (Face ID, fingerprint, the phone's screen
+// lock), set up from their account. The id is the credential's ID (base64url).
+model ClientPasskey {
+  id         String    @id
+  clientId   String
+  client     Client    @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  publicKey  Bytes
+  counter    Int       @default(0)
+  transports String? // comma-separated, as the browser reported them
+  device     String? // e.g. "iPhone", from the browser that set it up
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+
+  @@index([clientId])
 }
 
 // A signed-in client. clientId is null until they finish registering

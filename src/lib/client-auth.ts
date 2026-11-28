@@ -96,12 +96,27 @@ export async function verifyClientCode(
   await prisma.clientLoginCode.updateMany({ where: { email, usedAt: null }, data: { usedAt: new Date() } })
   await recordAttempt(ip, "client-code", true, userAgent)
 
-  const client = await findClientByEmail(email)
+  return (await startClientSession(email)) ? "ok" : "expired"
+}
+
+/**
+ * Signs the browser in as this email (any way of proving it: the code, Google,
+ * a passkey): a session row and its cookie. Linked to the client with that
+ * email, or to `clientId` when the caller already knows it (a passkey).
+ * Returns the client it's linked to (null: registration comes next), or
+ * false without ADMIN_SECRET.
+ */
+export async function startClientSession(
+  rawEmail: string,
+  clientId?: string,
+): Promise<false | { clientId: string | null }> {
+  const email = normalizeEmail(rawEmail)
+  const id = clientId ?? (await findClientByEmail(email))?.id ?? null
   const session = await prisma.clientSession.create({
-    data: { email, clientId: client?.id ?? null, expiresAt: new Date(Date.now() + CLIENT_SESSION_TTL_MS) },
+    data: { email, clientId: id, expiresAt: new Date(Date.now() + CLIENT_SESSION_TTL_MS) },
   })
   const value = await sign("client", session.id, CLIENT_SESSION_TTL_MS)
-  if (!value) return "expired"
+  if (!value) return false
   ;(await cookies()).set(CLIENT_COOKIE_NAME, value, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -109,7 +124,7 @@ export async function verifyClientCode(
     path: "/",
     maxAge: Math.floor(CLIENT_SESSION_TTL_MS / 1000),
   })
-  return "ok"
+  return { clientId: id }
 }
 
 /** The client with this email (the one with most bookings, if several). */

@@ -1,5 +1,9 @@
 import type { Metadata } from "next"
 import { requireClient } from "@/lib/client-auth"
+import { prisma } from "@/lib/prisma"
+import { formatLisbon } from "@/lib/tz"
+import { PasskeySetupCard } from "@/components/PasskeyButtons"
+import { removePasskey } from "@/app/conta/passkey-actions"
 import { Card, Notice } from "@/app/conta/_components/ContaShell"
 import { ConfirmForm } from "@/app/conta/_components/ConfirmSubmit"
 import { LogoutButton } from "@/components/LogoutButton"
@@ -25,6 +29,7 @@ export default async function DadosPage({ searchParams }: PageProps) {
   const sp = await searchParams
   // Stored as 351XXXXXXXXX; show the familiar 9 digits for Portuguese numbers
   const phone = client.phone.startsWith("351") ? client.phone.slice(3) : client.phone
+  const passkeys = await prisma.clientPasskey.findMany({ where: { clientId: client.id }, orderBy: { createdAt: "asc" } })
 
   return (
     <>
@@ -77,6 +82,36 @@ export default async function DadosPage({ searchParams }: PageProps) {
             Guardar
           </SubmitButton>
         </form>
+      </Card>
+
+      {/* Face ID / fingerprint: the devices that can sign in without a code */}
+      <Card className="mt-8">
+        <h2 className="text-2xl">Entrar sem código</h2>
+        <p className="mt-1 text-sm text-ink/80">
+          Com Face ID, Touch ID ou a impressão digital entras com um toque, sem esperar pelo email.
+        </p>
+        {passkeys.length > 0 && (
+          <ul className="mt-4 divide-y divide-rule border-y-2 border-ink">
+            {passkeys.map((p) => (
+              <li key={p.id} className="flex items-center justify-between gap-3 py-2.5">
+                <div>
+                  <p className="font-semibold">{p.device ?? "Dispositivo"}</p>
+                  <p className="text-xs text-muted">
+                    Ativado a {formatLisbon(p.createdAt, "dd/MM/yyyy")}
+                    {p.lastUsedAt && ` · usado a ${formatLisbon(p.lastUsedAt, "dd/MM/yyyy")}`}
+                  </p>
+                </div>
+                <form action={removePasskey}>
+                  <input type="hidden" name="id" value={p.id} />
+                  <SubmitButton pendingText="A remover…" className="btn-ghost border-danger px-3 py-1 text-sm text-danger hover:bg-danger/5">
+                    Remover
+                  </SubmitButton>
+                </form>
+              </li>
+            ))}
+          </ul>
+        )}
+        <PasskeySetupCard always className="mt-4" />
       </Card>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t-2 border-ink pt-6">

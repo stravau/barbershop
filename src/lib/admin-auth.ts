@@ -45,7 +45,7 @@ export async function requestInfo(): Promise<{ ip: string; userAgent: string | n
 /** Admin and client logins are limited separately (one can't lock out the other). */
 const SCOPE_STAGES = {
   admin: ["password", "code"],
-  client: ["client-email", "client-code"],
+  client: ["client-email", "client-code", "client-passkey", "client-google"],
 } as const
 export type AttemptStage = (typeof SCOPE_STAGES)[keyof typeof SCOPE_STAGES][number]
 

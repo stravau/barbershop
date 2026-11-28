@@ -204,6 +204,11 @@ export async function mergeClients(
       where: { clientId: { in: others.map((o) => o.id) } },
       data: { clientId: primaryId },
     })
+    // Their passkeys too, or deleting the records below would drop them
+    await tx.clientPasskey.updateMany({
+      where: { clientId: { in: others.map((o) => o.id) } },
+      data: { clientId: primaryId },
+    })
     await tx.client.deleteMany({ where: { id: { in: others.map((o) => o.id) } } })
     await tx.client.update({
       where: { id: primaryId },
