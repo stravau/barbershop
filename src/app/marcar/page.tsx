@@ -25,7 +25,7 @@ import {
 } from "@/lib/services"
 import { formatLisbon } from "@/lib/tz"
 import { whatsappUrl } from "@/lib/site"
-import { BackLink } from "@/components/BackLink"
+import { BackLink, isSignInPath } from "@/components/BackLink"
 import { hasNavigatedInApp, previousInAppPath } from "@/components/TopLoader"
 import { cn } from "@/lib/utils"
 
@@ -84,9 +84,6 @@ function writeNotes(notes: string): void {
     else sessionStorage.removeItem(NOTES_KEY)
   } catch {}
 }
-
-/** Sign-in pages: going back there from the booking makes no sense. */
-const isSignIn = (path: string | null) => !!path && (path.startsWith("/conta/entrar") || path.startsWith("/conta/registo"))
 
 /** The query string of a step's URL, normalised for comparing. */
 const searchKey = (urlOrSearch: string) => new URLSearchParams(urlOrSearch.split("?")[1] ?? "").toString()
@@ -180,9 +177,8 @@ function MarcarFlow() {
    * replace this one. Never a new history entry — that made "Voltar" and the
    * back button send each other round in circles between two steps.
    */
-  const cameFromSignIn = isSignIn(previousInAppPath())
   const back = (prev: Choice, prevStep: Step) => {
-    if (pushedSteps.has(current()) || (hasNavigatedInApp() && !isSignIn(previousInAppPath()))) router.back()
+    if (pushedSteps.has(current()) || (hasNavigatedInApp() && !isSignInPath(previousInAppPath()))) router.back()
     else router.replace(choiceUrl(prev, prevStep))
   }
 
@@ -191,8 +187,8 @@ function MarcarFlow() {
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="mb-8">
           {/* Later steps have their own "Voltar" (to the previous step) */}
-          {/* (After signing in, "back" would land on the sign-in page: go home instead) */}
-          {step === "servico" && !success && <BackLink href="/" fixed={cameFromSignIn} />}
+          {/* (After signing in it goes home: see BackLink) */}
+          {step === "servico" && !success && <BackLink href="/" />}
           <h1 className="print-shadow text-5xl sm:text-6xl">Marcar</h1>
           {!success && <StepProgress step={step} />}
         </div>

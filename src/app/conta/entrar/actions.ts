@@ -1,6 +1,6 @@
 "use server"
 
-import { redirect } from "next/navigation"
+import { redirect as push, RedirectType } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import { normalizeName, normalizePhone } from "@/lib/clients"
 import { safeNext } from "@/lib/safe-next"
@@ -10,6 +10,15 @@ import {
   sendClientCode,
   verifyClientCode,
 } from "@/lib/client-auth"
+
+/**
+ * Every step of signing in replaces the one before in the history (a server
+ * action would push): once in, the back button leaves the sign-in behind
+ * instead of landing on a step that just sends the visitor on again.
+ */
+function redirect(url: string): never {
+  return push(url, RedirectType.replace)
+}
 
 /** "  José Silva" -> "jose" */
 const firstName = (name: string) => normalizeName(name).split(" ")[0]
