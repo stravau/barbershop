@@ -115,7 +115,9 @@ export default async function DadosPage({ searchParams }: PageProps) {
       </Card>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t-2 border-ink pt-6">
-        <LogoutButton className="btn-ghost px-3 py-1.5 text-sm">Terminar sessão</LogoutButton>
+        <LogoutButton name={client.name} className="btn-ghost px-3 py-1.5 text-sm">
+          Terminar sessão
+        </LogoutButton>
         <ConfirmForm
           action={deleteAccount}
           warning="Apagar a tua conta? As marcações futuras são canceladas e os teus dados apagados. Não dá para desfazer."

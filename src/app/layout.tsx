@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader"
 import { SiteFooter } from "@/components/SiteFooter"
 import { TopLoader } from "@/components/TopLoader"
 import { PageTransitionDone } from "@/components/PageTransition"
+import { GoodbyeOverlay } from "@/components/GoodbyeOverlay"
 import { getServiceItem, formatPriceShort } from "@/lib/services"
 import { getSiteUrl } from "@/lib/site"
 
@@ -63,6 +64,7 @@ export default function RootLayout({
           <PageTransitionDone />
         </Suspense>
         <SiteHeader />
+        <GoodbyeOverlay />
         <div className="flex-1">{children}</div>
         <SiteFooter />
       </body>

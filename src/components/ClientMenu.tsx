@@ -144,6 +144,7 @@ export function ClientMenu({
             </div>
             <div {...item()}>
               <LogoutButton
+                name={name}
                 onLoggedOut={() => {
                   onLogout()
                   onClose()

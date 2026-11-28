@@ -15,11 +15,14 @@ export function LogoutButton({
   className,
   children,
   onLoggedOut,
+  name,
 }: {
   className?: string
   children: React.ReactNode
   /** Runs right before signing out (e.g. to update the header straight away) */
   onLoggedOut?: () => void
+  /** For the goodbye ("Até à próxima, João!", components/GoodbyeOverlay.tsx) */
+  name?: string
 }) {
   const router = useRouter()
   const [asking, setAsking] = useState(false)
@@ -39,8 +42,8 @@ export function LogoutButton({
         onConfirm={() => {
           setAsking(false)
           onLoggedOut?.()
-          // Pages showing the client's bits drop them at once
-          window.dispatchEvent(new Event(SESSION_ENDED_EVENT))
+          // Pages showing the client's bits drop them at once; the goodbye plays
+          window.dispatchEvent(new CustomEvent(SESSION_ENDED_EVENT, { detail: { name } }))
           window.dispatchEvent(new Event(NAV_START_EVENT))
           startTransition(async () => {
             await fetch("/api/conta/logout", { method: "POST" }).catch(() => {})
