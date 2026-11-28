@@ -42,7 +42,8 @@ export function HeaderAccount({
   if (!session) return <span className="btn btn-sm invisible" aria-hidden="true">Login/Registar</span>
 
   if (!session.signedIn) {
-    return pathname.startsWith("/conta/entrar") ? null : (
+    // Already signing in (or answering "És tu?"): no button or bubble for it
+    return pathname.startsWith("/conta/entrar") || pathname.startsWith("/conta/google") ? null : (
       <span className="relative">
         <TransitionLink href="/conta/entrar" onClick={retireSignupHint} className="btn btn-sm whitespace-nowrap">
           Login/Registar

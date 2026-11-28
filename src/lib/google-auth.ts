@@ -4,11 +4,16 @@
 // the email is new. Off until GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set.
 
 import { randomBytes } from "node:crypto"
+import { cookies } from "next/headers"
+import { verify } from "./admin-session"
+import { safeNext } from "./safe-next"
 
 const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 const TOKEN_URL = "https://oauth2.googleapis.com/token"
 export const GOOGLE_COOKIE = "tarzans-google"
 export const GOOGLE_TTL_MS = 1000 * 60 * 10
+/** Between Google and "És tu?" (app/conta/google): the account it would join */
+export const GOOGLE_LINK_COOKIE = "tarzans-google-link"
 
 export function googleEnabled(): boolean {
   return !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET)
@@ -74,4 +79,13 @@ export async function googleIdentity(
     claims.email_verified === true &&
     !!claims.email
   return ok ? { email: claims.email!, name: claims.name ?? null } : null
+}
+
+/** The account Google would join, from the signed cookie the callback left. */
+export async function pendingGoogleLink(): Promise<{ clientId: string; email: string; next: string } | null> {
+  const saved = await verify("google-link", (await cookies()).get(GOOGLE_LINK_COOKIE)?.value)
+  const [clientId, email64, next64] = saved?.split("~") ?? []
+  if (!clientId || !email64) return null
+  const decode = (s: string) => Buffer.from(s, "base64url").toString("utf8")
+  return { clientId, email: decode(email64), next: safeNext(next64 ? decode(next64) : null) }
 }

@@ -16,6 +16,8 @@ const ERRORS: Record<string, string> = {
   blocked: "Pediste demasiados códigos. Espera 15 minutos e tenta outra vez.",
   email: "Não foi possível enviar o código. Tenta outra vez daqui a pouco.",
   google: "Não foi possível entrar com o Google. Tenta outra vez ou usa o email.",
+  "google-outro":
+    "Não juntámos o Google a essa conta. Se o teu email está numa conta que não é tua, fala connosco por WhatsApp para resolvermos.",
 }
 
 interface PageProps {

@@ -128,7 +128,7 @@ export async function startClientSession(
 }
 
 /** The client with this email (the one with most bookings, if several). */
-async function findClientByEmail(email: string) {
+export async function findClientByEmail(email: string) {
   const matches = await prisma.client.findMany({
     where: { email: { equals: email, mode: "insensitive" } },
     include: { _count: { select: { bookings: true } } },

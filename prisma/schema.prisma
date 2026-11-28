@@ -27,6 +27,8 @@ model Client {
   // Set by the client in their account area
   preferredLocation String? // "lisboa" | "setubal"
   standingNote      String? // shown on every booking of theirs in the admin
+  // When they confirmed "és tu?" the first time they came in with Google
+  googleLinkedAt    DateTime?
   createdAt     DateTime  @default(now())
   bookings      Booking[]
   passkeys      ClientPasskey[]
