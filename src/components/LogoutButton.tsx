@@ -58,7 +58,7 @@ export function LogoutButton({
           })
         }}
       >
-        Vais sair da tua conta neste dispositivo. Para voltar a entrar, pedes um código novo por email.
+        Vais sair da tua conta neste dispositivo. Para voltar, entras com o Face ID, o Google ou um código por email.
       </ConfirmDialog>
     </>
   )
