@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { ChevronRight } from "lucide-react"
 import {
   SERVICES,
@@ -6,6 +5,7 @@ import {
   formatPriceShort,
   listPrice,
 } from "@/lib/services"
+import { TransitionLink } from "@/components/PageTransition"
 
 /**
  * The price list as a painted sign board. Every row links straight into
@@ -72,7 +72,7 @@ function PriceRow({
 }) {
   return (
     <li>
-      <Link
+      <TransitionLink
         href={href}
         className="group -mx-2 block rounded px-2 py-2 transition-colors hover:bg-paper/10"
       >
@@ -89,7 +89,7 @@ function PriceRow({
             Marcar <ChevronRight className="h-3.5 w-3.5" />
           </span>
         </div>
-      </Link>
+      </TransitionLink>
     </li>
   )
 }

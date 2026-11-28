@@ -18,6 +18,7 @@ import { LOCATIONS, groupedWeeklyHours } from "@/lib/schedule"
 import { getServiceItem, formatPriceShort } from "@/lib/services"
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/site"
 import { barbershopJsonLd } from "@/lib/structured-data"
+import { TransitionLink } from "@/components/PageTransition"
 
 const TAGLINE = "Corte, barba e sobrancelha."
 const CUT = getServiceItem("corte")
@@ -271,9 +272,9 @@ function Timetable() {
             Setúbal durante a semana, Lisboa à sexta e ao sábado. A localização
             exata segue no email de confirmação.
           </p>
-          <Link href="/marcar" className="btn mt-6">
+          <TransitionLink href="/marcar" className="btn mt-6">
             Ver horários livres
-          </Link>
+          </TransitionLink>
         </div>
 
         {/* One compact card per city; days with the same hours are merged */}
@@ -365,9 +366,9 @@ function Rules() {
 
         <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-4 border-t-2 border-ink pt-8">
           <p className="font-display text-2xl">Tudo combinado?</p>
-          <Link href="/marcar" className="btn">
+          <TransitionLink href="/marcar" className="btn">
             Marcar corte <ArrowRight className="h-5 w-5" />
-          </Link>
+          </TransitionLink>
         </div>
       </div>
     </section>

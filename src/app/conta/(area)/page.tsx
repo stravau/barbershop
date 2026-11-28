@@ -19,6 +19,7 @@ import { ExpressCardSkeleton } from "@/app/conta/_components/Skeletons"
 import { ExpressSlot } from "@/components/ExpressSlot"
 import { InView } from "@/components/InView"
 import { InstagramIcon } from "@/components/InstagramIcon"
+import { TransitionLink } from "@/components/PageTransition"
 
 export const metadata: Metadata = { title: "A minha conta", robots: "noindex" }
 export const dynamic = "force-dynamic"
@@ -182,9 +183,9 @@ function NextBookingCard({
 function NewBooking({ quiet }: { quiet: boolean }) {
   return (
     <div>
-      <Link href="/marcar" className={cn("btn h-14 w-full text-lg", !quiet && "btn-live")}>
+      <TransitionLink href="/marcar" className={cn("btn h-14 w-full text-lg", !quiet && "btn-live")}>
         Nova marcação <ArrowRight className="h-5 w-5" aria-hidden="true" />
-      </Link>
+      </TransitionLink>
       <p className="mt-2 text-center text-sm text-muted">Qualquer serviço, cidade e hora.</p>
     </div>
   )
@@ -339,9 +340,9 @@ function LastVisit({ booking }: { booking: Booking }) {
           {formatLisbon(booking.startUtc, "d 'de' MMMM")} · {cityName(booking.location)} · {formatPrice(booking.servicePrice)}
         </p>
       </div>
-      <Link href={repeatHref} className="btn-ghost shrink-0 px-4 py-2 text-sm">
+      <TransitionLink href={repeatHref} className="btn-ghost shrink-0 px-4 py-2 text-sm">
         <RotateCcw className="h-4 w-4" aria-hidden="true" /> Repetir
-      </Link>
+      </TransitionLink>
     </Card>
   )
 }

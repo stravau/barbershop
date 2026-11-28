@@ -1,12 +1,12 @@
 "use client"
 
 import { Suspense, useEffect, useState } from "react"
-import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { FreeSlot } from "@/lib/next-slot"
 import { useSignedIn } from "./AccountSummary"
 import { SlotStub } from "./SlotStub"
+import { TransitionLink } from "@/components/PageTransition"
 
 /**
  * Phones: "Marcar corte" fixed at the bottom of the screen once the hero's
@@ -45,9 +45,9 @@ export function StickyCta({ nextSlot }: { nextSlot: FreeSlot | null }) {
       inert={!show}
     >
       <div className="flex gap-2">
-        <Link href="/marcar" className="btn h-14 min-w-0 flex-1 text-lg">
+        <TransitionLink href="/marcar" className="btn h-14 min-w-0 flex-1 text-lg">
           Marcar corte <ArrowRight className="h-5 w-5" />
-        </Link>
+        </TransitionLink>
         {/* The generic next slot until the client's own has arrived */}
         <Suspense fallback={nextSlot && <SlotStub slot={{ services: ["corte"], ...nextSlot }} label="Próxima" />}>
           <ClientStub nextSlot={nextSlot} />

@@ -12,6 +12,7 @@ import type { FreeSlot } from "@/lib/next-slot"
 import { slotBookingHref } from "@/lib/booking-links"
 import { SESSION_ENDED_EVENT } from "@/lib/nav-events"
 import { SlotStub } from "./SlotStub"
+import { TransitionLink } from "@/components/PageTransition"
 
 // A signed-in client's bits are read on the server while the page renders
 // and streamed with it (a promise from page.tsx), so they're in the HTML
@@ -99,9 +100,9 @@ function NextBookingBarInner() {
 export function HeroCta({ nextSlot }: { nextSlot: FreeSlot | null }) {
   return (
     <>
-      <Link id="hero-cta" href="/marcar" className="btn btn-live h-14 w-full text-lg">
+      <TransitionLink id="hero-cta" href="/marcar" className="btn btn-live h-14 w-full text-lg">
         Marcar corte <ArrowRight className="h-5 w-5" />
-      </Link>
+      </TransitionLink>
       <Suspense fallback={null}>
         <HeroExtras nextSlot={nextSlot} />
       </Suspense>
@@ -143,7 +144,7 @@ function NextFreeSlot({ slot }: { slot: FreeSlot }) {
     // A ticket: "Próxima vaga" with a live dot on the stub, the time big on the
     // right, a dashed tear line with notches between. contain:inline-size:
     // takes the button's width instead of widening the column.
-    <Link
+    <TransitionLink
       href={slotBookingHref({ services: ["corte"], location: slot.location, startIso: slot.startIso })}
       aria-label={`Próxima vaga: ${slot.label}. Marcar`}
       className="relative mt-3 flex w-full items-stretch rounded-md border-2 border-ink bg-jungle text-left text-paper shadow-[3px_3px_0_var(--ink)] transition [contain:inline-size] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_var(--ink)] md:hidden"
@@ -166,7 +167,7 @@ function NextFreeSlot({ slot }: { slot: FreeSlot }) {
         <span className="absolute -bottom-[9px] -left-[8px] h-3.5 w-3.5 rounded-full border-2 border-ink bg-paper [clip-path:inset(0_0_50%_0)]" />
       </span>
       <span className="font-display flex items-center px-4 text-3xl tabular-nums">{slot.time}</span>
-    </Link>
+    </TransitionLink>
   )
 }
 

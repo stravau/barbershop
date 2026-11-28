@@ -1,5 +1,5 @@
-import Link from "next/link"
 import { shortWhen, slotBookingHref } from "@/lib/booking-links"
+import { TransitionLink } from "@/components/PageTransition"
 
 /**
  * Ticket stub: "PRÓXIMA · HOJE" over "16:00", in the green of the hero
@@ -15,7 +15,7 @@ export function SlotStub({
 }) {
   const when = shortWhen(slot.startIso)
   return (
-    <Link
+    <TransitionLink
       href={slotBookingHref(slot)}
       aria-label={`${label} vaga: ${when} às ${slot.time}. Marcar`}
       className="flex h-14 shrink-0 flex-col items-center justify-center rounded-md border-2 border-ink bg-jungle px-3 leading-none text-paper shadow-[3px_3px_0_var(--ink)] transition active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_var(--ink)]"
@@ -24,6 +24,6 @@ export function SlotStub({
         {label} · {when}
       </span>
       <span className="font-display mt-1 text-2xl tabular-nums">{slot.time}</span>
-    </Link>
+    </TransitionLink>
   )
 }

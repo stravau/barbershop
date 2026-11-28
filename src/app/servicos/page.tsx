@@ -1,8 +1,8 @@
-import Link from "next/link"
 import type { Metadata } from "next"
 import { ArrowRight } from "lucide-react"
 import { PriceBoard } from "@/components/PriceBoard"
 import { BackLink } from "@/components/BackLink"
+import { TransitionLink } from "@/components/PageTransition"
 
 export const metadata: Metadata = {
   title: "Preços",
@@ -22,9 +22,9 @@ export default function ServicosPage() {
           <li>★ O alinhamento já vem incluído no corte.</li>
           <li>★ Pagas no fim, em MB WAY ou dinheiro.</li>
         </ul>
-        <Link href="/marcar" className="btn mt-9">
+        <TransitionLink href="/marcar" className="btn mt-9">
           Marcar corte <ArrowRight className="h-5 w-5" />
-        </Link>
+        </TransitionLink>
       </div>
 
       <PriceBoard showTitle={false} />

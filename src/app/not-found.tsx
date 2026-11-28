@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { TransitionLink } from "@/components/PageTransition"
 
 export default function NotFound() {
   return (
@@ -15,9 +16,9 @@ export default function NotFound() {
           <Link href="/" className="btn-ghost">
             Voltar ao início
           </Link>
-          <Link href="/marcar" className="btn">
+          <TransitionLink href="/marcar" className="btn">
             Marcar corte
-          </Link>
+          </TransitionLink>
         </div>
       </div>
     </main>

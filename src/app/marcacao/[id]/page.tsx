@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils"
 import { BackLink } from "@/components/BackLink"
 import { ActionForm } from "@/components/ActionForm"
 import { cancelByClientAction } from "./actions"
+import { TransitionLink } from "@/components/PageTransition"
 
 // Private page (the link carries the booking's token)
 export const metadata: Metadata = { title: "A tua marcação", robots: "noindex" }
@@ -233,9 +234,9 @@ export default async function MarcacaoPage({ params, searchParams }: PageProps) 
 
       <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
         {isCancelled || isCompleted || isNoShow ? (
-          <Link href="/marcar" className="btn">
+          <TransitionLink href="/marcar" className="btn">
             Fazer nova marcação
-          </Link>
+          </TransitionLink>
         ) : (
           <Link href="/" className="btn-ghost">
             Voltar ao site

@@ -1,7 +1,7 @@
-import Link from "next/link"
 import { InstagramIcon } from "@/components/InstagramIcon"
 import { Wordmark } from "@/components/Wordmark"
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, whatsappUrl } from "@/lib/site"
+import { TransitionLink } from "@/components/PageTransition"
 
 export function SiteFooter() {
   const whatsapp = whatsappUrl()
@@ -14,9 +14,9 @@ export function SiteFooter() {
 
         <ul className="caps flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.95rem]">
           <li>
-            <Link href="/marcar" className="hover:text-yellow">
+            <TransitionLink href="/marcar" className="hover:text-yellow">
               Marcar corte
-            </Link>
+            </TransitionLink>
           </li>
           <li>
             <a
