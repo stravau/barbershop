@@ -123,10 +123,11 @@ async function main() {
   for (let offset = -56; offset <= 14; offset++) {
     const ymd = ymdPlus(today, offset)
     for (const location of ["setubal", "lisboa"]) {
-      const hours = getWorkingHours(location, dow(ymd))
-      if (!hours) continue
-      const open = minutes(hours.start)
-      const close = minutes(hours.end)
+      // A day can have several ranges (e.g. a lunch break): bookings go anywhere between the first and the last
+      const ranges = getWorkingHours(location, dow(ymd))
+      if (!ranges.length) continue
+      const open = minutes(ranges[0].start)
+      const close = minutes(ranges[ranges.length - 1].end)
       const wanted = offset < 0 ? 1 + Math.floor(rand() * 4) : Math.floor(rand() * 3)
       const taken = takenOn(ymd)
       let added = 0
