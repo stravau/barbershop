@@ -117,15 +117,15 @@ function Hero({ nextSlot }: { nextSlot: FreeSlot | null }) {
 
         {/* From md up: a phone playing the Instagram videos. It takes no room
             in the layout: this box is the column, stretched to the hero's
-            height (a size container), and the phone is drawn over it about
-            1.2 times as tall as the hero, centred, so its top and bottom run
-            past the cream and are cut off by the section. Its width follows
-            from the 9:16 screen; it may reach into the gap on the left and
-            the page margin on the right, keeping room for the sticker. */}
+            height (a size container; --h adds back the grid's padding), and
+            the phone is drawn over it, centred, 95% as tall as the hero with
+            its tilt and shadow. Its width follows from the 9:16 screen; it may
+            reach into the gap on the left and the page margin on the right,
+            keeping room for the sticker. */}
         <div className="hero-anim relative hidden self-stretch [container-type:size] [--d:.2s] md:block">
-          <div className="absolute top-1/2 left-[max(-28px,calc((100cqw-var(--w))/2))] w-(--w) -translate-y-1/2 [--w:min(calc(((100cqh+8rem)*1.2-24px)*0.5625+24px),calc(100cqw+28px+(100vw-min(100vw,72rem))/2+1.5rem-48px))]">
+          <div className="absolute top-1/2 left-[max(-28px,calc((100cqw-var(--w))/2))] w-(--w) -translate-y-1/2 [--h:calc(100cqh+8rem)] [--w:min(calc((var(--h)*0.93-34px)*0.5625+24px),calc(100cqw+28px+(100vw-min(100vw,72rem))/2+1.5rem-48px))] md:group-has-[[data-express]]/hero:[--h:calc(100cqh+clamp(1rem,4vh,5rem)+clamp(1.25rem,4vh,6rem))]">
             <ReelsPhone reels={REELS} />
-            {cut && <CutPrice price={cut.priceEur} className="sticker-anim top-[12%] -right-10 [--d:.6s]" />}
+            {cut && <CutPrice price={cut.priceEur} className="sticker-anim top-6 -right-10 [--d:.6s]" />}
           </div>
         </div>
 
