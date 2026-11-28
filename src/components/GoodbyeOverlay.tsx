@@ -1,12 +1,13 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { NAV_DONE_EVENT, SESSION_ENDED_EVENT } from "@/lib/nav-events"
 import { cn } from "@/lib/utils"
 
 /** Shortest time the goodbye stays up (the text and stamp have landed by then). */
-const MIN_MS = 1600
+const MIN_MS = 2100
 /** Lifts anyway after this, if the home page never seems to arrive. */
 const MAX_MS = 6000
 
@@ -64,14 +65,29 @@ export function GoodbyeOverlay() {
       role="status"
       aria-live="polite"
       className={cn(
-        "fixed inset-0 z-[60] grid place-items-center bg-ink px-6 text-center text-paper",
+        "fixed inset-0 z-[60] grid place-items-center overflow-hidden border-b-[10px] border-yellow bg-ink px-6 text-center text-paper",
         phase === "in" ? "bye-in" : "bye-out",
       )}
       onAnimationEnd={(e) => {
         if (e.target === e.currentTarget && phase === "out") setName(null)
       }}
     >
-      <div>
+      {/* Poster rays in yellow, turning slowly behind everything */}
+      <div
+        aria-hidden="true"
+        className="bye-rays pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[max(160vw,160vh)] -translate-x-1/2 -translate-y-1/2"
+      />
+      <div className="relative">
+        <Image
+          src="/logo-mark.png"
+          alt=""
+          width={600}
+          height={471}
+          sizes="240px"
+          // Loaded right away so it is there when the curtain drops
+          loading="eager"
+          className="bye-logo mx-auto mb-6 h-auto w-40 drop-shadow-[0_6px_0_rgb(0_0_0/0.35)] sm:w-56"
+        />
         <p className="bye-text font-display print-shadow text-[clamp(2.25rem,9vw,4.5rem)] leading-none text-paper">
           Até à próxima{name ? `, ${name}` : ""}!
         </p>

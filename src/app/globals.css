@@ -770,3 +770,39 @@ html[data-vt="back"]::view-transition-new(root) {
     animation: none;
   }
 }
+
+/* Goodbye curtain: yellow poster rays turning behind, and the logo dropping in with a swing */
+.bye-rays {
+  background: repeating-conic-gradient(from 0deg, rgb(245 197 24 / 0.13) 0deg 7.5deg, transparent 7.5deg 15deg);
+  mask-image: radial-gradient(circle closest-side, black 10%, transparent 75%);
+}
+@keyframes bye-rays-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes bye-logo {
+  0% {
+    opacity: 0;
+    translate: 0 -40px;
+    rotate: -8deg;
+  }
+  60% {
+    opacity: 1;
+    translate: 0 4px;
+    rotate: 3deg;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bye-rays {
+    animation: bye-rays-turn 40s linear infinite;
+  }
+  .bye-logo {
+    animation: bye-logo 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both;
+  }
+}
