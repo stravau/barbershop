@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { TransitionLink } from "@/components/PageTransition"
-import { UserRound } from "lucide-react"
+import { LogOut, UserRound } from "lucide-react"
 import { LogoutButton } from "@/components/LogoutButton"
 import { SignupHint, retireSignupHint } from "@/components/SignupHint"
 
@@ -28,7 +28,7 @@ export function useHeaderSession(pathname: string) {
   return [session, setSession] as const
 }
 
-/** Header corner: "Login/Registar", or the account link + "Terminar sessão". */
+/** Header corner: "Login/Registar", or the account link + the exit sign. */
 export function HeaderAccount({
   pathname,
   session,
@@ -66,8 +66,18 @@ export function HeaderAccount({
         <UserRound className="h-5 w-5" aria-hidden="true" />
         <span className="hidden lg:inline">Conta</span>
       </TransitionLink>
-      <LogoutButton onLoggedOut={onLogout} name={session.name} className="btn-ghost whitespace-nowrap px-3.5 py-1.5 text-sm">
-        Terminar sessão
+      {/* Just the red exit sign; pointing at it opens the box with the words,
+          growing to the left over the account link so nothing else moves */}
+      <LogoutButton
+        onLoggedOut={onLogout}
+        name={session.name}
+        className="group relative grid h-9 w-9 shrink-0 place-items-center rounded-md text-danger"
+      >
+        <LogOut className="h-5 w-5" aria-hidden="true" />
+        <span className="absolute inset-y-0 right-0 flex items-center gap-2 whitespace-nowrap rounded-md border-2 border-transparent bg-paper pl-3 pr-1.5 text-sm font-bold text-ink transition-[clip-path,border-color] duration-200 ease-out [clip-path:inset(0_0_0_calc(100%-2.25rem))] group-hover:border-ink group-hover:[clip-path:inset(0)] group-focus-visible:border-ink group-focus-visible:[clip-path:inset(0)] motion-reduce:transition-none">
+          Terminar sessão
+          <LogOut className="h-5 w-5 text-danger" aria-hidden="true" />
+        </span>
       </LogoutButton>
     </>
   )
