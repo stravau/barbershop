@@ -4,7 +4,7 @@ import { InstagramIcon } from "@/components/InstagramIcon"
 import { NextBookingBar, AccountSummaryProvider, HeroCta } from "@/components/home/AccountSummary"
 import { StampCard } from "@/components/home/StampCard"
 import { HeroIntro } from "@/components/home/HeroIntro"
-import { HoursRow } from "@/components/home/HoursRow"
+import { WeekStrip, type WeekStripDay } from "@/components/home/WeekStrip"
 import { OpenNow } from "@/components/home/OpenNow"
 import { StickyCta } from "@/components/home/StickyCta"
 import { ReelsPhone, ReelsRow } from "@/components/home/ReelsShowcase"
@@ -14,7 +14,7 @@ import { nextFreeCut, type FreeSlot } from "@/lib/next-slot"
 import { getAccountSummary, type AccountSummary } from "@/lib/account-summary"
 import { unstable_cache } from "next/cache"
 import { PriceBoard } from "@/components/PriceBoard"
-import { LOCATIONS, groupedWeeklyHours } from "@/lib/schedule"
+import { LOCATIONS, weeklyHours } from "@/lib/schedule"
 import { getServiceItem, formatPriceShort } from "@/lib/services"
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/site"
 import { barbershopJsonLd } from "@/lib/structured-data"
@@ -257,40 +257,38 @@ function InstagramReels() {
   )
 }
 
+/** Monday to Saturday, the open days only, with each day's city and hours. */
+function weekDays(): WeekStripDay[] {
+  const full = { Seg: "Segunda", Ter: "Terça", Qua: "Quarta", Qui: "Quinta", Sex: "Sexta", Sáb: "Sábado", Dom: "Domingo" } as Record<string, string>
+  const byLocation = LOCATIONS.map((loc) => ({ loc, week: weeklyHours(loc.id) }))
+  return byLocation[0].week.flatMap((d, i) => {
+    const open = byLocation.find((l) => l.week[i].hours.length > 0)
+    return open
+      ? [{ dow: d.dow, name: full[d.day] ?? d.day, city: open.loc.name, lisboa: open.loc.id === "lisboa", hours: open.week[i].hours }]
+      : []
+  })
+}
+
 function Timetable() {
   return (
     <section id="horario" className="scroll-mt-20 bg-jungle text-paper">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1fr_1.15fr] md:gap-16 md:py-16">
-        <div>
-          <h2 className="print-shadow-ink text-4xl text-yellow sm:text-5xl">
-            Onde e quando
-          </h2>
-          <p className="mt-4 max-w-md text-lg leading-relaxed text-paper/80">
-            Setúbal durante a semana, Lisboa à sexta e ao sábado. A localização
-            exata segue no email de confirmação.
-          </p>
-          <TransitionLink href="/marcar" className="btn mt-6">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 className="print-shadow-ink text-4xl text-yellow sm:text-5xl">Onde e quando</h2>
+            <p className="mt-3 max-w-xl text-lg leading-relaxed text-paper/80">
+              Setúbal durante a semana, Lisboa à sexta e ao sábado. A localização exata segue no email de
+              confirmação.
+            </p>
+          </div>
+          <TransitionLink href="/marcar" className="btn shrink-0 self-start md:self-auto">
             Ver horários livres
           </TransitionLink>
         </div>
 
-        {/* One compact card per city; days with the same hours are merged */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-5">
-          {LOCATIONS.map((loc) => (
-            <div
-              key={loc.id}
-              className="rounded-lg border-2 border-paper/70 p-3 sm:p-5"
-            >
-              <h3 className="border-b border-paper/30 pb-2 text-xl text-yellow sm:text-2xl">
-                {loc.name}
-              </h3>
-              <ul className="mt-2 space-y-1.5 tabular-nums">
-                {groupedWeeklyHours(loc.id).map((g) => (
-                  <HoursRow key={g.days} days={g.days} hours={g.hours} dows={g.dows} />
-                ))}
-              </ul>
-            </div>
-          ))}
+        {/* The week as a strip of day tickets (one city a day) */}
+        <div className="mt-8">
+          <WeekStrip days={weekDays()} />
         </div>
       </div>
     </section>
