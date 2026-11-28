@@ -1,7 +1,6 @@
 "use client"
 
 import { useCallback, useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu } from "lucide-react"
@@ -35,29 +34,17 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-ink bg-paper">
+    <header className="site-header sticky top-0 z-30 border-b-2 border-ink bg-paper">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 min-[360px]:px-4 sm:gap-3 sm:px-6">
         {/* In the admin the logo goes back to the agenda */}
         <Link
           href={isAdmin ? "/admin" : "/"}
           aria-label={isAdmin ? "Tarzan's Barbershop: ir para a agenda" : "Tarzan's Barbershop: página inicial"}
           // Signed-in client on a phone: menu on the left, logo on the right
-          className={`flex shrink-0 items-center gap-2 text-[1.15rem] sm:gap-3 sm:text-[1.6rem] ${signedIn ? "max-md:order-last" : ""}`}
+          className={`flex shrink-0 items-center px-[0.8rem] ${signedIn ? "max-md:order-last" : ""}`}
         >
-          {/* The logo cut out of its black background (public/logo-mark.png) */}
-          <Image
-            src="/logo-mark.png"
-            alt=""
-            width={600}
-            height={471}
-            sizes="64px"
-            priority
-            className={`${isAdmin ? "h-8" : "h-9 min-[360px]:h-10"} w-auto shrink-0 sm:h-12`}
-          />
-          {/* On admin pages (and for signed-in clients) the buttons need the room on phones */}
-          <span className={isAdmin ? "hidden lg:inline-flex" : signedIn ? "hidden md:inline-flex" : "inline-flex"}>
-            <Wordmark />
-          </span>
+          {/* The logo's ribbon only: the illustration is mush at this size and repeated the name */}
+          <Wordmark variant="banner" className={isAdmin ? "text-[0.95rem] sm:text-[1.15rem]" : "text-[1.05rem] min-[360px]:text-[1.15rem] sm:text-[1.4rem]"} />
         </Link>
 
         {isAdmin ? (

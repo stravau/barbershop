@@ -1,6 +1,7 @@
 "use client"
 
 import { Suspense } from "react"
+import { InView } from "@/components/InView"
 import { Wordmark } from "@/components/Wordmark"
 import { STAMPS_TO_FREE } from "@/lib/loyalty"
 import { useStamps } from "./AccountSummary"
@@ -35,7 +36,9 @@ function Card({ stamped, own }: { stamped: number; own: boolean }) {
             {own ? `O teu cartão · ${Math.min(stamped, STAMPS_TO_FREE)}/${STAMPS_TO_FREE}` : "Cartão de cliente"}
           </span>
         </div>
-        <ol
+        {/* The stamps land one by one when the card comes on screen */}
+        <InView
+          as="ol"
           className="mt-6 grid grid-cols-7 gap-1.5 sm:gap-2"
           aria-label={
             own
@@ -50,11 +53,12 @@ function Card({ stamped, own }: { stamped: number; own: boolean }) {
             return (
               <li
                 key={i}
+                style={{ "--i": i } as React.CSSProperties}
                 className={
                   isFree
                     ? "grid aspect-square place-items-center rounded-full border-2 border-ink bg-yellow"
                     : isStamped
-                      ? `grid aspect-square place-items-center rounded-full border-2 border-jungle bg-jungle/90 text-paper ${TILT[i] ?? ""}`
+                      ? `stamp-in grid aspect-square place-items-center rounded-full border-2 border-jungle bg-jungle/90 text-paper ${TILT[i] ?? ""}`
                       : "grid aspect-square place-items-center rounded-full border-2 border-dashed border-ink/30"
                 }
               >
@@ -66,7 +70,7 @@ function Card({ stamped, own }: { stamped: number; own: boolean }) {
               </li>
             )
           })}
-        </ol>
+        </InView>
       </div>
     </div>
   )

@@ -8,10 +8,23 @@ import { cn } from "@/lib/utils"
 export function Wordmark({
   className,
   tone = "ink",
+  variant = "plain",
 }: {
   className?: string
   tone?: "ink" | "inverted"
+  /** "banner": the logo's ribbon (black band, yellow edge), drawn in CSS so it stays sharp */
+  variant?: "plain" | "banner"
 }) {
+  if (variant === "banner") {
+    return (
+      <span className={cn("ribbon", className)}>
+        <span className="font-display text-yellow">TARZAN&apos;S</span>
+        <span className="font-script -mt-[0.12em] text-[0.62em] text-paper">
+          <span className="text-yellow">★</span> Barbershop <span className="text-yellow">★</span>
+        </span>
+      </span>
+    )
+  }
   return (
     <span className={cn("inline-flex flex-col items-start leading-none", className)}>
       <span

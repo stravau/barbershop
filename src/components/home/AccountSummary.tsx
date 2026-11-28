@@ -99,7 +99,7 @@ function NextBookingBarInner() {
 export function HeroCta({ nextSlot }: { nextSlot: FreeSlot | null }) {
   return (
     <>
-      <Link id="hero-cta" href="/marcar" className="btn h-14 w-full text-lg">
+      <Link id="hero-cta" href="/marcar" className="btn btn-live h-14 w-full text-lg">
         Marcar corte <ArrowRight className="h-5 w-5" />
       </Link>
       <Suspense fallback={null}>

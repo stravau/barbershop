@@ -25,7 +25,7 @@ import {
 } from "@/lib/services"
 import { formatLisbon } from "@/lib/tz"
 import { whatsappUrl } from "@/lib/site"
-import { BackLink, isSignInPath } from "@/components/BackLink"
+import { BACK_PILL, BackLink, isSignInPath } from "@/components/BackLink"
 import { hasNavigatedInApp, previousInAppPath } from "@/components/TopLoader"
 import { cn } from "@/lib/utils"
 
@@ -886,11 +886,21 @@ function SuccessStep({
       <h2 id="marcar-passo" tabIndex={-1} className="mt-4 text-3xl outline-none sm:text-4xl">
         Pedido enviado
       </h2>
-      <p className="mt-4 text-lg font-semibold">{payload.whenLocal}</p>
-      <p className="mt-1 text-muted">
-        {payload.serviceName} · {formatPrice(payload.priceEur)} ·{" "}
-        {cityName(payload.location)}
-      </p>
+      {/* The booking as a ticket: it drops in and its stub tears off a little */}
+      <div className="ticket-in mx-auto mt-6 flex max-w-md items-stretch rounded-md border-2 border-ink bg-jungle text-left text-paper shadow-[4px_4px_0_var(--ink)]">
+        <div className="min-w-0 flex-1 px-4 py-3.5">
+          <p className="text-lg font-semibold first-letter:uppercase">{payload.whenLocal}</p>
+          <p className="mt-0.5 text-sm text-paper/80">
+            {payload.serviceName} · {formatPrice(payload.priceEur)} · {cityName(payload.location)}
+          </p>
+        </div>
+        <div
+          aria-hidden="true"
+          className="ticket-tear font-display -my-0.5 -mr-0.5 grid w-16 shrink-0 place-items-center rounded-r-md border-2 border-l-0 border-ink bg-yellow text-2xl text-ink [border-left:2px_dashed_var(--ink)]"
+        >
+          ★
+        </div>
+      </div>
       <p className="mx-auto mt-6 max-w-md text-ink/80">
         A marcação fica <strong>pendente</strong> até ser confirmada, o que
         costuma demorar poucas horas. Vais receber a confirmação por email, com
@@ -944,9 +954,10 @@ function BackButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-muted transition hover:text-ink"
+      className={BACK_PILL}
     >
-      <ArrowLeft className="h-3.5 w-3.5" /> Voltar
+      <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
+      Voltar
     </button>
   )
 }

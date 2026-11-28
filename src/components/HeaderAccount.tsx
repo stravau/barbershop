@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Link from "next/link"
+import { TransitionLink } from "@/components/PageTransition"
 import { UserRound } from "lucide-react"
 import { LogoutButton } from "@/components/LogoutButton"
 import { SignupHint, retireSignupHint } from "@/components/SignupHint"
@@ -44,9 +44,9 @@ export function HeaderAccount({
   if (!session.signedIn) {
     return pathname.startsWith("/conta/entrar") ? null : (
       <span className="relative">
-        <Link href="/conta/entrar" onClick={retireSignupHint} className="btn btn-sm whitespace-nowrap">
+        <TransitionLink href="/conta/entrar" onClick={retireSignupHint} className="btn btn-sm whitespace-nowrap">
           Login/Registar
-        </Link>
+        </TransitionLink>
         {/* Booking asks for the account on its last step; the bubble would cover its title */}
         {!pathname.startsWith("/marcar") && <SignupHint />}
       </span>
@@ -55,7 +55,7 @@ export function HeaderAccount({
 
   return (
     <>
-      <Link
+      <TransitionLink
         href="/conta"
         aria-label={`A minha conta (${session.name})`}
         title="A minha conta"
@@ -64,7 +64,7 @@ export function HeaderAccount({
       >
         <UserRound className="h-5 w-5" aria-hidden="true" />
         <span className="hidden lg:inline">Conta</span>
-      </Link>
+      </TransitionLink>
       <LogoutButton onLoggedOut={onLogout} className="btn btn-sm whitespace-nowrap">
         Terminar sessão
       </LogoutButton>

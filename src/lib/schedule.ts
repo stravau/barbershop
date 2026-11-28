@@ -117,19 +117,22 @@ export function weeklyHours(location: LocationId): WeekDayHours[] {
  */
 export function groupedWeeklyHours(
   location: LocationId,
-): { days: string; hours: string[] }[] {
-  const groups: { first: string; last: string; hours: string[] }[] = []
+): { days: string; hours: string[]; dows: DayOfWeek[] }[] {
+  const groups: { first: string; last: string; hours: string[]; dows: DayOfWeek[] }[] = []
   let prevHours: string | null = null
   for (const d of weeklyHours(location)) {
     const key = d.hours.join(" ")
     const last = groups[groups.length - 1]
-    if (key && key === prevHours) last.last = d.day
-    else if (key) groups.push({ first: d.day, last: d.day, hours: d.hours })
+    if (key && key === prevHours) {
+      last.last = d.day
+      last.dows.push(d.dow)
+    } else if (key) groups.push({ first: d.day, last: d.day, hours: d.hours, dows: [d.dow] })
     prevHours = key || null
   }
   return groups.map((g) => ({
     days: g.first === g.last ? g.first : `${g.first}–${g.last}`,
     hours: g.hours,
+    dows: g.dows,
   }))
 }
 

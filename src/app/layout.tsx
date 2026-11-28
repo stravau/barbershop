@@ -5,6 +5,7 @@ import "./globals.css"
 import { SiteHeader } from "@/components/SiteHeader"
 import { SiteFooter } from "@/components/SiteFooter"
 import { TopLoader } from "@/components/TopLoader"
+import { PageTransitionDone } from "@/components/PageTransition"
 import { getServiceItem, formatPriceShort } from "@/lib/services"
 import { getSiteUrl } from "@/lib/site"
 
@@ -59,6 +60,7 @@ export default function RootLayout({
         {/* useSearchParams inside needs a Suspense boundary */}
         <Suspense fallback={null}>
           <TopLoader />
+          <PageTransitionDone />
         </Suspense>
         <SiteHeader />
         <div className="flex-1">{children}</div>
