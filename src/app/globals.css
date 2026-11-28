@@ -467,21 +467,9 @@ html[data-hero-seen] .sticker-anim {
   }
 }
 
-/* ---- Scroll-driven effects (CSS only; browsers without scroll timelines,
+/* ---- Scroll-driven effects, no fading (CSS only; browsers without scroll timelines,
    and anyone who asked for less motion, just see everything in place) ---- */
-@keyframes reveal {
-  from {
-    opacity: 0;
-    translate: 0 var(--reveal-y, 24px);
-  }
-}
-/* The home hero leaving: the content lifts and fades, the rays zoom in */
-@keyframes hero-out {
-  to {
-    opacity: 0;
-    translate: 0 -72px;
-  }
-}
+/* The home hero leaving: its rays zoom in */
 @keyframes hero-zoom {
   to {
     scale: 1.15;
@@ -500,19 +488,8 @@ html[data-hero-seen] .sticker-anim {
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* Fades up as it enters the screen; --reveal-lag staggers siblings */
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry var(--reveal-lag, 0px) entry calc(160px + var(--reveal-lag, 0px));
-    }
     .hero-scroll {
       view-timeline: --hero block;
-    }
-    .hero-out {
-      animation: hero-out linear both;
-      animation-timeline: --hero;
-      animation-range: exit 0% exit 85%;
     }
     .sunburst.hero-zoom {
       animation: sunburst-turn 240s linear infinite, hero-zoom linear both;

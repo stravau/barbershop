@@ -74,7 +74,7 @@ function Hero({ nextSlot }: { nextSlot: FreeSlot | null }) {
         aria-hidden="true"
         className="sunburst hero-zoom pointer-events-none absolute top-1/2 left-1/2 -z-10 aspect-square w-[max(150vw,150vh)] -translate-x-1/2 -translate-y-1/2"
       />
-      <div className="hero-out relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-10 sm:px-6 md:grid-cols-[1.15fr_1fr] md:py-16 md:group-has-[[data-express]]/hero:pt-[clamp(1rem,4vh,5rem)] md:group-has-[[data-express]]/hero:pb-[clamp(1.25rem,4vh,6rem)]">
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-10 sm:px-6 md:grid-cols-[1.15fr_1fr] md:py-16 md:group-has-[[data-express]]/hero:pt-[clamp(1rem,4vh,5rem)] md:group-has-[[data-express]]/hero:pb-[clamp(1.25rem,4vh,6rem)]">
         {/* (On phones under ~400px the name and tagline shrink to fit the width.)
             Everything is centred under the name. From md up the grid column
             is exactly as wide as "TARZAN'S" (its min-content). */}
@@ -176,21 +176,21 @@ function PricesAndHowItWorks() {
   return (
     <section id="precos" className="scroll-mt-20">
       <div className="mx-auto grid max-w-6xl gap-14 px-4 py-16 sm:px-6 md:grid-cols-[1.2fr_1fr] md:gap-16 md:py-24">
-        <div className="reveal">
+        <div>
           <PriceBoard />
         </div>
 
         <div>
-          <h2 className="reveal text-4xl sm:text-5xl">Como funciona</h2>
+          <h2 className="text-4xl sm:text-5xl">Como funciona</h2>
           <ol className="mt-9 space-y-8">
-            <HowStep n={1} lag={0} title="Escolhes o horário">
+            <HowStep n={1} title="Escolhes o horário">
               Serviço, cidade, dia e hora. Demora um minuto.
             </HowStep>
-            <HowStep n={2} lag={40} title="Recebes a confirmação">
+            <HowStep n={2} title="Recebes a confirmação">
               Por email, normalmente em poucas horas, com a localização e
               todos os detalhes.
             </HowStep>
-            <HowStep n={3} lag={80} title="Pagas no fim">
+            <HowStep n={3} title="Pagas no fim">
               Em MB WAY ou dinheiro. Nada é cobrado antecipadamente.
             </HowStep>
           </ol>
@@ -202,18 +202,15 @@ function PricesAndHowItWorks() {
 
 function HowStep({
   n,
-  lag,
   title,
   children,
 }: {
   n: number
-  /** Scroll (px) after the previous step before this one fades up */
-  lag: number
   title: string
   children: React.ReactNode
 }) {
   return (
-    <li className="reveal flex gap-5" style={{ "--reveal-lag": `${lag}px` } as React.CSSProperties}>
+    <li className="flex gap-5">
       <span className="font-display grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-ink bg-yellow text-2xl">
         {n}
       </span>
@@ -230,7 +227,7 @@ function HowStep({
 function InstagramReels() {
   return (
     <section aria-labelledby="cortes" className="overflow-hidden border-y-2 border-ink bg-yellow">
-      <div className="reveal mx-auto max-w-6xl px-4 py-10 sm:px-6 md:flex md:items-center md:justify-between md:gap-6 md:py-7">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:flex md:items-center md:justify-between md:gap-6 md:py-7">
         <div className="md:flex md:items-center md:gap-4">
           <span className="hidden h-12 w-12 shrink-0 place-items-center rounded-xl border-2 border-ink bg-paper shadow-[3px_3px_0_var(--ink)] md:grid">
             <InstagramIcon className="h-7 w-7" />
@@ -264,7 +261,7 @@ function Timetable() {
   return (
     <section id="horario" className="scroll-mt-20 bg-jungle text-paper">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1fr_1.15fr] md:gap-16 md:py-16">
-        <div className="reveal">
+        <div>
           <h2 className="print-shadow-ink text-4xl text-yellow sm:text-5xl">
             Onde e quando
           </h2>
@@ -279,11 +276,10 @@ function Timetable() {
 
         {/* One compact card per city; days with the same hours are merged */}
         <div className="grid grid-cols-2 gap-3 sm:gap-5">
-          {LOCATIONS.map((loc, i) => (
+          {LOCATIONS.map((loc) => (
             <div
               key={loc.id}
-              className="reveal rounded-lg border-2 border-paper/70 p-3 sm:p-5"
-              style={{ "--reveal-lag": `${i * 40}px` } as React.CSSProperties}
+              className="rounded-lg border-2 border-paper/70 p-3 sm:p-5"
             >
               <h3 className="border-b border-paper/30 pb-2 text-xl text-yellow sm:text-2xl">
                 {loc.name}
@@ -307,7 +303,7 @@ function LoyaltyCard() {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
         {/* Spans the full width and scales with the viewport so it always
             fits on one line */}
-        <h2 className="reveal whitespace-nowrap text-[clamp(1.25rem,7.2vw,3rem)]">
+        <h2 className="whitespace-nowrap text-[clamp(1.25rem,7.2vw,3rem)]">
           O sétimo corte é grátis
         </h2>
         <div className="mt-6 grid items-start gap-12 md:grid-cols-2">
@@ -344,14 +340,13 @@ function Rules() {
   return (
     <section className="border-t-2 border-ink bg-paper-dark">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-        <h2 className="reveal text-4xl sm:text-5xl">Atrasos e cancelamentos</h2>
+        <h2 className="text-4xl sm:text-5xl">Atrasos e cancelamentos</h2>
 
         <ol className="mt-10 grid gap-x-14 gap-y-9 md:grid-cols-2">
           {rules.map((r, i) => (
             <li
               key={r.title}
-              className="reveal flex gap-5 border-t-2 border-ink pt-5"
-              style={{ "--reveal-lag": `${i * 40}px` } as React.CSSProperties}
+              className="flex gap-5 border-t-2 border-ink pt-5"
             >
               <span className="font-display w-10 shrink-0 text-4xl leading-none text-jungle">
                 {i + 1}.
