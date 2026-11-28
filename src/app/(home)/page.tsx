@@ -5,6 +5,7 @@ import { NextBookingBar, AccountSummaryProvider, HeroCta } from "@/components/ho
 import { StampCard } from "@/components/home/StampCard"
 import { HeroIntro } from "@/components/home/HeroIntro"
 import { HoursRow } from "@/components/home/HoursRow"
+import { OpenNow } from "@/components/home/OpenNow"
 import { StickyCta } from "@/components/home/StickyCta"
 import { ReelsPhone, ReelsRow } from "@/components/home/ReelsShowcase"
 import { REELS } from "@/lib/reels"
@@ -109,6 +110,7 @@ function Hero({ nextSlot }: { nextSlot: FreeSlot | null }) {
             <Link href="#precos" className="link mt-4 font-semibold md:group-has-[[data-express]]/hero:mt-[clamp(0.5rem,1.5vh,1rem)]">
               Ver preços
             </Link>
+            <OpenNow className="mt-4 md:group-has-[[data-express]]/hero:mt-[clamp(0.5rem,1.5vh,1rem)]" />
           </div>
         </div>
 

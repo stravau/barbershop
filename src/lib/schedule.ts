@@ -19,7 +19,7 @@ export interface WorkingHours {
   end: string
 }
 
-type DayOfWeek = 0 | 1 | 2 | 3 | 4 | 5 | 6 // 0 = Sunday
+export type DayOfWeek = 0 | 1 | 2 | 3 | 4 | 5 | 6 // 0 = Sunday
 
 /**
  * Weekly schedule per location, in Europe/Lisbon local time: the periods a
