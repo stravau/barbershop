@@ -403,44 +403,53 @@ html[data-hero-seen] .sticker-anim {
 }
 
 /* ---- Light sweeping across a button on hover ----
-   A white band in the background image (under the text), moved across once
-   on hover; it jumps back unseen when the pointer leaves. Works on any
-   background colour (utilities like bg-ink only set the colour). */
+   The background image is a white band with a lighter tint trailing behind
+   it, three times the button's width. On hover it slides across: the band
+   passes and the tint stays, so the button keeps the light's colour while
+   the pointer is on it; it jumps back unseen when the pointer leaves. Works
+   on any background colour (utilities like bg-ink only set the colour). */
 .btn,
 .btn-ghost,
 .btn-whatsapp,
 .sheen {
-  background-image: linear-gradient(110deg, transparent 38%, rgb(255 255 255 / 0.6) 50%, transparent 62%);
+  background-image: linear-gradient(
+    110deg,
+    rgb(255 255 255 / 0.3) 0 40%,
+    rgb(255 255 255 / 0.7) 50%,
+    transparent 60%
+  );
   background-repeat: no-repeat;
-  background-size: 250% 100%;
-  background-position: 160% 0;
+  background-size: 300% 100%;
+  /* 100%: only the transparent end shows; 0%: only the tint */
+  background-position: 100% 0;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .btn:hover {
-    background-position: -60% 0;
-    transition: transform 120ms ease, box-shadow 120ms ease, background-position 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background-position: 0% 0;
+    transition: transform 120ms ease, box-shadow 120ms ease, background-position 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .btn-ghost:hover {
-    background-position: -60% 0;
-    transition: background-color 120ms ease, background-position 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background-position: 0% 0;
+    transition: background-color 120ms ease, background-position 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .btn-whatsapp:hover,
   .sheen:hover {
-    background-position: -60% 0;
-    transition: all 150ms ease, background-position 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background-position: 0% 0;
+    transition: all 150ms ease, background-position 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }
 
-/* The main button: the same light passes by itself every few seconds,
-   and a soft yellow ring breathes around it (paused while it's hovered) */
+/* The main button: the light passes by itself every few seconds (all the
+   way through, tint included, so it ends as it started), and a soft yellow
+   ring breathes around it (both paused while it's hovered) */
 @keyframes sheen-sweep {
   0%,
   70% {
-    background-position: 160% 0;
+    background-position: 100% 0;
   }
-  92%,
+  95%,
   100% {
-    background-position: -60% 0;
+    background-position: -50% 0;
   }
 }
 @keyframes breathe {
