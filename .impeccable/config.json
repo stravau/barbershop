@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "src/lib/email.ts"
+        ],
+        "createdAt": "2026-11-28T15:49:20.702Z",
+        "reason": "Claude triage: email HTML can only rely on system font stacks (no web fonts in mail clients); pre-existing, unchanged this session"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/lib/email.ts"
+        ],
+        "createdAt": "2026-11-28T15:49:20.935Z",
+        "reason": "Claude triage: the email header's yellow bottom band is the poster brand stripe on a top-rounded header; pre-existing, unchanged this session"
+      }
+    ]
+  }
+}

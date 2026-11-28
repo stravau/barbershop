@@ -58,3 +58,6 @@ prisma/*.db-journal
 # Playwright test output
 /test-results
 /playwright-report
+
+# impeccable design checker: local cache
+.impeccable/hook.cache.json
