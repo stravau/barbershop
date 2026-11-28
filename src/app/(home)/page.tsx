@@ -74,7 +74,7 @@ function Hero({ nextSlot }: { nextSlot: FreeSlot | null }) {
         aria-hidden="true"
         className="sunburst hero-zoom pointer-events-none absolute top-1/2 left-1/2 -z-10 aspect-square w-[max(150vw,150vh)] -translate-x-1/2 -translate-y-1/2"
       />
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-10 sm:px-6 md:grid-cols-[1.15fr_1fr] md:py-16 md:group-has-[[data-express]]/hero:pt-[clamp(1rem,4vh,5rem)] md:group-has-[[data-express]]/hero:pb-[clamp(1.25rem,4vh,6rem)]">
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-10 sm:px-6 md:grid-cols-[1.15fr_1fr] md:py-6 md:group-has-[[data-express]]/hero:pt-[clamp(1rem,4vh,5rem)] md:group-has-[[data-express]]/hero:pb-[clamp(1.25rem,4vh,6rem)]">
         {/* (On phones under ~400px the name and tagline shrink to fit the width.)
             Everything is centred under the name. From md up the grid column
             is exactly as wide as "TARZAN'S" (its min-content). */}
@@ -119,10 +119,12 @@ function Hero({ nextSlot }: { nextSlot: FreeSlot | null }) {
         <div className="hero-anim relative mx-auto hidden w-fit [--d:.2s] md:block">
           <ReelsPhone
             reels={REELS}
-            // As tall as the first screen allows (the hero fits it from md up)
-            className="w-[min(380px,calc((100svh-180px)*0.52))] min-w-[240px] md:group-has-[[data-express]]/hero:w-[min(360px,calc((100svh-260px)*0.52))]"
+            // Nearly the whole height of the first screen (header, a little margin,
+            // the tilt and the shadow off), the width following from the 9:16
+            // screen; never wider than its column leaves room for (with the sticker)
+            className="w-[min(calc((100svh-174px)*0.5625+24px),calc((min(100vw,72rem)-6.5rem)*0.44))] min-w-[240px] md:group-has-[[data-express]]/hero:w-[min(calc((100svh-254px)*0.5625+24px),calc((min(100vw,72rem)-6.5rem)*0.44))]"
           />
-          {cut && <CutPrice price={cut.priceEur} className="sticker-anim -top-10 -right-20 [--d:.6s]" />}
+          {cut && <CutPrice price={cut.priceEur} className="sticker-anim -top-4 -right-10 [--d:.6s]" />}
         </div>
 
       </div>
