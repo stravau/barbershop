@@ -1,9 +1,12 @@
 "use server"
 
+import { cookies } from "next/headers"
 import { redirect as push, RedirectType } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import { normalizeName, normalizePhone } from "@/lib/clients"
 import { safeNext } from "@/lib/safe-next"
+import { stamps } from "@/lib/loyalty"
+import { WELCOME_COOKIE } from "@/lib/welcome"
 import {
   currentClientSession,
   normalizeEmail,
@@ -88,6 +91,22 @@ export async function completeRegistration(form: FormData): Promise<void> {
   await prisma.clientSession.update({
     where: { id: current.session.id },
     data: { clientId: client.id },
+  })
+
+  // The welcome (components/WelcomeOverlay.tsx) shows on the next page, with
+  // the card: a linked record brings the cuts it already has
+  const visits = existing
+    ? stamps(
+        await prisma.booking.findMany({
+          where: { clientId: client.id },
+          select: { status: true, startUtc: true, serviceId: true },
+        }),
+      )
+    : 0
+  ;(await cookies()).set(WELCOME_COOKIE, `${visits}.${name.split(/\s+/)[0]}`, {
+    path: "/",
+    maxAge: 600,
+    sameSite: "lax",
   })
   redirect(next)
 }
