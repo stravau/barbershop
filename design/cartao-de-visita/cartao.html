@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Cartão de visita · Tarzan's Barbershop</title>
+<!--
+  Cartão de visita (85 × 55 mm) com 3 mm de sangria: cada página tem 91 × 61 mm.
+  Frente: o logo sobre tinta preta. Verso: o cartão de cliente do site
+  (6 carimbos, o 7.º corte é grátis — ver src/lib/loyalty.ts).
+  Cores, fontes e detalhes vêm de src/app/globals.css.
+  Gerar o PDF e as imagens: node design/cartao-de-visita/render.mjs
+  Abrir com #preview mostra os dois lados já cortados, lado a lado.
+-->
+<style>
+  @font-face { font-family: "Alfa Slab One"; src: url("../../assets/fonts/AlfaSlabOne-Regular.ttf"); }
+  @font-face { font-family: "Yellowtail"; src: url("../../assets/fonts/Yellowtail-Regular.ttf"); }
+  @font-face { font-family: "Archivo"; src: url("archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+
+  :root {
+    --paper: #f2eadb;
+    --paper-dark: #e7dcc6;
+    --card: #fbf7ee;
+    --ink: #1a1712;
+    --muted: #6b6152;
+    --rule: #d2c4a9;
+    --yellow: #f5c518;
+    --jungle: #1f3a2b;
+    --bleed: 3mm;
+  }
+
+  @page { size: 91mm 61mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Archivo", system-ui, sans-serif; color: var(--ink); }
+
+  .display { font-family: "Alfa Slab One", Georgia, serif; font-weight: 400; font-synthesis: none; line-height: 1.05; }
+  .script { font-family: "Yellowtail", cursive; }
+  .caps { font-stretch: 75%; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+  .print-shadow { text-shadow: 0.06em 0.06em 0 var(--yellow); }
+
+  /* One printed side: trim 85 × 55 mm plus the bleed all round */
+  .sheet {
+    position: relative;
+    width: 91mm;
+    height: 61mm;
+    overflow: hidden;
+    break-after: page;
+  }
+  .sheet:last-child { break-after: auto; }
+  /* The trim box: everything is laid out in it, in mm from the card's edge */
+  .trim { position: absolute; inset: var(--bleed); }
+
+  /* ---------------- Frente ---------------- */
+  .front { background: var(--ink); }
+  /* The hero's poster rays, in a slightly lighter black (SVG: stays vector in the PDF) */
+  .front .rays {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    width: 140mm;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+  .front .logo {
+    position: absolute;
+    left: 50%;
+    top: 3.6mm;
+    height: 36mm;
+    translate: -50% 0;
+  }
+  .front .services {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 41.2mm;
+    text-align: center;
+    color: var(--paper);
+    font-size: 3.5mm;
+  }
+  .front .services .dot { color: var(--yellow); }
+  .front .cities {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 46.4mm;
+    text-align: center;
+    color: var(--yellow);
+    font-size: 2.45mm;
+    letter-spacing: 0.12em;
+  }
+  /* The footer's yellow band, along the bottom edge (runs into the bleed) */
+  .front .band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(2mm + var(--bleed));
+    background: var(--yellow);
+  }
+
+  /* ---------------- Verso ---------------- */
+  .back {
+    background-color: var(--card);
+    /* Paper grain, as on the site */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+    background-size: 30mm 30mm;
+  }
+  /* The stamp card's yellow header strip, with its ink rule */
+  .back .head {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: calc(4mm + var(--bleed));
+    background: var(--yellow);
+    border-bottom: 0.5mm solid var(--ink);
+  }
+  .wordmark {
+    position: absolute;
+    left: 5mm;
+    top: 7mm;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1;
+    font-size: 6.4mm;
+  }
+  .wordmark .script {
+    color: var(--jungle);
+    font-size: 0.8em;
+    margin-top: -0.28em;
+    margin-left: 1.6em;
+    rotate: -3deg;
+  }
+  .back .label {
+    position: absolute;
+    right: 5mm;
+    top: 8mm;
+    font-size: 2.3mm;
+    color: var(--muted);
+  }
+
+  /* Six stamps, then the free 7th cut (same grid as the site's StampCard) */
+  .stamps {
+    position: absolute;
+    left: 5mm;
+    right: 5mm;
+    top: 21.4mm;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1.7fr);
+    gap: 1.6mm;
+    list-style: none;
+  }
+  .stamps li {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    border: 0.4mm dashed rgb(26 23 18 / 0.38);
+    background: rgb(255 255 255 / 0.35);
+  }
+  .stamps li .n {
+    font-size: 2.2mm;
+    color: rgb(26 23 18 / 0.28);
+    font-stretch: 75%;
+    font-weight: 700;
+  }
+  .stamps li.free {
+    aspect-ratio: auto;
+    border: 0.45mm solid var(--ink);
+    background: var(--yellow);
+    box-shadow: 0.6mm 0.6mm 0 var(--ink);
+    line-height: 1;
+    text-align: center;
+  }
+  .stamps li.free .t { font-size: 2.5mm; display: block; }
+  .stamps li.free .s { font-size: 1.75mm; display: block; margin-top: 0.35mm; letter-spacing: 0.06em; }
+
+  .back .rule-text {
+    position: absolute;
+    left: 5mm;
+    top: 32.4mm;
+    font-size: 2.45mm;
+    line-height: 1.35;
+    color: rgb(26 23 18 / 0.82);
+  }
+  .back .rule-text b { font-weight: 800; color: var(--ink); }
+
+  /* Bottom: the site footer (yellow line over ink) with the contacts */
+  .back .foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(14.6mm + var(--bleed));
+    background: var(--ink);
+    border-top: 0.9mm solid var(--yellow);
+  }
+  .back .contacts {
+    position: absolute;
+    left: 5mm;
+    bottom: 2.3mm;
+    color: var(--paper);
+    line-height: 1.2;
+  }
+  .back .contacts .book { color: var(--yellow); font-size: 2.2mm; letter-spacing: 0.08em; }
+  .back .contacts .site { font-family: "Alfa Slab One", Georgia, serif; font-size: 3.3mm; margin-top: 0.5mm; }
+  .back .contacts .social {
+    display: flex;
+    align-items: center;
+    gap: 1mm;
+    margin-top: 0.9mm;
+    font-size: 2.2mm;
+    color: rgb(242 234 219 / 0.75);
+  }
+  .back .contacts .social svg { width: 2.6mm; height: 2.6mm; }
+  .back .contacts .social .star { color: var(--yellow); }
+
+  /* QR to the site, on a paper tile with the yellow offset shadow, riding over the band */
+  .back .qr {
+    position: absolute;
+    right: 5mm;
+    bottom: 3.4mm;
+    width: 15.4mm;
+    padding: 1.2mm;
+    background: var(--card);
+    border: 0.45mm solid var(--ink);
+    border-radius: 1mm;
+    box-shadow: 0.9mm 0.9mm 0 var(--yellow);
+  }
+  .back .qr img { display: block; width: 100%; }
+
+  /* ---------------- #preview: both sides trimmed, side by side ---------------- */
+  .preview body {
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12mm;
+    align-items: center;
+    justify-content: center;
+    padding: 12mm;
+    background: var(--paper);
+  }
+  .preview .frame {
+    width: 85mm;
+    height: 55mm;
+    overflow: hidden;
+    border-radius: 0.6mm;
+    box-shadow: 1.6mm 1.6mm 0 var(--ink);
+    outline: 0.4mm solid var(--ink);
+  }
+  .preview .frame:first-child { rotate: -2deg; }
+  .preview .frame:last-child { rotate: 1.5deg; }
+  .preview .sheet { margin: calc(-1 * var(--bleed)); }
+</style>
+<script>
+  if (location.hash === "#preview") document.documentElement.classList.add("preview")
+</script>
+</head>
+<body>
+
+<div class="frame">
+  <section class="sheet front" aria-label="Frente">
+    <svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true">
+      <defs>
+        <radialGradient id="ray-fade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="78">
+          <stop offset="0.15" stop-color="#2c271f"/>
+          <stop offset="1" stop-color="#2c271f" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path fill="url(#ray-fade)" d="M0 0L100.00 0.00L99.14 13.05ZM0 0L96.59 25.88L92.39 38.27ZM0 0L86.60 50.00L79.34 60.88ZM0 0L70.71 70.71L60.88 79.34ZM0 0L50.00 86.60L38.27 92.39ZM0 0L25.88 96.59L13.05 99.14ZM0 0L0.00 100.00L-13.05 99.14ZM0 0L-25.88 96.59L-38.27 92.39ZM0 0L-50.00 86.60L-60.88 79.34ZM0 0L-70.71 70.71L-79.34 60.88ZM0 0L-86.60 50.00L-92.39 38.27ZM0 0L-96.59 25.88L-99.14 13.05ZM0 0L-100.00 0.00L-99.14 -13.05ZM0 0L-96.59 -25.88L-92.39 -38.27ZM0 0L-86.60 -50.00L-79.34 -60.88ZM0 0L-70.71 -70.71L-60.88 -79.34ZM0 0L-50.00 -86.60L-38.27 -92.39ZM0 0L-25.88 -96.59L-13.05 -99.14ZM0 0L-0.00 -100.00L13.05 -99.14ZM0 0L25.88 -96.59L38.27 -92.39ZM0 0L50.00 -86.60L60.88 -79.34ZM0 0L70.71 -70.71L79.34 -60.88ZM0 0L86.60 -50.00L92.39 -38.27ZM0 0L96.59 -25.88L99.14 -13.05Z"/>
+    </svg>
+    <div class="trim">
+      <img class="logo" src="../../public/logo-mark.png" alt="Tarzan's Barbershop">
+      <p class="services display">Corte <span class="dot">·</span> Barba <span class="dot">·</span> Sobrancelha</p>
+      <p class="cities caps">Setúbal &amp; Lisboa</p>
+    </div>
+    <div class="band"></div>
+  </section>
+</div>
+
+<div class="frame">
+  <section class="sheet back" aria-label="Verso">
+    <div class="head"></div>
+    <div class="foot"></div>
+    <div class="trim">
+      <span class="wordmark">
+        <span class="display print-shadow">TARZAN'S</span>
+        <span class="script">Barbershop</span>
+      </span>
+      <span class="label caps">Cartão de cliente</span>
+
+      <ol class="stamps" aria-label="Seis carimbos; o sétimo corte é grátis">
+        <li><span class="n">1</span></li>
+        <li><span class="n">2</span></li>
+        <li><span class="n">3</span></li>
+        <li><span class="n">4</span></li>
+        <li><span class="n">5</span></li>
+        <li><span class="n">6</span></li>
+        <li class="free"><span><span class="t caps">Grátis</span><span class="s caps">7.º corte</span></span></li>
+      </ol>
+
+      <p class="rule-text">Cada corte, um carimbo. <b>Ao 7.º não pagas.</b></p>
+
+      <div class="contacts">
+        <div class="book caps">Marca online</div>
+        <div class="site">tarzansbarbershop.com</div>
+        <div class="social">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+          <span>@tarzansbarbershop</span>
+        </div>
+      </div>
+
+      <div class="qr"><img src="qr-site.svg" alt="QR code para tarzansbarbershop.com"></div>
+    </div>
+  </section>
+</div>
+
+</body>
+</html>
