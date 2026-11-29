@@ -5,7 +5,7 @@
 <title>Cartão de visita · Tarzan's Barbershop</title>
 <!--
   Cartão de visita (85 × 55 mm) com 3 mm de sangria: cada página tem 91 × 61 mm.
-  Frente: só o logo em faixa (o do site) sobre preto, na moldura amarela do quadro de preços. Verso: o cartão de cliente do site
+  Frente: o logo em faixa (o do site) sobre preto com raios, moldura com estrelas e riscas de poste de barbeiro. Verso: o cartão de cliente do site
   (6 carimbos, o 7.º corte é grátis — ver src/lib/loyalty.ts).
   Cores, fontes e detalhes vêm de src/app/globals.css.
   Gerar o PDF e as imagens: node design/cartao-de-visita/render.mjs
@@ -94,35 +94,77 @@
   }
 
   /* ---------------- Frente ----------------
-     Just the logo: the ribbon on black, inside the price board's thin yellow
-     frame, with one line under it. */
+     Vintage poster: the ribbon logo over the hero's rays, inside a frame
+     with stars on the corners, between two barber-pole bands (the poles
+     in the illustrated logo). */
   .front { background: var(--ink); }
+  .front .rays {
+    position: absolute;
+    left: 50%;
+    top: 47%;
+    width: 150mm;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+  /* Barber-pole stripes along the top and bottom edges (run into the bleed) */
+  .front .pole {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: calc(1.9mm + var(--bleed));
+    /* yellow, white, black, white: the poles' twist */
+    background: repeating-linear-gradient(-60deg, var(--yellow) 0 1.3mm, var(--paper) 1.3mm 1.75mm, var(--ink) 1.75mm 3.05mm, var(--paper) 3.05mm 3.5mm);
+  }
+  .front .pole.top { top: 0; border-bottom: 0.35mm solid var(--yellow); }
+  .front .pole.bottom { bottom: 0; border-top: 0.35mm solid var(--yellow); }
   .front .frame-line {
     position: absolute;
-    inset: 3.6mm;
-    border: 0.3mm solid rgb(245 197 24 / 0.6);
-    border-radius: 1.2mm;
+    left: 4.2mm;
+    right: 4.2mm;
+    top: 4.6mm;
+    bottom: 4.6mm;
+    border: 0.3mm solid rgb(245 197 24 / 0.65);
   }
+  .front .corner {
+    position: absolute;
+    translate: -50% -50%;
+    padding: 0.5mm;
+    background: var(--ink);
+    color: var(--yellow);
+    font-size: 2.6mm;
+    line-height: 1;
+  }
+  .front .kicker {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 10.8mm;
+    text-align: center;
+    color: rgb(242 234 219 / 0.78);
+    font-size: 2.15mm;
+    letter-spacing: 0.22em;
+  }
+  .front .kicker .star { color: var(--yellow); letter-spacing: 0; margin: 0 1.2mm; }
   .front .logo {
     position: absolute;
     left: 0;
     right: 0;
-    top: 15.4mm;
+    top: 17mm;
     text-align: center;
-    font-size: 8.4mm;
+    font-size: 8mm;
   }
   /* The price board's "Combos" rule: a line, the words, a line */
   .front .where {
     position: absolute;
-    left: 17mm;
-    right: 17mm;
-    top: 38mm;
+    left: 14mm;
+    right: 14mm;
+    top: 40.2mm;
     display: flex;
     align-items: center;
     gap: 2.2mm;
     color: var(--yellow);
     font-size: 2.3mm;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     white-space: nowrap;
   }
   .front .where::before,
@@ -297,8 +339,24 @@
 
 <div class="frame">
   <section class="sheet front" aria-label="Frente">
+    <svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true">
+      <defs>
+        <radialGradient id="ray-fade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="80">
+          <stop offset="0.1" stop-color="#2d281f"/>
+          <stop offset="1" stop-color="#2d281f" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path fill="url(#ray-fade)" d="M0 0L100.00 0.00L99.14 13.05ZM0 0L96.59 25.88L92.39 38.27ZM0 0L86.60 50.00L79.34 60.88ZM0 0L70.71 70.71L60.88 79.34ZM0 0L50.00 86.60L38.27 92.39ZM0 0L25.88 96.59L13.05 99.14ZM0 0L0.00 100.00L-13.05 99.14ZM0 0L-25.88 96.59L-38.27 92.39ZM0 0L-50.00 86.60L-60.88 79.34ZM0 0L-70.71 70.71L-79.34 60.88ZM0 0L-86.60 50.00L-92.39 38.27ZM0 0L-96.59 25.88L-99.14 13.05ZM0 0L-100.00 0.00L-99.14 -13.05ZM0 0L-96.59 -25.88L-92.39 -38.27ZM0 0L-86.60 -50.00L-79.34 -60.88ZM0 0L-70.71 -70.71L-60.88 -79.34ZM0 0L-50.00 -86.60L-38.27 -92.39ZM0 0L-25.88 -96.59L-13.05 -99.14ZM0 0L-0.00 -100.00L13.05 -99.14ZM0 0L25.88 -96.59L38.27 -92.39ZM0 0L50.00 -86.60L60.88 -79.34ZM0 0L70.71 -70.71L79.34 -60.88ZM0 0L86.60 -50.00L92.39 -38.27ZM0 0L96.59 -25.88L99.14 -13.05Z"/>
+    </svg>
+    <div class="pole top"></div>
+    <div class="pole bottom"></div>
     <div class="trim">
       <div class="frame-line"></div>
+      <span class="corner" style="left:4.2mm;top:4.6mm">★</span>
+      <span class="corner" style="left:80.8mm;top:4.6mm">★</span>
+      <span class="corner" style="left:4.2mm;top:50.4mm">★</span>
+      <span class="corner" style="left:80.8mm;top:50.4mm">★</span>
+      <p class="kicker caps"><span class="star">★</span>Barbeiro independente<span class="star">★</span></p>
       <div class="logo">
         <span class="ribbon">
           <span class="display name">TARZAN'S</span>
