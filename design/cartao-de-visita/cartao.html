@@ -5,7 +5,7 @@
 <title>Cartão de visita · Tarzan's Barbershop</title>
 <!--
   Cartão de visita (85 × 55 mm) com 3 mm de sangria: cada página tem 91 × 61 mm.
-  Frente: o logo em faixa (o do site) sobre preto com raios, moldura com estrelas e riscas de poste de barbeiro. Verso: o cartão de cliente do site
+  Frente: o logo em faixa (o do site) sobre creme com raios (sem a classe "cream": sobre preto), moldura com estrelas e riscas de poste de barbeiro. Verso: o cartão de cliente do site
   (6 carimbos, o 7.º corte é grátis — ver src/lib/loyalty.ts).
   Cores, fontes e detalhes vêm de src/app/globals.css.
   Gerar o PDF e as imagens: node design/cartao-de-visita/render.mjs
@@ -179,6 +179,28 @@
   }
   .front .where .star { color: var(--paper); font-size: 0.85em; }
 
+  /* Cream version (class "cream" on the front): the site's paper. Yellow is
+     never used for text or line art on paper (it fails contrast), so those
+     turn ink; the logo and the barber-pole bands keep theirs. */
+  .front.cream {
+    background-color: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+    background-size: 30mm 30mm;
+  }
+  .front.cream .rays stop { stop-color: var(--paper-dark); }
+  .front.cream .fl { background: rgb(26 23 18 / 0.55); }
+  .front.cream .corner,
+  .front.cream .est,
+  .front.cream .emblem,
+  .front.cream .comb,
+  .front.cream .stache,
+  .front.cream .where { color: var(--ink); }
+  .front.cream .where::before,
+  .front.cream .where::after { background: rgb(26 23 18 / 0.4); }
+  /* The emblem's outlines and pins: paper instead of ink, so the pieces stay apart */
+  .front.cream .emblem g { stroke: var(--paper); }
+  .front.cream .emblem circle[stroke="none"] { fill: var(--paper); }
+
   /* ---------------- Verso ---------------- */
   .back {
     background-color: var(--card);
@@ -341,7 +363,7 @@
 <body>
 
 <div class="frame">
-  <section class="sheet front" aria-label="Frente">
+  <section class="sheet front cream" aria-label="Frente">
     <svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true">
       <defs>
         <radialGradient id="ray-fade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="80">
