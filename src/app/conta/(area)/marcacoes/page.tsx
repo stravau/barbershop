@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { MapPin } from "lucide-react"
+import { ArrowRight, MapPin } from "lucide-react"
 import { prisma } from "@/lib/prisma"
 import { requireClient } from "@/lib/client-auth"
 import { formatPrice } from "@/lib/services"
@@ -11,6 +11,7 @@ import { Card, Notice } from "@/app/conta/_components/ContaShell"
 import { ActionForm } from "@/components/ActionForm"
 import { LATE_CANCEL_HOURS, hoursUntil } from "@/lib/booking-status"
 import { cancelByClientAction } from "@/app/marcacao/[id]/actions"
+import { TransitionLink } from "@/components/PageTransition"
 
 export const metadata: Metadata = { title: "As minhas marcações", robots: "noindex" }
 export const dynamic = "force-dynamic"
@@ -60,12 +61,13 @@ export default async function MarcacoesPage({ searchParams }: PageProps) {
 
       <h2 className="text-2xl sm:text-3xl">Próximas</h2>
       {upcoming.length === 0 ? (
-        <p className="mt-3 text-ink/80">
-          Não tens marcações agendadas.{" "}
-          <Link href="/conta" className="link">
-            Marcação express
-          </Link>
-        </p>
+        <div className="mt-3">
+          <p className="text-ink/80">Não tens marcações agendadas.</p>
+          {/* A small version of Início's "Nova marcação" */}
+          <TransitionLink href="/marcar" className="btn btn-sm btn-live mt-3">
+            Nova marcação <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </TransitionLink>
+        </div>
       ) : (
         <ul className="mt-4 space-y-4">
           {upcoming.map((b) => {
@@ -124,9 +126,9 @@ export default async function MarcacoesPage({ searchParams }: PageProps) {
           })}
         </ul>
       )}
-      <p className="mt-3 text-xs text-muted">
-        Cancela com pelo menos 12 horas de antecedência.
-      </p>
+      {upcoming.length > 0 && (
+        <p className="mt-3 text-xs text-muted">Cancela com pelo menos 12 horas de antecedência.</p>
+      )}
 
       <h2 className="mt-12 text-2xl sm:text-3xl">Histórico</h2>
       {past.length === 0 ? (
