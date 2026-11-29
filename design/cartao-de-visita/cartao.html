@@ -118,7 +118,28 @@
   .front .pole.top { top: 0; border-bottom: 0.35mm solid var(--yellow); }
   .front .pole.bottom { bottom: 0; border-top: 0.35mm solid var(--yellow); }
   .front .fl { position: absolute; background: rgb(245 197 24 / 0.65); }
-  .front .fl.h { left: 6.6mm; right: 6.6mm; height: 0.3mm; }
+  /* The bottom line leaves a gap in the middle for the comb */
+  .front .fl.h { height: 0.3mm; }
+  .front .fl.h.lb { left: 6.6mm; right: calc(50% + 7.6mm); }
+  .front .fl.h.rb { right: 6.6mm; left: calc(50% + 7.6mm); }
+  /* Barbershop pieces, drawn in the logo's colours */
+  /* "EST. ✂ 2020": crossed razor and scissors between the year */
+  .front .est {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6.4mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2mm;
+    color: var(--yellow);
+    font-size: 2.5mm;
+    letter-spacing: 0.16em;
+  }
+  .front .emblem { width: 8.2mm; color: var(--yellow); flex: none; }
+  .front .comb { position: absolute; left: 50%; top: 50.4mm; width: 12.4mm; translate: -50% -50%; color: var(--yellow); }
+  .front .stache { width: 5.6mm; color: var(--paper); flex: none; }
   .front .fl.v { top: 7mm; bottom: 7mm; width: 0.3mm; }
   .front .corner {
     position: absolute;
@@ -131,16 +152,16 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: 14.6mm;
+    top: 16.4mm;
     text-align: center;
-    font-size: 8.4mm;
+    font-size: 8.2mm;
   }
   /* The price board's "Combos" rule: a line, the words, a line */
   .front .where {
     position: absolute;
     left: 14mm;
     right: 14mm;
-    top: 38.4mm;
+    top: 39.4mm;
     display: flex;
     align-items: center;
     gap: 2.2mm;
@@ -333,8 +354,28 @@
     <div class="pole top"></div>
     <div class="pole bottom"></div>
     <div class="trim">
-      <div class="fl h" style="top:4.45mm"></div>
-      <div class="fl h" style="bottom:4.45mm"></div>
+      <div class="fl h" style="top:4.45mm;left:6.6mm;right:6.6mm"></div>
+      <div class="fl h lb" style="bottom:4.45mm"></div>
+      <div class="fl h rb" style="bottom:4.45mm"></div>
+      <div class="est caps"><span>Est.</span>
+        <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
+          <g transform="rotate(45 32 32)" stroke="#1a1712" stroke-width="1.6" stroke-linejoin="round">
+            <rect x="28.8" y="33" width="6.4" height="27" rx="3.2" fill="currentColor"/>
+            <path d="M29.2 34 L29.2 10 C29.2 6.5 31.2 4.5 34.2 4.5 L39 4.5 C40.4 4.5 41 5.8 40.4 7.4 L35.6 34 Z" fill="currentColor"/>
+            <circle cx="32" cy="34" r="1.4" fill="#1a1712" stroke="none"/>
+          </g>
+          <g transform="rotate(-45 32 32)" stroke="#1a1712" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M24 3 C27.5 11 31.5 22 35.4 33 L31 34.6 C28 23 25.4 12 24 3 Z" fill="currentColor"/>
+            <path d="M40 3 C36.5 11 32.5 22 28.6 33 L33 34.6 C36 23 38.6 12 40 3 Z" fill="currentColor"/>
+            <path d="M33.2 33 L38.2 46" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="M30.8 33 L25.8 46" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="24.6" cy="52" r="5.4" fill="none" stroke="currentColor" stroke-width="3.2"/>
+            <circle cx="39.4" cy="52" r="5.4" fill="none" stroke="currentColor" stroke-width="3.2"/>
+            <circle cx="32" cy="32.6" r="1.6" fill="#1a1712" stroke="none"/>
+          </g>
+        </svg>
+        <span>2020</span></div>
+      <svg class="comb" viewBox="0 0 80 15" aria-hidden="true"><g fill="currentColor"><rect x="0" y="0" width="80" height="5.6" rx="2.2"/><rect x="3.0" y="5" width="1.5" height="9" rx=".7"/><rect x="5.9" y="5" width="1.5" height="7.4" rx=".7"/><rect x="8.8" y="5" width="1.5" height="9" rx=".7"/><rect x="11.7" y="5" width="1.5" height="7.4" rx=".7"/><rect x="14.6" y="5" width="1.5" height="9" rx=".7"/><rect x="17.5" y="5" width="1.5" height="7.4" rx=".7"/><rect x="20.4" y="5" width="1.5" height="9" rx=".7"/><rect x="23.3" y="5" width="1.5" height="7.4" rx=".7"/><rect x="26.2" y="5" width="1.5" height="9" rx=".7"/><rect x="29.1" y="5" width="1.5" height="7.4" rx=".7"/><rect x="32.0" y="5" width="1.5" height="9" rx=".7"/><rect x="34.9" y="5" width="1.5" height="7.4" rx=".7"/><rect x="37.8" y="5" width="1.5" height="9" rx=".7"/><rect x="40.7" y="5" width="1.5" height="7.4" rx=".7"/><rect x="43.6" y="5" width="1.5" height="9" rx=".7"/><rect x="46.5" y="5" width="1.5" height="7.4" rx=".7"/><rect x="49.4" y="5" width="1.5" height="9" rx=".7"/><rect x="52.3" y="5" width="1.5" height="7.4" rx=".7"/><rect x="55.2" y="5" width="1.5" height="9" rx=".7"/><rect x="58.1" y="5" width="1.5" height="7.4" rx=".7"/><rect x="61.0" y="5" width="1.5" height="9" rx=".7"/><rect x="63.9" y="5" width="1.5" height="7.4" rx=".7"/><rect x="66.8" y="5" width="1.5" height="9" rx=".7"/><rect x="69.7" y="5" width="1.5" height="7.4" rx=".7"/><rect x="72.6" y="5" width="1.5" height="9" rx=".7"/><rect x="75.5" y="5" width="1.5" height="7.4" rx=".7"/></g></svg>
       <div class="fl v" style="left:4.05mm"></div>
       <div class="fl v" style="right:4.05mm"></div>
       <span class="corner" style="left:4.2mm;top:4.6mm">★</span>
@@ -347,7 +388,7 @@
           <span class="script"><span class="star">★</span> Barbershop <span class="star">★</span></span>
         </span>
       </div>
-      <p class="where caps">Setúbal <span class="star">★</span> Lisboa</p>
+      <p class="where caps">Setúbal <svg class="stache" viewBox="0 0 64 22" aria-hidden="true"><path fill="currentColor" d="M32 8.6 C28.4 3.6 20.6 3.4 15.6 8 C11.6 11.8 6.6 12.8 2 9.2 C3 16.4 10.4 20.6 18.4 17.8 C24.4 15.8 29 12.8 32 11.8 C35 12.8 39.6 15.8 45.6 17.8 C53.6 20.6 61 16.4 62 9.2 C57.4 12.8 52.4 11.8 48.4 8 C43.4 3.4 35.6 3.6 32 8.6 Z"/></svg> Lisboa</p>
     </div>
   </section>
 </div>
