@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { usePathname } from "next/navigation"
-import { ArrowLeft, ArrowRight, CalendarCheck, Fingerprint, MailCheck, UserRound, X, Zap } from "lucide-react"
+import { usePathname, useRouter } from "next/navigation"
+import { ArrowLeft, ArrowRight, CalendarCheck, CalendarPlus, Fingerprint, MailCheck, UserRound, X, Zap } from "lucide-react"
 import { WelcomeCard } from "@/components/WelcomeCard"
 import { WELCOME_COOKIE } from "@/lib/welcome"
 import { cn } from "@/lib/utils"
@@ -59,10 +59,13 @@ function takeWelcome(): Welcome | null {
  * shows the client card in 3D (front, then the stamps and rules on the
  * back: WelcomeCard.tsx), and offers a short tour of the
  * site ("Ver como funciona", optional but pulsing). It stays until closed;
- * then it lifts and the page is as it was.
+ * then it lifts and the page is as it was. In the bottom-right corner, all
+ * along: "Fazer a minha primeira marcação", which lifts it and goes to booking
+ * (or just lifts it, when the sign-up came from the middle of a booking).
  */
 export function WelcomeOverlay() {
   const pathname = usePathname()
+  const router = useRouter()
   const [welcome, setWelcome] = useState<Welcome | null>(null)
   const [phase, setPhase] = useState<"in" | "out">("in")
   // null: the welcome itself; a number: that step of the tour
@@ -102,6 +105,11 @@ export function WelcomeOverlay() {
 
   if (!welcome) return null
   const close = () => setPhase("out")
+  const book = () => {
+    // Signed up halfway through a booking: it carries on underneath
+    if (!pathname.startsWith("/marcar")) router.push("/marcar")
+    close()
+  }
 
   return (
     <dialog
@@ -130,7 +138,8 @@ export function WelcomeOverlay() {
       />
       {/* No sideways scrolling: the card turning in 3D reaches a little past the sides */}
       <div ref={scroller} className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain">
-        <div className="grid min-h-full place-items-center px-5 py-8 text-center sm:py-10">
+        {/* Room at the bottom for the booking button in the corner */}
+        <div className="grid min-h-full place-items-center px-5 pt-8 pb-28 text-center sm:pt-10">
           {step === null ? (
             <div key="hello" className="relative w-full max-w-md lg:max-w-4xl">
               <Image
@@ -177,6 +186,18 @@ export function WelcomeOverlay() {
             <Tour step={step} setStep={setStep} onDone={close} />
           )}
         </div>
+      </div>
+
+      {/* The way on: booking, in the corner and above everything */}
+      <div className="bye-text pointer-events-none absolute right-4 bottom-5 left-4 flex justify-end sm:right-8 sm:bottom-8 [animation-delay:1.5s]">
+        <button
+          type="button"
+          onClick={book}
+          className="btn pointer-events-auto px-5 py-3.5 text-base shadow-[5px_5px_0_var(--paper)] hover:shadow-[6px_6px_0_var(--paper)] active:shadow-[1px_1px_0_var(--paper)] sm:px-7 sm:py-4 sm:text-lg"
+        >
+          <CalendarPlus className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" aria-hidden="true" />
+          {welcome.visits > 0 ? "Fazer uma marcação" : "Fazer a minha primeira marcação"}
+        </button>
       </div>
     </dialog>
   )
