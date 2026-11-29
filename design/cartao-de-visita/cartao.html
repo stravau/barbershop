@@ -117,48 +117,30 @@
   }
   .front .pole.top { top: 0; border-bottom: 0.35mm solid var(--yellow); }
   .front .pole.bottom { bottom: 0; border-top: 0.35mm solid var(--yellow); }
-  .front .frame-line {
-    position: absolute;
-    left: 4.2mm;
-    right: 4.2mm;
-    top: 4.6mm;
-    bottom: 4.6mm;
-    border: 0.3mm solid rgb(245 197 24 / 0.65);
-  }
+  .front .fl { position: absolute; background: rgb(245 197 24 / 0.65); }
+  .front .fl.h { left: 6.6mm; right: 6.6mm; height: 0.3mm; }
+  .front .fl.v { top: 7mm; bottom: 7mm; width: 0.3mm; }
   .front .corner {
     position: absolute;
     translate: -50% -50%;
-    padding: 0.5mm;
-    background: var(--ink);
     color: var(--yellow);
     font-size: 2.6mm;
     line-height: 1;
   }
-  .front .kicker {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 10.8mm;
-    text-align: center;
-    color: rgb(242 234 219 / 0.78);
-    font-size: 2.15mm;
-    letter-spacing: 0.22em;
-  }
-  .front .kicker .star { color: var(--yellow); letter-spacing: 0; margin: 0 1.2mm; }
   .front .logo {
     position: absolute;
     left: 0;
     right: 0;
-    top: 17mm;
+    top: 14.6mm;
     text-align: center;
-    font-size: 8mm;
+    font-size: 8.4mm;
   }
   /* The price board's "Combos" rule: a line, the words, a line */
   .front .where {
     position: absolute;
     left: 14mm;
     right: 14mm;
-    top: 40.2mm;
+    top: 38.4mm;
     display: flex;
     align-items: center;
     gap: 2.2mm;
@@ -351,12 +333,14 @@
     <div class="pole top"></div>
     <div class="pole bottom"></div>
     <div class="trim">
-      <div class="frame-line"></div>
+      <div class="fl h" style="top:4.45mm"></div>
+      <div class="fl h" style="bottom:4.45mm"></div>
+      <div class="fl v" style="left:4.05mm"></div>
+      <div class="fl v" style="right:4.05mm"></div>
       <span class="corner" style="left:4.2mm;top:4.6mm">★</span>
       <span class="corner" style="left:80.8mm;top:4.6mm">★</span>
       <span class="corner" style="left:4.2mm;top:50.4mm">★</span>
       <span class="corner" style="left:80.8mm;top:50.4mm">★</span>
-      <p class="kicker caps"><span class="star">★</span>Barbeiro independente<span class="star">★</span></p>
       <div class="logo">
         <span class="ribbon">
           <span class="display name">TARZAN'S</span>
