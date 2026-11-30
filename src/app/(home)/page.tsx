@@ -303,7 +303,7 @@ function LoyaltyCard() {
   return (
     <section className="depth-scroll">
       {/* Title and text on the left, the card beside them, centred on each other */}
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.2fr] md:gap-14 md:py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1fr] md:gap-14 md:py-24">
           <div>
             {/* Phones: one line, scaled with the screen; from md up it wraps in its column */}
             <h2 className="whitespace-nowrap text-[clamp(1.25rem,7.2vw,3rem)] md:whitespace-normal md:text-5xl md:text-balance">
@@ -317,7 +317,7 @@ function LoyaltyCard() {
           </div>
 
           {/* Drifts a little as the section scrolls by */}
-          <div className="depth [--depth-from:14px] [--depth-to:-14px] [--depth-rot-from:3deg] [--depth-rot-to:-1deg]">
+          <div className="depth mx-auto w-full max-w-[440px] [--depth-from:14px] [--depth-to:-14px] [--depth-rot-from:3deg] [--depth-rot-to:-1deg]">
             <StampCard />
           </div>
       </div>
