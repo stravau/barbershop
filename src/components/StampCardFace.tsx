@@ -20,7 +20,7 @@ export function StampCardFace({ stamped, own, className }: { stamped: number; ow
   return (
     <div
       className={cn(
-        "relative mx-auto aspect-[85/55] w-full max-w-[460px] rotate-2 overflow-hidden rounded-xl border-2 border-ink bg-[var(--card)] text-left text-ink shadow-[6px_6px_0_var(--ink)] [container-type:inline-size]",
+        "relative mx-auto aspect-[85/55] w-full max-w-[560px] rotate-2 overflow-hidden rounded-xl border-2 border-ink bg-[var(--card)] text-left text-ink shadow-[6px_6px_0_var(--ink)] [container-type:inline-size]",
         className,
       )}
     >

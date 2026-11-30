@@ -302,15 +302,14 @@ function Timetable() {
 function LoyaltyCard() {
   return (
     <section className="depth-scroll">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-        {/* Spans the full width and scales with the viewport so it always
-            fits on one line */}
-        <h2 className="whitespace-nowrap text-[clamp(1.25rem,7.2vw,3rem)]">
-          O sétimo corte é grátis
-        </h2>
-        <div className="mt-6 grid items-start gap-12 md:grid-cols-2">
+      {/* Title and text on the left, the card beside them, centred on each other */}
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.2fr] md:gap-14 md:py-24">
           <div>
-            <p className="max-w-md text-lg leading-relaxed text-ink/80">
+            {/* Phones: one line, scaled with the screen; from md up it wraps in its column */}
+            <h2 className="whitespace-nowrap text-[clamp(1.25rem,7.2vw,3rem)] md:whitespace-normal md:text-5xl md:text-balance">
+              O sétimo corte é grátis
+            </h2>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-ink/80">
               Recebes o cartão de cliente na primeira visita e cada corte vale
               um carimbo. Junta seis e o sétimo fica de oferta.
             </p>
@@ -318,10 +317,9 @@ function LoyaltyCard() {
           </div>
 
           {/* Drifts a little as the section scrolls by */}
-          <div className="depth [--depth-rot-from:3deg] [--depth-rot-to:-1deg]">
+          <div className="depth [--depth-from:14px] [--depth-to:-14px] [--depth-rot-from:3deg] [--depth-rot-to:-1deg]">
             <StampCard />
           </div>
-        </div>
       </div>
     </section>
   )
