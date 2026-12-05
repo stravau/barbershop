@@ -3,6 +3,7 @@ import { BackLink } from "@/components/BackLink"
 import { formatLisbon } from "@/lib/tz"
 import { currentAdminSession, requireAdmin } from "@/lib/admin-auth"
 import { cn } from "@/lib/utils"
+import { SubmitButton } from "@/components/SubmitButton"
 import { FlashBanner } from "../_components/FlashBanner"
 import { Empty, SectionTitle } from "../_components/ui"
 import { endAllSessions, endOtherSessions, forgetDevices } from "./actions"
@@ -89,14 +90,14 @@ export default async function SegurancaPage({ searchParams }: PageProps) {
           </ul>
           <div className="mt-4 flex flex-wrap gap-3">
             <form action={endOtherSessions}>
-              <button type="submit" className="btn btn-sm" disabled={sessions.length <= 1}>
+              <SubmitButton className="btn btn-sm" disabled={sessions.length <= 1}>
                 Terminar as outras sessões
-              </button>
+              </SubmitButton>
             </form>
             <form action={endAllSessions}>
-              <button type="submit" className="btn-ghost border-danger px-3 py-1.5 text-sm text-danger hover:bg-danger/5">
+              <SubmitButton className="btn-ghost border-danger px-3 py-1.5 text-sm text-danger hover:bg-danger/5">
                 Terminar todas (incluindo esta)
-              </button>
+              </SubmitButton>
             </form>
           </div>
         </section>
@@ -118,9 +119,9 @@ export default async function SegurancaPage({ searchParams }: PageProps) {
                 ))}
               </ul>
               <form action={forgetDevices} className="mt-4">
-                <button type="submit" className="btn-ghost px-3 py-1.5 text-sm">
+                <SubmitButton className="btn-ghost px-3 py-1.5 text-sm">
                   Esquecer todos os dispositivos
-                </button>
+                </SubmitButton>
               </form>
             </>
           )}

@@ -4,6 +4,7 @@ import { startTransition, useActionState } from "react"
 import { SERVICES } from "@/lib/services"
 import { LOCATIONS } from "@/lib/schedule"
 import { rescheduleBooking, type RescheduleState } from "./actions"
+import { Spinner } from "@/components/Spinner"
 
 /**
  * "Mudar dia, hora ou serviço" on the booking page. Starts closed; on an
@@ -125,7 +126,8 @@ export function RescheduleForm({
           </div>
         )}
 
-        <button type="submit" disabled={pending} className="btn btn-sm">
+        <button type="submit" disabled={pending} aria-busy={pending} className="btn btn-sm">
+          {pending && <Spinner />}
           {pending ? "A guardar…" : "Guardar mudança"}
         </button>
       </form>

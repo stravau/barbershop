@@ -3,6 +3,7 @@
 import { useRef } from "react"
 import { Trash2 } from "lucide-react"
 import { deleteClient } from "./actions"
+import { FormPending } from "@/components/Spinner"
 
 /**
  * Trash button for a client row; asks first, since bookings go too. It's a
@@ -36,7 +37,9 @@ export function DeleteClientButton({
         aria-label={`Apagar ${name}`}
         className="grid h-8 w-8 place-items-center rounded-md text-muted transition hover:bg-danger/10 hover:text-danger"
       >
-        <Trash2 className="h-4 w-4" />
+        <FormPending>
+          <Trash2 className="h-4 w-4" />
+        </FormPending>
       </button>
     </form>
   )

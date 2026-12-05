@@ -466,6 +466,58 @@ html[data-hero-seen] .sticker-anim {
   }
 }
 
+/* ---- Waiting on a click ----
+   .spinner (components/Spinner.tsx): a ring in the text's colour, turning.
+   A button that's working (aria-busy="true") stays solid, and light
+   barber-pole stripes run across it until the answer comes. */
+@keyframes spinner-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+/* In the components layer, so utilities (h-5 w-5…) can size it */
+@layer components {
+  .spinner {
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    border: 0.15em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 9999px;
+    vertical-align: -0.125em;
+    animation: spinner-turn 0.7s linear infinite;
+  }
+}
+@keyframes pole-run {
+  to {
+    background-position: 28.28px 0;
+  }
+}
+:is(.btn, .btn-ghost, .btn-whatsapp, .sheen)[aria-busy="true"] {
+  /* Stripes 20px apart at 45°: the tile repeats every 28.28px both ways */
+  background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.4) 0 10px, transparent 10px 20px);
+  background-size: 28.28px 28.28px;
+  background-repeat: repeat;
+  background-position: 0 0;
+  opacity: 1;
+  cursor: wait;
+  animation: pole-run 0.6s linear infinite;
+}
+.btn[aria-busy="true"] {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Still shows it's working, just slower */
+  .spinner {
+    animation-duration: 1.6s;
+  }
+  :is(.btn, .btn-ghost, .btn-whatsapp, .sheen)[aria-busy="true"] {
+    animation: none;
+  }
+}
+
 /* ---- Scroll-driven effects, no fading (CSS only; browsers without scroll timelines,
    and anyone who asked for less motion, just see everything in place) ---- */
 /* The home hero leaving: its rays zoom in */

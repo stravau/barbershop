@@ -30,6 +30,7 @@ import { gcalAddUrl } from "@/lib/booking-links"
 import { BACK_PILL, BackLink, isSignInPath } from "@/components/BackLink"
 import { hasNavigatedInApp, previousInAppPath } from "@/components/TopLoader"
 import { cn } from "@/lib/utils"
+import { Spinner } from "@/components/Spinner"
 
 // The flow lives in the URL (?services=…&cidade=…&dia=…&hora=…&passo=…):
 // the phone's back button goes back a step, and signing in on the last step
@@ -143,8 +144,8 @@ export default function MarcarPage() {
 
 function MarcarFallback() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-20 text-muted sm:px-6">
-      A carregar…
+    <main role="status" className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-20 text-muted sm:px-6">
+      <Spinner /> A carregar…
     </main>
   )
 }
@@ -742,7 +743,21 @@ function DaySlots({
     )
   }
 
-  if (slots === null) return <div className="text-muted" role="status">A ver a agenda…</div>
+  // While the day's times come in: their buttons' shapes, shimmering
+  if (slots === null) {
+    return (
+      <div role="status">
+        <p className="flex items-center gap-2 text-sm text-muted">
+          <Spinner /> A ver a agenda…
+        </p>
+        <div aria-hidden="true" className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5">
+          {Array.from({ length: 10 }, (_, i) => (
+            <span key={i} className="bone block h-[50px] rounded-md" />
+          ))}
+        </div>
+      </div>
+    )
+  }
 
   if (slots.length === 0) {
     return (
@@ -933,15 +948,17 @@ function ConfirmStep({
       {/* A taken time can only be changed, not sent again */}
       <div className={cn("mt-7 flex justify-end", error?.taken && "hidden")}>
         {account === null ? (
-          <button disabled className="btn cursor-wait">
-            A carregar…
+          <button disabled aria-busy="true" className="btn">
+            <Spinner /> A carregar…
           </button>
         ) : account.signedIn ? (
           <button
             disabled={submitting}
+            aria-busy={submitting}
             onClick={send}
-            className={cn("btn", submitting && "cursor-wait")}
+            className="btn"
           >
+            {submitting && <Spinner />}
             {submitting ? "A enviar…" : "Enviar pedido"}
           </button>
         ) : (

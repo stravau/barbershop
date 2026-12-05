@@ -3,6 +3,7 @@ import { redirect } from "next/navigation"
 import { currentClientSession } from "@/lib/client-auth"
 import { safeNext } from "@/lib/safe-next"
 import { SubmitButton } from "@/components/SubmitButton"
+import { PendingLink } from "@/components/PendingLink"
 import { PasskeySignInButton } from "@/components/PasskeyButtons"
 import { googleEnabled } from "@/lib/google-auth"
 import { AuthCard, FormError } from "../_components/AuthCard"
@@ -46,12 +47,13 @@ export default async function EntrarPage({ searchParams }: PageProps) {
       <div className="space-y-3">
         <PasskeySignInButton next={next} />
         {googleEnabled() && (
-          <a
+          <PendingLink
             href={`/api/conta/google?next=${encodeURIComponent(next)}`}
+            icon={<GoogleLogo />}
             className="btn-ghost w-full bg-paper"
           >
-            <GoogleLogo /> Continuar com Google
-          </a>
+            Continuar com Google
+          </PendingLink>
         )}
       </div>
       <p className="caps my-5 flex items-center gap-3 text-xs text-muted before:h-px before:flex-1 before:bg-ink/20 after:h-px after:flex-1 after:bg-ink/20">

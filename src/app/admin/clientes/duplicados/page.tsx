@@ -1,4 +1,5 @@
 import { BackLink } from "@/components/BackLink"
+import { SubmitButton } from "@/components/SubmitButton"
 import {
   findDuplicates,
   loadClientSummaries,
@@ -53,10 +54,10 @@ export default async function DuplicadosPage({ searchParams }: PageProps) {
 
         {(sure.length > 0 || bareNumbers > 0) && (
           <form action={mergeAllSure} className="mb-8">
-            <button type="submit" className="btn">
+            <SubmitButton className="btn">
               Juntar os seguros ({sure.length})
               {bareNumbers > 0 && <> e corrigir {bareNumbers} números</>}
-            </button>
+            </SubmitButton>
           </form>
         )}
 
@@ -121,9 +122,9 @@ function GroupCard({ group }: { group: DuplicateGroup }) {
         </p>
         <form action={mergeGroup}>
           <input type="hidden" name="ids" value={group.clients.map((c) => c.id).join(",")} />
-          <button type="submit" className="btn btn-sm">
+          <SubmitButton className="btn btn-sm">
             Juntar
-          </button>
+          </SubmitButton>
         </form>
       </div>
     </li>

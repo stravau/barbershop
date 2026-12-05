@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { useFormStatus } from "react-dom"
+import { Spinner } from "./Spinner"
 
 /**
  * A form's button, disabled (showing `pendingText`) from the moment the form
@@ -9,12 +10,15 @@ import { useFormStatus } from "react-dom"
  * an enabled button — can't send it again. Server-action forms: useFormStatus.
  * Plain POST forms (`native`): from the form's submit event until the next
  * page loads (or this one comes back from the back/forward cache).
+ * While busy it shows a turning ring before the label (and a .btn gets the
+ * running stripes, see globals.css).
  */
 export function SubmitButton({
   type = "submit",
   onClick,
   pendingText,
   native,
+  disabled = false,
   className,
   children,
 }: {
@@ -23,6 +27,8 @@ export function SubmitButton({
   /** Shown instead of the label while sending, e.g. "A entrar…" */
   pendingText?: string
   native?: boolean
+  /** Off for a reason of its own (not while sending) */
+  disabled?: boolean
   className?: string
   children: React.ReactNode
 }) {
@@ -53,10 +59,12 @@ export function SubmitButton({
       ref={ref}
       type={type}
       onClick={onClick}
-      disabled={busy}
+      disabled={busy || disabled}
       aria-busy={busy}
-      className={`${className ?? ""} ${busy ? "cursor-wait opacity-70" : ""}`}
+      className={`${className ?? ""} ${busy ? "cursor-wait" : ""}`}
     >
+      {/* The space keeps it off the text where the button isn't a flex row */}
+      {busy && <><Spinner />{" "}</>}
       {busy && pendingText ? pendingText : children}
     </button>
   )

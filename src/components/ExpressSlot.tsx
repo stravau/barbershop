@@ -5,6 +5,7 @@ import { useFormStatus } from "react-dom"
 import { expressBook } from "@/app/conta/actions"
 import { ConfirmDialog } from "@/components/ConfirmDialog"
 import { formatPriceShort } from "@/lib/services"
+import { Spinner } from "@/components/Spinner"
 
 /**
  * One "Marcação express" time. Tapping it asks first ("Corte para Segunda,
@@ -79,7 +80,7 @@ export function ExpressSlot({
   )
 }
 
-/** The button itself; shows "…" while its request is being sent. */
+/** The button itself; a turning ring takes the time's place while its request is being sent. */
 function SlotFace({
   variant,
   day,
@@ -106,12 +107,13 @@ function SlotFace({
         type="button"
         onClick={onClick}
         disabled={pending}
+        aria-busy={pending}
         aria-label={label}
         className="w-full rounded-md border-2 border-ink bg-paper px-0.5 py-1 text-center transition hover:bg-yellow disabled:opacity-60 sm:px-1.5"
       >
         <span className="block text-xs whitespace-nowrap text-ink/80">{short ?? day}</span>
         <span className="font-display block text-[clamp(0.9rem,4.6vw,1.125rem)] leading-tight tabular-nums">
-          {pending ? "…" : time}
+          {pending ? <Spinner className="h-[1em] w-[1em]" /> : time}
         </span>
       </button>
     )
@@ -121,6 +123,7 @@ function SlotFace({
       type="button"
       onClick={onClick}
       disabled={pending}
+      aria-busy={pending}
       aria-label={label}
       className="group relative flex w-full items-stretch rounded-md border-2 border-ink bg-paper text-left shadow-[3px_3px_0_var(--ink)] transition hover:-translate-x-px hover:-translate-y-px hover:bg-yellow hover:shadow-[4px_4px_0_var(--ink)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_var(--ink)] disabled:opacity-60"
     >
@@ -134,7 +137,7 @@ function SlotFace({
         <span className="absolute -top-[9px] -left-[8px] h-3.5 w-3.5 rounded-full border-2 border-ink bg-card [clip-path:inset(50%_0_0_0)]" />
         <span className="absolute -bottom-[9px] -left-[8px] h-3.5 w-3.5 rounded-full border-2 border-ink bg-card [clip-path:inset(0_0_50%_0)]" />
       </span>
-      <span className="font-display flex items-center px-4 text-3xl tabular-nums">{pending ? "…" : time}</span>
+      <span className="font-display flex items-center px-4 text-3xl tabular-nums">{pending ? <Spinner className="h-7 w-7" /> : time}</span>
     </button>
   )
 }

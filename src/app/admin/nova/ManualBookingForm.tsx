@@ -8,6 +8,7 @@ import { formatLisbon } from "@/lib/tz"
 import type { ClientHint } from "@/lib/client-directory"
 import { matchClients } from "@/lib/client-match"
 import { createManualBooking, type ManualBookingState } from "./actions"
+import { Spinner } from "@/components/Spinner"
 
 /** "351912345678" -> "912345678" (how it's typed here) */
 const localPhone = (phone: string) => (phone.startsWith("351") ? phone.slice(3) : phone)
@@ -304,7 +305,8 @@ export function ManualBookingForm({ today, clients }: { today: string; clients: 
         </div>
       )}
 
-      <button type="submit" disabled={pending} className="btn">
+      <button type="submit" disabled={pending} aria-busy={pending} className="btn">
+        {pending && <Spinner />}
         {pending ? "A guardar…" : "Guardar marcação"}
       </button>
     </form>

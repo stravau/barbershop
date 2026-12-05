@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef } from "react"
+import { FormPending } from "@/components/Spinner"
 
 /**
  * A form whose button asks first. The button is type=button and submits only
@@ -27,6 +28,7 @@ export function ConfirmForm({
         }}
         className={className}
       >
+        <FormPending />{" "}
         {children}
       </button>
     </form>

@@ -3,6 +3,7 @@
 import { useRef } from "react"
 import { Trash2 } from "lucide-react"
 import { deleteBooking } from "./actions"
+import { FormPending } from "@/components/Spinner"
 
 /**
  * Deletes the booking after a confirmation — the client is not notified.
@@ -24,7 +25,10 @@ export function DeleteBookingButton({ id, token }: { id: string; token: string }
         }}
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-danger hover:underline"
       >
-        <Trash2 className="h-4 w-4" /> Apagar marcação
+        <FormPending>
+          <Trash2 className="h-4 w-4" />
+        </FormPending>{" "}
+        Apagar marcação
       </button>
       <span className="ml-2 text-xs text-muted">sem avisar o cliente</span>
     </form>

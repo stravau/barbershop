@@ -6,6 +6,7 @@ import { Fingerprint, ScanFace, X } from "lucide-react"
 import { browserSupportsWebAuthn, startAuthentication, startRegistration } from "@simplewebauthn/browser"
 import { passkeySetupFinish, passkeySetupOptions, passkeySignIn, passkeySignInOptions } from "@/app/conta/passkey-actions"
 import { cn } from "@/lib/utils"
+import { Spinner } from "./Spinner"
 
 /** Long sides (CSS px) of the iPad Pro screens, the only iPads with Face ID. */
 const FACE_ID_IPADS = [1194, 1210, 1366, 1376]
@@ -61,6 +62,7 @@ export function PasskeySignInButton({ next, className }: { next: string; classNa
       <button
         type="button"
         disabled={busy}
+        aria-busy={busy}
         onClick={async () => {
           setBusy(true)
           setError(null)
@@ -85,7 +87,7 @@ export function PasskeySignInButton({ next, className }: { next: string; classNa
         }}
         className="btn w-full bg-ink text-yellow"
       >
-        <Icon className="h-5 w-5" aria-hidden="true" />
+        {busy ? <Spinner className="h-5 w-5" /> : <Icon className="h-5 w-5" aria-hidden="true" />}
         {busy ? "A verificar…" : `Entrar com ${kind.label}`}
       </button>
       {error && <p className="mt-2 text-sm font-semibold text-danger">{error}</p>}
@@ -168,6 +170,7 @@ export function PasskeySetupCard({
             <button
               type="button"
               disabled={state === "busy"}
+              aria-busy={state === "busy"}
               onClick={async () => {
                 setState("busy")
                 try {
@@ -189,6 +192,7 @@ export function PasskeySetupCard({
               }}
               className="btn btn-sm mt-3"
             >
+              {state === "busy" && <Spinner />}
               {state === "busy" ? "A ativar…" : `Ativar ${kind.label}`}
             </button>
           </>
