@@ -2,9 +2,9 @@
 //
 //   node design/cartao-de-visita/render.mjs
 //
-// cartao-de-visita.pdf   2 pages (frente, verso), 91 × 61 mm: 85 × 55 mm + 3 mm bleed
+// cartao-de-visita.pdf   2 pages (frente, verso), 96 × 60 mm: 90 × 54 mm + 3 mm bleed
 // frente.png / verso.png 600 dpi, with the bleed (for print shops that want images)
-// frente.jpg / verso.jpg 600 dpi, trimmed to the card (85 × 55 mm): to show or share
+// frente.jpg / verso.jpg 600 dpi, trimmed to the card (90 × 54 mm): to show or share
 // preview.png            both sides trimmed, side by side
 
 import path from "node:path"
@@ -34,7 +34,7 @@ try {
     const clip = { x: Math.ceil(box.x), y: Math.ceil(box.y), width: Math.floor(box.width) - 1, height: Math.floor(box.height) - 1 }
     await hi.screenshot({ path: path.join(dir, file), clip })
     // The card as it will look once cut: the trim box, 3 mm in from the sheet's edge
-    const trim = { x: box.x + 3 * MM, y: box.y + 3 * MM, width: 85 * MM, height: 55 * MM }
+    const trim = { x: box.x + 3 * MM, y: box.y + 3 * MM, width: 90 * MM, height: 54 * MM }
     await hi.screenshot({ path: path.join(dir, file.replace(".png", ".jpg")), clip: trim, type: "jpeg", quality: 95 })
   }
 

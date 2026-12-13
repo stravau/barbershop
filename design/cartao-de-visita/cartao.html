@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Cartão de visita · Tarzan's Barbershop</title>
 <!--
-  Cartão de visita (85 × 55 mm) com 3 mm de sangria: cada página tem 91 × 61 mm.
+  Cartão de visita (90 × 54 mm) com 3 mm de sangria: cada página tem 96 × 60 mm.
   Frente: o logo em faixa (o do site) sobre creme com raios (sem a classe "cream": sobre preto), moldura com estrelas e riscas de poste de barbeiro. Verso: o cartão de cliente do site
   (6 carimbos, o 7.º corte é grátis — ver src/lib/loyalty.ts).
   Cores, fontes e detalhes vêm de src/app/globals.css.
@@ -28,7 +28,7 @@
     --bleed: 3mm;
   }
 
-  @page { size: 91mm 61mm; margin: 0; }
+  @page { size: 96mm 60mm; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { font-family: "Archivo", system-ui, sans-serif; color: var(--ink); }
@@ -38,11 +38,11 @@
   .caps { font-stretch: 75%; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
   .print-shadow { text-shadow: 0.06em 0.06em 0 var(--yellow); }
 
-  /* One printed side: trim 85 × 55 mm plus the bleed all round */
+  /* One printed side: trim 90 × 54 mm plus the bleed all round */
   .sheet {
     position: relative;
-    width: 91mm;
-    height: 61mm;
+    width: 96mm;
+    height: 60mm;
     overflow: hidden;
     break-after: page;
   }
@@ -128,7 +128,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: 6.4mm;
+    top: 6mm;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -138,7 +138,7 @@
     letter-spacing: 0.16em;
   }
   .front .emblem { width: 8.2mm; color: var(--yellow); flex: none; }
-  .front .comb { position: absolute; left: 50%; top: 50.4mm; width: 12.4mm; translate: -50% -50%; color: var(--yellow); }
+  .front .comb { position: absolute; left: 50%; top: calc(100% - 4.6mm); width: 12.4mm; translate: -50% -50%; color: var(--yellow); }
   .front .stache { width: 5.6mm; color: var(--paper); flex: none; }
   .front .fl.v { top: 7mm; bottom: 7mm; width: 0.3mm; }
   .front .corner {
@@ -152,7 +152,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: 16.4mm;
+    top: 15.9mm;
     text-align: center;
     font-size: 8.2mm;
   }
@@ -161,7 +161,7 @@
     position: absolute;
     left: 14mm;
     right: 14mm;
-    top: 39.4mm;
+    top: 38.8mm;
     display: flex;
     align-items: center;
     gap: 2.2mm;
@@ -248,7 +248,7 @@
     position: absolute;
     left: 4.4mm;
     right: 4.4mm;
-    top: 21.2mm;
+    top: 20.6mm;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1.7fr);
     gap: 1.6mm;
@@ -282,7 +282,7 @@
   .back .rule-text {
     position: absolute;
     left: 4.4mm;
-    top: 32.5mm;
+    top: 32.2mm;
     font-size: 2.65mm;
     line-height: 1.35;
     color: rgb(26 23 18 / 0.82);
@@ -345,8 +345,8 @@
     background: var(--paper);
   }
   .preview .frame {
-    width: 85mm;
-    height: 55mm;
+    width: 90mm;
+    height: 54mm;
     overflow: hidden;
     border-radius: 0.6mm;
     box-shadow: 1.6mm 1.6mm 0 var(--ink);
@@ -401,9 +401,9 @@
       <div class="fl v" style="left:4.05mm"></div>
       <div class="fl v" style="right:4.05mm"></div>
       <span class="corner" style="left:4.2mm;top:4.6mm">★</span>
-      <span class="corner" style="left:80.8mm;top:4.6mm">★</span>
-      <span class="corner" style="left:4.2mm;top:50.4mm">★</span>
-      <span class="corner" style="left:80.8mm;top:50.4mm">★</span>
+      <span class="corner" style="left:calc(100% - 4.2mm);top:4.6mm">★</span>
+      <span class="corner" style="left:4.2mm;top:calc(100% - 4.6mm)">★</span>
+      <span class="corner" style="left:calc(100% - 4.2mm);top:calc(100% - 4.6mm)">★</span>
       <div class="logo">
         <span class="ribbon">
           <span class="display name">TARZAN'S</span>
