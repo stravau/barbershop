@@ -14,13 +14,6 @@ let currentPath: string | null = null
 export const hasNavigatedInApp = () => navigatedInApp
 export const previousInAppPath = () => previousPath
 
-const pathListeners = new Set<() => void>()
-/** Calls back when previousInAppPath() changes (for useSyncExternalStore). */
-export function onPreviousPathChange(listener: () => void): () => void {
-  pathListeners.add(listener)
-  return () => pathListeners.delete(listener)
-}
-
 /** A request with no new page after this long just ends the bar. */
 const GIVE_UP_MS = 10_000
 
@@ -63,10 +56,7 @@ export function TopLoader() {
   const firstUrl = useRef(url)
   useEffect(() => {
     if (url !== firstUrl.current) navigatedInApp = true
-    if (currentPath !== null && pathname !== currentPath) {
-      previousPath = currentPath
-      pathListeners.forEach((listener) => listener())
-    }
+    if (currentPath !== null && pathname !== currentPath) previousPath = currentPath
     currentPath = pathname
   }, [url, pathname])
 

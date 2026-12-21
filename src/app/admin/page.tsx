@@ -158,7 +158,7 @@ export default async function AgendaPage({ searchParams }: PageProps) {
             { href: cityHref("lisboa"), label: "Lisboa", active: city === "lisboa" },
           ]}
         />
-        <Link href="/admin/nova" className="btn btn-sm">
+        <Link href="/admin/nova" scroll={false} className="btn btn-sm">
           <Plus className="h-4 w-4" /> Nova marcação
         </Link>
       </div>
@@ -341,7 +341,7 @@ function UpcomingItem({
         </span>
       </div>
       <div className="flex items-center justify-between gap-2">
-        <Link href={bookingHref(b)} className="min-w-0 truncate hover:underline">
+        <Link href={bookingHref(b)} scroll={false} className="min-w-0 truncate hover:underline">
           <span className="font-semibold">{b.client.name}</span>
           <span className="text-muted"> · {b.serviceName}</span>
         </Link>
@@ -411,7 +411,7 @@ function DayRow({
         </span>
       </div>
       <div className="flex items-center justify-between gap-2">
-        <Link href={bookingHref(b)} className={cn("min-w-0 hover:underline", noShow && "line-through")}>
+        <Link href={bookingHref(b)} scroll={false} className={cn("min-w-0 hover:underline", noShow && "line-through")}>
           <span className="font-semibold">{b.client.name}</span>
           <span className="text-muted"> · {b.serviceName}</span>
         </Link>

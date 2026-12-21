@@ -1,5 +1,6 @@
 "use server"
 
+import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { addMinutes } from "date-fns"
 import { prisma } from "@/lib/prisma"
@@ -129,5 +130,6 @@ export async function createManualBooking(
     }
   }
 
+  revalidatePath("/admin", "layout")
   redirect(`/admin?flash=added&mes=${date.slice(0, 7)}&dia=${date}`)
 }

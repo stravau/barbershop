@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { LogOut, ShieldCheck } from "lucide-react"
+import { isAdminPopup } from "@/lib/admin-popups"
 import { cn } from "@/lib/utils"
 
 const TABS = [
-  { href: "/admin", label: "Agenda", match: (p: string) => p === "/admin" || p.startsWith("/admin/booking") || p.startsWith("/admin/nova") },
+  { href: "/admin", label: "Agenda", match: (p: string) => p === "/admin" },
   { href: "/admin/historico", label: "Histórico", match: (p: string) => p.startsWith("/admin/historico") },
   { href: "/admin/clientes", label: "Clientes", match: (p: string) => p.startsWith("/admin/clientes") },
   { href: "/admin/dashboard", label: "Números", match: (p: string) => p.startsWith("/admin/dashboard") },
@@ -18,6 +19,11 @@ const TABS = [
  */
 export function AdminHeaderNav({ pathname }: { pathname: string }) {
   const [pending, setPending] = useState(0)
+  // With a pop-up open, the active tab is still the page behind it
+  // (the agenda, when the pop-up was opened straight from its address)
+  const popup = isAdminPopup(pathname)
+  const [tabPath, setTabPath] = useState(popup ? "/admin" : pathname)
+  if (!popup && tabPath !== pathname) setTabPath(pathname)
 
   // Badge with requests waiting for confirmation; refreshed on navigation
   useEffect(() => {
@@ -37,7 +43,7 @@ export function AdminHeaderNav({ pathname }: { pathname: string }) {
     <div className="-mb-3 flex min-w-0 flex-1 items-end justify-between gap-1 self-stretch sm:justify-end sm:gap-3">
       <nav className="flex min-w-0 items-end gap-0.5 overflow-x-auto sm:gap-1">
         {TABS.map((t) => {
-          const active = t.match(pathname)
+          const active = t.match(tabPath)
           return (
             <Link
               key={t.href}
@@ -60,6 +66,7 @@ export function AdminHeaderNav({ pathname }: { pathname: string }) {
       </nav>
       <Link
         href="/admin/seguranca"
+        scroll={false}
         title="Segurança"
         aria-current={pathname.startsWith("/admin/seguranca") ? "page" : undefined}
         className={cn(

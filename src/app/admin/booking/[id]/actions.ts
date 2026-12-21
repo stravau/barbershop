@@ -1,5 +1,6 @@
 "use server"
 
+import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { addMinutes } from "date-fns"
 import { prisma } from "@/lib/prisma"
@@ -50,6 +51,7 @@ async function changeStatus(
   await assertAllowed(booking, token)
 
   const result = await change(id)
+  revalidatePath("/admin", "layout")
   const page = `/admin/booking/${id}?token=${booking.adminToken}`
   if (result.ok) redirect(fromAgenda ? agenda(done) : `${page}&${done === "confirmed" ? "confirmed" : "rejected"}=1`)
   if (result.reason === "already-confirmed" || result.reason === "already-cancelled") {
@@ -74,6 +76,7 @@ export async function updateBooking(form: FormData): Promise<void> {
   if (tip === null || price === null) redirect(`/admin/booking/${id}?token=${booking.adminToken}&saved=invalid`)
 
   await prisma.booking.update({ where: { id }, data: { servicePrice: price, tipEur: tip, notes } })
+  revalidatePath("/admin", "layout")
   redirect(`/admin/booking/${id}?token=${booking.adminToken}&saved=1`)
 }
 
@@ -103,6 +106,7 @@ async function setNoShow(form: FormData, noShow: boolean): Promise<void> {
       : { id, status: NO_SHOW },
     data: { status: noShow ? NO_SHOW : "CONFIRMED" },
   })
+  revalidatePath("/admin", "layout")
   redirect(`/admin/booking/${id}?token=${booking.adminToken}&saved=${noShow ? "falta" : "veio"}`)
 }
 
@@ -200,6 +204,7 @@ export async function rescheduleBooking(_prev: RescheduleState, form: FormData):
     const sent = await sendEmail({ to: updated.email, ...tpl })
     saved = sent.ok ? "remarcada-email" : "remarcada-email-falhou"
   }
+  revalidatePath("/admin", "layout")
   redirect(`/admin/booking/${id}?token=${updated.adminToken}&saved=${saved}`)
 }
 
@@ -235,5 +240,6 @@ export async function deleteBooking(form: FormData): Promise<void> {
   await prisma.booking.delete({ where: { id } })
 
   const day = formatLisbon(booking.startUtc, "yyyy-MM-dd")
+  revalidatePath("/admin", "layout")
   redirect(`/admin?flash=deleted&mes=${day.slice(0, 7)}&dia=${day}`)
 }

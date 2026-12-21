@@ -1,5 +1,6 @@
 "use server"
 
+import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import { requireAdmin } from "@/lib/admin-auth"
@@ -35,5 +36,6 @@ export async function deleteClient(form: FormData): Promise<void> {
     prisma.client.delete({ where: { id } }),
   ])
 
+  revalidatePath("/admin", "layout")
   redirect(`/admin/clientes?apagado=${encodeURIComponent(client.name)}`)
 }

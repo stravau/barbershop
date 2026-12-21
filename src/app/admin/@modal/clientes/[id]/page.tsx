@@ -6,11 +6,10 @@ import { formatLisbon } from "@/lib/tz"
 import { formatPrice } from "@/lib/services"
 import { stamps } from "@/lib/loyalty"
 import { cn } from "@/lib/utils"
-import { BackLink } from "@/components/BackLink"
-import { ContactLinks } from "../../_components/ContactLinks"
-import { CityTag, Empty, LoyaltyBadge, PriceWithTip, SectionTitle, Stat, StatusPill } from "../../_components/ui"
-import { NO_SHOW, bookingHref, cityName, isDone, received } from "../../_lib"
-import { DeleteClientButton } from "../DeleteClientButton"
+import { ContactLinks } from "@/app/admin/_components/ContactLinks"
+import { CityTag, Empty, LoyaltyBadge, PriceWithTip, SectionTitle, Stat, StatusPill } from "@/app/admin/_components/ui"
+import { NO_SHOW, bookingHref, cityName, isDone, received } from "@/app/admin/_lib"
+import { DeleteClientButton } from "@/app/admin/clientes/DeleteClientButton"
 
 export const dynamic = "force-dynamic"
 
@@ -41,12 +40,10 @@ export default async function ClientePage({ params }: PageProps) {
   const stamped = stamps(client.bookings, now)
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      <BackLink href="/admin/clientes" />
-
+    <>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-4xl break-words sm:text-5xl">{client.name}</h1>
+          <h1 className="text-3xl break-words sm:text-4xl">{client.name}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
             <ContactLinks phone={client.phone} showNumber />
             {client.email && (
@@ -102,7 +99,7 @@ export default async function ClientePage({ params }: PageProps) {
           </ul>
         )}
       </section>
-    </main>
+    </>
   )
 }
 
@@ -130,7 +127,7 @@ function BookingRow({
         <span className="block font-semibold">{formatLisbon(b.startUtc, "dd/MM/yyyy")}</span>
         <span className="text-muted">{formatLisbon(b.startUtc, "EEE, HH:mm")}</span>
       </span>
-      <Link href={bookingHref(b)} className="min-w-0 flex-1 hover:underline">
+      <Link href={bookingHref(b)} scroll={false} className="min-w-0 flex-1 hover:underline">
         <span className={cn("font-semibold", struck && "text-muted line-through")}>{b.serviceName}</span>
         {b.notes && <span className="block truncate text-sm italic text-muted">“{b.notes}”</span>}
       </Link>

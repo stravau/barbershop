@@ -122,6 +122,7 @@ export default async function ClientesPage({ searchParams }: PageProps) {
       {duplicateCount > 0 && (
         <Link
           href="/admin/clientes/duplicados"
+          scroll={false}
           className="mb-6 flex items-center justify-between gap-3 rounded-lg border-2 border-ink bg-yellow/30 px-4 py-3 font-semibold shadow-[3px_3px_0_var(--ink)] hover:bg-yellow/50"
         >
           <span>
@@ -177,7 +178,7 @@ export default async function ClientesPage({ searchParams }: PageProps) {
               className="grid grid-cols-2 items-center gap-x-4 gap-y-1 py-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_16.5rem]"
             >
               <div className="col-span-2 min-w-0 sm:col-span-1">
-                <Link href={`/admin/clientes/${c.id}`} className="font-semibold hover:underline">
+                <Link href={`/admin/clientes/${c.id}`} scroll={false} className="font-semibold hover:underline">
                   {c.name}
                 </Link>
                 <div className="text-sm break-words text-muted">

@@ -1,5 +1,6 @@
 "use server"
 
+import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import { currentAdminSession, requireAdmin } from "@/lib/admin-auth"
@@ -14,6 +15,7 @@ export async function endOtherSessions(): Promise<void> {
     where: { revokedAt: null, id: { not: me?.id } },
     data: { revokedAt: new Date() },
   })
+  revalidatePath("/admin", "layout")
   redirect(`${PAGE}?terminadas=${count}`)
 }
 
@@ -32,5 +34,6 @@ export async function forgetDevices(): Promise<void> {
     where: { revokedAt: null },
     data: { revokedAt: new Date() },
   })
+  revalidatePath("/admin", "layout")
   redirect(`${PAGE}?esquecidos=${count}`)
 }

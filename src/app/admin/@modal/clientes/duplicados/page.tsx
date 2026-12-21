@@ -1,4 +1,3 @@
-import { BackLink } from "@/components/BackLink"
 import { SubmitButton } from "@/components/SubmitButton"
 import {
   findDuplicates,
@@ -8,11 +7,11 @@ import {
   normalizePhone,
   type DuplicateGroup,
 } from "@/lib/clients"
-import { formatPhone } from "../../_components/ContactLinks"
-import { FlashBanner } from "../../_components/FlashBanner"
-import { Empty, SectionTitle } from "../../_components/ui"
+import { formatPhone } from "@/app/admin/_components/ContactLinks"
+import { FlashBanner } from "@/app/admin/_components/FlashBanner"
+import { Empty, SectionTitle } from "@/app/admin/_components/ui"
 import { prisma } from "@/lib/prisma"
-import { mergeAllSure, mergeGroup } from "./actions"
+import { mergeAllSure, mergeGroup } from "@/app/admin/clientes/duplicados/actions"
 import { requireAdmin } from "@/lib/admin-auth"
 
 export const dynamic = "force-dynamic"
@@ -39,9 +38,7 @@ export default async function DuplicadosPage({ searchParams }: PageProps) {
       : null
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div className="mx-auto max-w-3xl">
-        <BackLink href="/admin/clientes" />
+    <>
         <h1 className="text-3xl">Clientes repetidos</h1>
         <p className="mt-2 mb-6 text-muted">
           Ao juntar, as marcações passam todas para um só cliente, que fica com
@@ -86,8 +83,7 @@ export default async function DuplicadosPage({ searchParams }: PageProps) {
             </ul>
           )}
         </section>
-      </div>
-    </main>
+    </>
   )
 }
 

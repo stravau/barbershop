@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { useFormStatus } from "react-dom"
+import { useKeepRendering } from "@/lib/use-keep-rendering"
 import { Spinner } from "./Spinner"
 
 /**
@@ -52,6 +53,8 @@ export function SubmitButton({
       window.removeEventListener("pageshow", onShow)
     }
   }, [native])
+
+  useKeepRendering(pending)
 
   const busy = pending || sent
   return (

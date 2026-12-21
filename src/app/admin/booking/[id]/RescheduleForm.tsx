@@ -5,6 +5,7 @@ import { SERVICES } from "@/lib/services"
 import { LOCATIONS } from "@/lib/schedule"
 import { rescheduleBooking, type RescheduleState } from "./actions"
 import { Spinner } from "@/components/Spinner"
+import { useKeepRendering } from "@/lib/use-keep-rendering"
 
 /**
  * "Mudar dia, hora ou serviço" on the booking page. Starts closed; on an
@@ -28,6 +29,7 @@ export function RescheduleForm({
   hasEmail: boolean
 }) {
   const [state, formAction, pending] = useActionState<RescheduleState, FormData>(rescheduleBooking, {})
+  useKeepRendering(pending)
 
   return (
     <details className="group mt-7 border-t-2 border-ink pt-5" open={!!(state.error || state.overlap)}>

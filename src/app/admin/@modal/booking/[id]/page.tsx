@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
-import { BackLink, CloseLink } from "@/components/BackLink"
 import { prisma } from "@/lib/prisma"
 import { formatLisbon } from "@/lib/tz"
 import { formatPrice } from "@/lib/services"
@@ -9,19 +8,20 @@ import { emailLinkStillValid, isAdmin } from "@/lib/admin-auth"
 import { LATE_CANCEL_HOURS, hoursUntil } from "@/lib/booking-status"
 import { cn } from "@/lib/utils"
 import { ActionForm } from "@/components/ActionForm"
-import { ContactLinks } from "../../_components/ContactLinks"
-import { FlashBanner } from "../../_components/FlashBanner"
-import { DeleteBookingButton } from "./DeleteBookingButton"
-import { RescheduleForm } from "./RescheduleForm"
+import { SubmitButton } from "@/components/SubmitButton"
+import { ContactLinks } from "@/app/admin/_components/ContactLinks"
+import { FlashBanner } from "@/app/admin/_components/FlashBanner"
+import { DeleteBookingButton } from "@/app/admin/booking/[id]/DeleteBookingButton"
+import { RescheduleForm } from "@/app/admin/booking/[id]/RescheduleForm"
 import {
   cancelBookingAction,
   confirmBookingAction,
   markNoShowAction,
   undoNoShowAction,
   updateBooking,
-} from "./actions"
-import { CityTag, StatusPill } from "../../_components/ui"
-import { NO_SHOW, isDone, received } from "../../_lib"
+} from "@/app/admin/booking/[id]/actions"
+import { CityTag, StatusPill } from "@/app/admin/_components/ui"
+import { NO_SHOW, isDone, received } from "@/app/admin/_lib"
 
 // Reachable with the email link's token: never indexed
 export const metadata: Metadata = { title: "Marcação", robots: "noindex" }
@@ -117,13 +117,7 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
           : null
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-
-      <div className="mx-auto max-w-2xl">
-        {hasSession && (
-          <BackLink href="/admin" onlyWithHistory />
-        )}
-
+    <>
         {notice && (
           <FlashBanner
             text={notice.text}
@@ -170,15 +164,11 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
           </div>
         )}
 
-        <div className="rounded-lg border-2 border-ink bg-card p-6 shadow-[6px_6px_0_var(--ink)] sm:p-8">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <StatusPill status={booking.status} done={isDone(booking, now)} />
-              {isNoShow && <span className="text-sm text-muted">não conta como visita</span>}
-              <CityTag location={booking.location} />
-            </div>
-            {/* Without a session (email link) there's no agenda to close to */}
-            {hasSession && <CloseLink href="/admin" className="-mt-2 -mr-2 sm:-mt-3 sm:-mr-3" />}
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusPill status={booking.status} done={isDone(booking, now)} />
+            {isNoShow && <span className="text-sm text-muted">não conta como visita</span>}
+            <CityTag location={booking.location} />
           </div>
           <h1 className="mt-3 text-3xl">{booking.serviceName}</h1>
           <p className="mt-1 text-lg font-semibold">
@@ -257,7 +247,7 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
             <div className="caps mb-2 text-xs text-muted">Cliente</div>
             <div className="text-xl font-semibold">
               {hasSession ? (
-                <Link href={`/admin/clientes/${booking.client.id}`} className="hover:underline">
+                <Link href={`/admin/clientes/${booking.client.id}`} scroll={false} className="hover:underline">
                   {booking.client.name}
                 </Link>
               ) : (
@@ -325,9 +315,9 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
               </label>
             </div>
             <p className="mt-1.5 text-xs text-muted">O corte grátis do cartão regista-se com preço 0.</p>
-            <button type="submit" className="btn btn-sm mt-3">
+            <SubmitButton className="btn btn-sm mt-3">
               Guardar
-            </button>
+            </SubmitButton>
           </form>
 
           {(isPending || isConfirmed) && (
@@ -348,8 +338,7 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
         </div>
 
         <p className="mt-6 text-center text-xs text-muted">Referência: {booking.id}</p>
-      </div>
-    </main>
+    </>
   )
 }
 
@@ -401,14 +390,12 @@ function Message({
   children: React.ReactNode
 }) {
   return (
-    <main className="mx-auto max-w-2xl px-4 py-20">
-      <div className="rounded-lg border-2 border-ink bg-card p-8 text-center shadow-[6px_6px_0_var(--ink)]">
+    <div className="py-6 text-center">
         <h1 className={cn("text-3xl", tone === "danger" && "text-danger")}>{title}</h1>
         <p className="mt-3 text-muted">{children}</p>
         <Link href={action.href} className="btn mt-6">
           {action.label}
         </Link>
-      </div>
-    </main>
+    </div>
   )
 }

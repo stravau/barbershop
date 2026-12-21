@@ -121,7 +121,7 @@ export default async function HistoricoPage({ searchParams }: PageProps) {
                         </span>
                         <span className="text-muted">{formatLisbon(b.startUtc, "HH:mm")}</span>
                       </span>
-                      <Link href={bookingHref(b)} className="min-w-0 flex-1 hover:underline">
+                      <Link href={bookingHref(b)} scroll={false} className="min-w-0 flex-1 hover:underline">
                         <span className={isCancelled ? "text-muted line-through" : "font-semibold"}>
                           {b.client.name}
                         </span>

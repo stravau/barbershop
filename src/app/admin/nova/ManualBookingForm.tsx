@@ -9,6 +9,7 @@ import type { ClientHint } from "@/lib/client-directory"
 import { matchClients } from "@/lib/client-match"
 import { createManualBooking, type ManualBookingState } from "./actions"
 import { Spinner } from "@/components/Spinner"
+import { useKeepRendering } from "@/lib/use-keep-rendering"
 
 /** "351912345678" -> "912345678" (how it's typed here) */
 const localPhone = (phone: string) => (phone.startsWith("351") ? phone.slice(3) : phone)
@@ -18,6 +19,7 @@ export function ManualBookingForm({ today, clients }: { today: string; clients: 
     createManualBooking,
     {},
   )
+  useKeepRendering(pending)
   // Checkboxes are uncontrolled and the selection is read back from the form,
   // so ticks made before hydration still count (the server validates anyway).
   const formRef = useRef<HTMLFormElement>(null)

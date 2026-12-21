@@ -1,6 +1,7 @@
 "use client"
 
 import { useFormStatus } from "react-dom"
+import { useKeepRendering } from "@/lib/use-keep-rendering"
 import { cn } from "@/lib/utils"
 
 /**
@@ -17,5 +18,6 @@ export function Spinner({ className }: { className?: string }) {
  */
 export function FormPending({ children = null }: { children?: React.ReactNode }) {
   const { pending } = useFormStatus()
+  useKeepRendering(pending)
   return pending ? <Spinner /> : children
 }
