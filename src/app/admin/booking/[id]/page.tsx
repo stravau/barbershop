@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
-import { BackLink } from "@/components/BackLink"
+import { BackLink, CloseLink } from "@/components/BackLink"
 import { prisma } from "@/lib/prisma"
 import { formatLisbon } from "@/lib/tz"
 import { formatPrice } from "@/lib/services"
@@ -121,7 +121,7 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
 
       <div className="mx-auto max-w-2xl">
         {hasSession && (
-          <BackLink href="/admin" />
+          <BackLink href="/admin" onlyWithHistory />
         )}
 
         {notice && (
@@ -171,10 +171,14 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
         )}
 
         <div className="rounded-lg border-2 border-ink bg-card p-6 shadow-[6px_6px_0_var(--ink)] sm:p-8">
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusPill status={booking.status} done={isDone(booking, now)} />
-            {isNoShow && <span className="text-sm text-muted">não conta como visita</span>}
-            <CityTag location={booking.location} />
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusPill status={booking.status} done={isDone(booking, now)} />
+              {isNoShow && <span className="text-sm text-muted">não conta como visita</span>}
+              <CityTag location={booking.location} />
+            </div>
+            {/* Without a session (email link) there's no agenda to close to */}
+            {hasSession && <CloseLink href="/admin" className="-mt-2 -mr-2 sm:-mt-3 sm:-mr-3" />}
           </div>
           <h1 className="mt-3 text-3xl">{booking.serviceName}</h1>
           <p className="mt-1 text-lg font-semibold">
