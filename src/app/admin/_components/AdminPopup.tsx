@@ -64,11 +64,11 @@ export function AdminPopup({ closeHref, children }: { closeHref: string; childre
       onClick={(e) => {
         if (e.target === ref.current && pressedOutside.current && !edited.current) ref.current?.close()
       }}
-      className="m-auto max-h-[calc(100dvh-1.5rem)] w-[min(48rem,calc(100vw-1.5rem))] max-w-none overflow-y-auto overscroll-contain rounded-lg border-2 border-ink bg-paper p-0 text-left text-ink shadow-[6px_6px_0_var(--ink)] backdrop:bg-ink/50 open:animate-[dialog-in_.2s_ease-out] motion-reduce:animate-none"
+      className="m-auto max-h-[min(85dvh,52rem)] w-[min(38rem,calc(100vw-1.5rem))] max-w-none overflow-y-auto overscroll-contain rounded-lg border-2 border-ink bg-paper p-0 text-left text-ink shadow-[6px_6px_0_var(--ink)] backdrop:bg-ink/50 open:animate-[dialog-in_.2s_ease-out] motion-reduce:animate-none"
     >
       {open && (
         <>
-          <div className="sticky top-0 z-20 flex items-center justify-between border-b-2 border-ink bg-paper px-4 py-2 sm:px-6">
+          <div className="sticky top-0 z-20 flex items-center justify-between bg-paper px-4 pt-2 sm:px-6">
             {previous ? (
               <button
                 type="button"
@@ -90,7 +90,7 @@ export function AdminPopup({ closeHref, children }: { closeHref: string; childre
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
-          <div className="px-4 py-6 sm:px-6">{children}</div>
+          <div className="px-4 pb-6 sm:px-6">{children}</div>
         </>
       )}
     </dialog>
