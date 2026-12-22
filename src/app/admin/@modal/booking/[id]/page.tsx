@@ -169,8 +169,8 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
       </div>
 
         {/* Laid out to fit the pop-up without scrolling on a laptop */}
-        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 pr-10">
-          <div className="min-w-0">
+        <div className="pr-10">
+          <div>
             <div className="flex flex-wrap items-center gap-2">
               <StatusPill status={booking.status} done={isDone(booking, now)} />
               {isNoShow && <span className="text-sm text-muted">não conta como visita</span>}
@@ -192,9 +192,9 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
           </div>
 
           {canCancel && !asked && (
-            <div className="flex flex-wrap gap-2 sm:mt-8 sm:w-40 sm:flex-col">
+            <div className="mt-4 flex flex-wrap items-center gap-2">
               {canConfirm && (
-                <ActionForm action={confirmBookingAction} fields={fields} className="btn btn-sm justify-center bg-success text-paper">
+                <ActionForm action={confirmBookingAction} fields={fields} className="btn btn-sm bg-success text-paper">
                   Confirmar
                 </ActionForm>
               )}
@@ -202,14 +202,14 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
                 action={cancelBookingAction}
                 fields={fields}
                 confirm={cancelConfirm}
-                className="btn-ghost justify-center border-danger px-3 py-1.5 text-sm text-danger hover:bg-danger/5"
+                className="btn-ghost border-danger px-3 py-1.5 text-sm text-danger hover:bg-danger/5"
               >
                 {isPending ? "Recusar" : "Cancelar marcação"}
               </ActionForm>
             </div>
           )}
           {isConfirmed && isPast && (
-            <div className="sm:mt-8">
+            <div className="mt-4">
               <ActionForm
                 action={markNoShowAction}
                 fields={fields}
@@ -225,7 +225,7 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
             </div>
           )}
           {isNoShow && (
-            <div className="sm:mt-8">
+            <div className="mt-4">
               <ActionForm action={undoNoShowAction} fields={fields} className="btn-ghost px-3 py-1.5 text-sm">
                 Afinal veio
               </ActionForm>
@@ -325,7 +325,7 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
           <p className="mt-1.5 text-xs text-muted">O corte grátis do cartão regista-se com preço 0.</p>
         </form>
 
-        <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-t-2 border-ink pt-4">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t-2 border-ink pt-4">
           {(isPending || isConfirmed) && (
             <RescheduleForm
               id={booking.id}
@@ -339,7 +339,6 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
           )}
           <DeleteBookingButton id={booking.id} token={booking.adminToken} />
         </div>
-        <p className="mt-3 text-[0.7rem] text-muted">Referência: {booking.id}</p>
     </>
   )
 }
