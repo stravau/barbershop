@@ -326,8 +326,9 @@ function UpcomingItem({
   return (
     <li
       className={cn(
-        "rounded-lg border-2 p-3",
-        pending ? "border-ink bg-yellow/25 shadow-[3px_3px_0_var(--ink)]" : "border-ink/15 bg-card",
+        // The whole card opens the booking (the link's ::after covers it)
+        "relative rounded-lg border-2 p-3 transition",
+        pending ? "border-ink bg-yellow/25 shadow-[3px_3px_0_var(--ink)] hover:bg-yellow/40" : "border-ink/15 bg-card hover:border-ink/50",
         className,
       )}
     >
@@ -341,11 +342,15 @@ function UpcomingItem({
         </span>
       </div>
       <div className="flex items-center justify-between gap-2">
-        <Link href={bookingHref(b)} scroll={false} className="min-w-0 truncate hover:underline">
+        <Link href={bookingHref(b)} scroll={false} className="min-w-0 truncate after:absolute after:inset-0 after:rounded-lg">
           <span className="font-semibold">{b.client.name}</span>
           <span className="text-muted"> · {b.serviceName}</span>
         </Link>
-        {!pending && <ContactLinks phone={b.client.phone} />}
+        {!pending && (
+          <span className="relative z-10">
+            <ContactLinks phone={b.client.phone} />
+          </span>
+        )}
       </div>
       {b.notes && <p className="truncate text-sm italic text-muted">“{b.notes}”</p>}
       {pending && (
@@ -355,7 +360,7 @@ function UpcomingItem({
               A hora já passou sem resposta.
             </p>
           )}
-          <div className="mt-2 flex items-center gap-2">
+          <div className="relative z-10 mt-2 flex items-center gap-2">
             {!past && (
               <ActionForm action={confirmBookingAction} fields={fields} className="btn btn-sm bg-success text-paper">
                 Confirmar
@@ -398,7 +403,7 @@ function DayRow({
   const done = b.startUtc < now && b.status !== "PENDING"
   const noShow = b.status === NO_SHOW
   return (
-    <li className={cn("py-2.5", done && "opacity-50")}>
+    <li className={cn("group relative py-2.5", done && "opacity-50")}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="font-semibold tabular-nums">
           {formatLisbon(b.startUtc, "HH:mm")}
@@ -411,11 +416,18 @@ function DayRow({
         </span>
       </div>
       <div className="flex items-center justify-between gap-2">
-        <Link href={bookingHref(b)} scroll={false} className={cn("min-w-0 hover:underline", noShow && "line-through")}>
+        <Link
+          href={bookingHref(b)}
+          scroll={false}
+          // The whole row opens the booking (the link's ::after covers it)
+          className={cn("min-w-0 group-hover:underline after:absolute after:inset-0", noShow && "line-through")}
+        >
           <span className="font-semibold">{b.client.name}</span>
           <span className="text-muted"> · {b.serviceName}</span>
         </Link>
-        <ContactLinks phone={b.client.phone} />
+        <span className="relative z-10">
+          <ContactLinks phone={b.client.phone} />
+        </span>
       </div>
       {b.notes && <p className="truncate text-sm italic text-muted">“{b.notes}”</p>}
     </li>
