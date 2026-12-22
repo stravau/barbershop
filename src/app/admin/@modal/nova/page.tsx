@@ -13,10 +13,9 @@ export default async function NovaMarcacaoPage() {
   const clients = await loadClientDirectory(prisma)
   return (
     <>
-        <h1 className="text-3xl">Nova marcação</h1>
-        <p className="mt-2 mb-8 text-muted">
-          Para marcações combinadas fora do site, por WhatsApp, telefone ou ao
-          balcão. Ficam logo confirmadas e o cliente não recebe email.
+        <h1 className="pr-10 text-2xl sm:text-3xl">Nova marcação</h1>
+        <p className="mt-1 mb-5 text-sm text-muted">
+          Combinada por WhatsApp, telefone ou ao balcão. Fica confirmada, sem email.
         </p>
         <ManualBookingForm today={lisbonPeriods().today} clients={clients} />
     </>

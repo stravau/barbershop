@@ -118,6 +118,8 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
 
   return (
     <>
+      {/* Messages at the top stay clear of the pop-up's ✕ */}
+      <div className="pr-10 empty:hidden">
         {notice && (
           <FlashBanner
             text={notice.text}
@@ -130,7 +132,7 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
         {asked && !notice && (
           <div
             className={cn(
-              "mb-6 rounded-lg border-2 border-ink p-5 shadow-[4px_4px_0_var(--ink)]",
+              "mb-5 rounded-lg border-2 border-ink p-4 shadow-[4px_4px_0_var(--ink)]",
               asked === "confirm" ? "bg-success/15" : "bg-danger/10",
             )}
           >
@@ -164,47 +166,35 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
           </div>
         )}
 
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusPill status={booking.status} done={isDone(booking, now)} />
-            {isNoShow && <span className="text-sm text-muted">não conta como visita</span>}
-            <CityTag location={booking.location} />
-          </div>
-          <h1 className="mt-3 text-3xl">{booking.serviceName}</h1>
-          <p className="mt-1 text-lg font-semibold">
-            {formatLisbon(booking.startUtc, "EEEE, d 'de' MMMM 'às' HH:mm")}
-          </p>
-          <p className="text-muted">
-            {booking.durationMin} min · {formatPrice(booking.servicePrice)}
-            {booking.tipEur > 0 && (
-              <>
-                {" "}+ {formatPrice(booking.tipEur)} gorjeta ={" "}
-                <strong className="text-ink">{formatPrice(received(booking))}</strong>
-              </>
-            )}
-          </p>
+      </div>
 
-          {cancelledHoursBefore !== null && booking.cancelledAt && (
-            <p className="mt-2 text-sm">
-              Cancelada a {formatLisbon(booking.cancelledAt, "dd/MM 'às' HH:mm")}
-              {cancelledHoursBefore > 0 && (
+        {/* Laid out to fit the pop-up without scrolling on a laptop */}
+        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 pr-10">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusPill status={booking.status} done={isDone(booking, now)} />
+              {isNoShow && <span className="text-sm text-muted">não conta como visita</span>}
+              <CityTag location={booking.location} />
+            </div>
+            <h1 className="mt-2 text-2xl sm:text-3xl">{booking.serviceName}</h1>
+            <p className="mt-1 font-semibold">
+              {formatLisbon(booking.startUtc, "EEEE, d 'de' MMMM 'às' HH:mm")}
+            </p>
+            <p className="text-sm text-muted">
+              {booking.durationMin} min · {formatPrice(booking.servicePrice)}
+              {booking.tipEur > 0 && (
                 <>
-                  {" · "}
-                  {cancelledHoursBefore < 1 ? "menos de 1 h" : `${Math.floor(cancelledHoursBefore)} h`} antes
-                  {cancelledHoursBefore < LATE_CANCEL_HOURS && booking.confirmedAt && (
-                    <span className="caps ml-2 rounded bg-yellow px-1.5 py-0.5 text-xs ring-1 ring-ink">
-                      Em cima da hora
-                    </span>
-                  )}
+                  {" "}+ {formatPrice(booking.tipEur)} gorjeta ={" "}
+                  <strong className="text-ink">{formatPrice(received(booking))}</strong>
                 </>
               )}
             </p>
-          )}
+          </div>
 
           {canCancel && !asked && (
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 sm:mt-8 sm:w-40 sm:flex-col">
               {canConfirm && (
-                <ActionForm action={confirmBookingAction} fields={fields} className="btn bg-success text-paper">
+                <ActionForm action={confirmBookingAction} fields={fields} className="btn btn-sm justify-center bg-success text-paper">
                   Confirmar
                 </ActionForm>
               )}
@@ -212,15 +202,14 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
                 action={cancelBookingAction}
                 fields={fields}
                 confirm={cancelConfirm}
-                className="btn-ghost border-danger text-danger hover:bg-danger/5"
+                className="btn-ghost justify-center border-danger px-3 py-1.5 text-sm text-danger hover:bg-danger/5"
               >
                 {isPending ? "Recusar" : "Cancelar marcação"}
               </ActionForm>
             </div>
           )}
-
           {isConfirmed && isPast && (
-            <div className="mt-5">
+            <div className="sm:mt-8">
               <ActionForm
                 action={markNoShowAction}
                 fields={fields}
@@ -236,16 +225,34 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
             </div>
           )}
           {isNoShow && (
-            <div className="mt-5">
+            <div className="sm:mt-8">
               <ActionForm action={undoNoShowAction} fields={fields} className="btn-ghost px-3 py-1.5 text-sm">
                 Afinal veio
               </ActionForm>
             </div>
           )}
+        </div>
 
-          <div className="mt-7 border-t-2 border-ink pt-5">
-            <div className="caps mb-2 text-xs text-muted">Cliente</div>
-            <div className="text-xl font-semibold">
+        {cancelledHoursBefore !== null && booking.cancelledAt && (
+          <p className="mt-2 text-sm">
+            Cancelada a {formatLisbon(booking.cancelledAt, "dd/MM 'às' HH:mm")}
+            {cancelledHoursBefore > 0 && (
+              <>
+                {" · "}
+                {cancelledHoursBefore < 1 ? "menos de 1 h" : `${Math.floor(cancelledHoursBefore)} h`} antes
+                {cancelledHoursBefore < LATE_CANCEL_HOURS && booking.confirmedAt && (
+                  <span className="caps ml-2 rounded bg-yellow px-1.5 py-0.5 text-xs ring-1 ring-ink">
+                    Em cima da hora
+                  </span>
+                )}
+              </>
+            )}
+          </p>
+        )}
+
+        <div className="mt-5 border-t-2 border-ink pt-4">
+          <div className="flex flex-wrap items-center gap-x-3">
+            <span className="text-lg font-semibold">
               {hasSession ? (
                 <Link href={`/admin/clientes/${booking.client.id}`} scroll={false} className="hover:underline">
                   {booking.client.name}
@@ -253,73 +260,72 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
               ) : (
                 booking.client.name
               )}
-            </div>
-            <div className="mt-1 flex flex-wrap items-center gap-x-4">
-              <ContactLinks phone={booking.client.phone} showNumber />
-              {booking.email && (
-                <a href={`mailto:${booking.email}`} className="text-sm text-muted hover:text-ink">
-                  {booking.email}
-                </a>
-              )}
-            </div>
-            <p className="mt-2 text-sm text-muted">
-              {visits.length} {visits.length === 1 ? "visita" : "visitas"}
-              {lastVisit && <> · última a {formatLisbon(lastVisit, "dd/MM/yyyy")}</>}
-              {cancellations > 0 && <> · {cancellations} cancelada{cancellations > 1 ? "s" : ""}</>}
-              {noShows > 0 && <> · {noShows} {noShows === 1 ? "falta" : "faltas"}</>}
-            </p>
-            {booking.notes && (
-              <p className="mt-4 rounded-md bg-yellow/25 px-3 py-2 italic">“{booking.notes}”</p>
-            )}
-            {booking.client.standingNote && (
-              <p className="mt-3 rounded-md border border-ink/15 px-3 py-2 text-sm">
-                <span className="caps mr-1.5 text-xs text-muted">Nota do cliente</span>
-                {booking.client.standingNote}
-              </p>
+            </span>
+            <ContactLinks phone={booking.client.phone} showNumber />
+            {booking.email && (
+              <a href={`mailto:${booking.email}`} className="text-sm text-muted hover:text-ink">
+                {booking.email}
+              </a>
             )}
           </div>
+          <p className="text-sm text-muted">
+            {visits.length} {visits.length === 1 ? "visita" : "visitas"}
+            {lastVisit && <> · última a {formatLisbon(lastVisit, "dd/MM/yyyy")}</>}
+            {cancellations > 0 && <> · {cancellations} cancelada{cancellations > 1 ? "s" : ""}</>}
+            {noShows > 0 && <> · {noShows} {noShows === 1 ? "falta" : "faltas"}</>}
+          </p>
+          {booking.notes && (
+            <p className="mt-3 rounded-md bg-yellow/25 px-3 py-2 italic">“{booking.notes}”</p>
+          )}
+          {booking.client.standingNote && (
+            <p className="mt-3 rounded-md border border-ink/15 px-3 py-2 text-sm">
+              <span className="caps mr-1.5 text-xs text-muted">Nota do cliente</span>
+              {booking.client.standingNote}
+            </p>
+          )}
+        </div>
 
-          <form action={updateBooking} className="mt-7 border-t-2 border-ink pt-5">
-            <div className="caps mb-2 text-xs text-muted">Editar</div>
-            <input type="hidden" name="id" value={booking.id} />
-            <input type="hidden" name="token" value={booking.adminToken} />
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-[8rem_8rem_1fr]">
-              <label className="block">
-                <span className="mb-1 block text-sm font-semibold">Preço</span>
-                <span className="relative block">
-                  <input
-                    name="price"
-                    inputMode="decimal"
-                    defaultValue={String(booking.servicePrice).replace(".", ",")}
-                    className="input pr-8"
-                  />
-                  <span className="absolute top-1/2 right-3 -translate-y-1/2 text-muted">€</span>
-                </span>
-              </label>
-              <label className="block">
-                <span className="mb-1 block text-sm font-semibold">Gorjeta</span>
-                <span className="relative block">
-                  <input
-                    name="tip"
-                    inputMode="decimal"
-                    defaultValue={booking.tipEur > 0 ? String(booking.tipEur).replace(".", ",") : ""}
-                    placeholder="0"
-                    className="input pr-8"
-                  />
-                  <span className="absolute top-1/2 right-3 -translate-y-1/2 text-muted">€</span>
-                </span>
-              </label>
-              <label className="col-span-2 block sm:col-span-1">
-                <span className="mb-1 block text-sm font-semibold">Notas</span>
-                <input name="notes" defaultValue={booking.notes ?? ""} className="input" />
-              </label>
-            </div>
-            <p className="mt-1.5 text-xs text-muted">O corte grátis do cartão regista-se com preço 0.</p>
-            <SubmitButton className="btn btn-sm mt-3">
+        <form action={updateBooking} className="mt-5 border-t-2 border-ink pt-4">
+          <input type="hidden" name="id" value={booking.id} />
+          <input type="hidden" name="token" value={booking.adminToken} />
+          <div className="grid grid-cols-2 items-end gap-3 sm:grid-cols-[6.5rem_6.5rem_1fr_auto]">
+            <label className="block">
+              <span className="mb-1 block text-sm font-semibold">Preço</span>
+              <span className="relative block">
+                <input
+                  name="price"
+                  inputMode="decimal"
+                  defaultValue={String(booking.servicePrice).replace(".", ",")}
+                  className="input pr-8"
+                />
+                <span className="absolute top-1/2 right-3 -translate-y-1/2 text-muted">€</span>
+              </span>
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-sm font-semibold">Gorjeta</span>
+              <span className="relative block">
+                <input
+                  name="tip"
+                  inputMode="decimal"
+                  defaultValue={booking.tipEur > 0 ? String(booking.tipEur).replace(".", ",") : ""}
+                  placeholder="0"
+                  className="input pr-8"
+                />
+                <span className="absolute top-1/2 right-3 -translate-y-1/2 text-muted">€</span>
+              </span>
+            </label>
+            <label className="col-span-2 block sm:col-span-1">
+              <span className="mb-1 block text-sm font-semibold">Notas</span>
+              <input name="notes" defaultValue={booking.notes ?? ""} className="input" />
+            </label>
+            <SubmitButton className="btn btn-sm col-span-2 mb-0.5 justify-self-start sm:col-span-1">
               Guardar
             </SubmitButton>
-          </form>
+          </div>
+          <p className="mt-1.5 text-xs text-muted">O corte grátis do cartão regista-se com preço 0.</p>
+        </form>
 
+        <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-t-2 border-ink pt-4">
           {(isPending || isConfirmed) && (
             <RescheduleForm
               id={booking.id}
@@ -331,13 +337,9 @@ export default async function AdminBookingPage({ params, searchParams }: PagePro
               hasEmail={!!booking.email}
             />
           )}
-
-          <div className="mt-7 border-t border-ink/15 pt-4">
-            <DeleteBookingButton id={booking.id} token={booking.adminToken} />
-          </div>
+          <DeleteBookingButton id={booking.id} token={booking.adminToken} />
         </div>
-
-        <p className="mt-6 text-center text-xs text-muted">Referência: {booking.id}</p>
+        <p className="mt-3 text-[0.7rem] text-muted">Referência: {booking.id}</p>
     </>
   )
 }

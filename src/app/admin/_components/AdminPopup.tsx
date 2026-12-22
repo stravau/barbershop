@@ -68,29 +68,31 @@ export function AdminPopup({ closeHref, children }: { closeHref: string; childre
     >
       {open && (
         <>
-          <div className="sticky top-0 z-20 flex items-center justify-between bg-paper px-4 pt-2 sm:px-6">
-            {previous ? (
+          {/* Floats over the content's corner, so it takes no room of its own */}
+          <div className="sticky top-0 z-20 h-0">
+            {previous && (
               <button
                 type="button"
                 onClick={() => router.replace(previous, { scroll: false })}
-                className="inline-flex h-10 items-center gap-1.5 text-sm font-bold hover:underline"
+                className="absolute top-2 left-2 inline-flex h-9 items-center gap-1.5 rounded-full bg-paper px-3 text-sm font-bold transition hover:bg-yellow"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Voltar
               </button>
-            ) : (
-              <span />
             )}
             <button
               type="button"
               onClick={() => ref.current?.close()}
               aria-label="Fechar"
               title="Fechar"
-              className="-mr-2 grid h-10 w-10 place-items-center rounded-full transition hover:bg-yellow"
+              className="absolute top-2 right-2 grid h-9 w-9 place-items-center rounded-full bg-paper transition hover:bg-yellow"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
-          <div className="px-4 pb-6 sm:px-6">{children}</div>
+          {/* Focus starts here rather than on ✕ (which would show its focus ring) */}
+          <div tabIndex={-1} autoFocus className={`px-4 pb-6 outline-none sm:px-6 ${previous ? "pt-12" : "pt-5"}`}>
+            {children}
+          </div>
         </>
       )}
     </dialog>

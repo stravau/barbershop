@@ -100,7 +100,7 @@ export function ManualBookingForm({ today, clients }: { today: string; clients: 
         const data = new FormData(e.currentTarget)
         startTransition(() => formAction(data))
       }}
-      className="space-y-6"
+      className="space-y-4"
     >
       <fieldset>
         <Legend>Cliente</Legend>
@@ -203,7 +203,7 @@ export function ManualBookingForm({ today, clients }: { today: string; clients: 
           </p>
         ) : (
           <p className="mt-1.5 text-xs text-muted">
-            Escreve o nome ou o número: aparecem os clientes parecidos. Com o mesmo telemóvel, junta-se ao cliente que já existe.
+            Aparecem os clientes parecidos; com o mesmo telemóvel, junta-se ao que já existe.
           </p>
         )}
       </fieldset>
@@ -242,7 +242,7 @@ export function ManualBookingForm({ today, clients }: { today: string; clients: 
 
       <fieldset>
         <Legend>Onde e quando *</Legend>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-[13rem_1fr_1fr]">
           <Field label="Cidade">
             <div className="flex gap-2">
               {LOCATIONS.map((l, i) => (
@@ -270,8 +270,7 @@ export function ManualBookingForm({ today, clients }: { today: string; clients: 
           </Field>
         </div>
         <p className="mt-1.5 text-xs text-muted">
-          Sem hora, fica à hora de abertura dessa cidade nesse dia. Marcações já
-          passadas contam logo como realizadas.
+          Sem hora, fica à abertura. Se já passou, conta logo como realizada.
         </p>
       </fieldset>
 

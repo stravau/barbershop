@@ -32,7 +32,7 @@ export function RescheduleForm({
   useKeepRendering(pending)
 
   return (
-    <details className="group mt-7 border-t-2 border-ink pt-5" open={!!(state.error || state.overlap)}>
+    <details className="group min-w-0 basis-full open:order-last sm:basis-auto sm:open:basis-full" open={!!(state.error || state.overlap)}>
       <summary className="caps cursor-pointer list-none text-xs text-muted hover:text-ink">
         <span className="mr-1 inline-block transition group-open:rotate-90">▸</span>
         Mudar dia, hora ou serviço
